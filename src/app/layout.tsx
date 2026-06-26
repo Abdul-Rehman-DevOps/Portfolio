@@ -8,7 +8,7 @@ import StructuredData from '@/components/StructuredData';
 import SitePreloader from '@/components/SitePreloader';
 import { ThemeProvider } from '@/components/ThemeProvider';
 import './globals.css';
-
+ 
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
