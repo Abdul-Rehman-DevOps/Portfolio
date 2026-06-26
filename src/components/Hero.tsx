@@ -1,0 +1,209 @@
+'use client';
+
+import { useEffect, useMemo, useState } from 'react';
+import type { CSSProperties } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import Reveal from './Reveal';
+import { resume } from '@/lib/site';
+
+const orbitSkills = [
+  'AWS',
+  'Azure',
+  'Google Cloud',
+  'DigitalOcean',
+  'Hetzner',
+  'Vultr',
+  'cPanel',
+  'EKS',
+  'AKS',
+  'ECS',
+  'EC2',
+  'RDS',
+  'S3',
+  'Azure VMs',
+  'Azure Blob',
+  'App Service',
+  'IAM',
+  'VPC',
+  'ECR',
+  'Amplify',
+  'CloudWatch',
+  'CloudTrail',
+  'Kubernetes',
+  'Docker',
+  'Docker Swarm',
+  'Multi-stage builds',
+  'Helm',
+  'Ingress',
+  'Nginx',
+  'Traefik',
+  'Terraform',
+  'CloudFormation',
+  'Ansible',
+  'Jenkins',
+  'GitHub Actions',
+  'GitLab CI/CD',
+  'Azure DevOps',
+  'CodePipeline',
+  'CodeBuild',
+  'Argo CD',
+  'GitOps',
+  'Flux',
+  'Prometheus',
+  'Grafana',
+  'Zabbix',
+  'ELK Stack',
+  'SonarQube',
+  'Trivy',
+  'OWASP',
+  'SAST',
+  'DAST',
+  'SSL/TLS',
+  'SELinux',
+  'Python',
+  'Bash',
+  'YAML',
+  'JSON',
+  'JavaScript',
+  'TypeScript',
+  'React',
+  'Next.js',
+  'PHP',
+  'Laravel',
+  '.NET',
+  'RHEL',
+  'YUM/RPM',
+  'LVM',
+  'RAID',
+  'Apache',
+  'DNS',
+  'NFS',
+  'FTP',
+  'iptables',
+  'rsync',
+  'Tape backups',
+  'Vault',
+  'KMS',
+  'Zero Trust',
+  'Falco',
+  'OPA',
+  'GPU AI',
+  'MLOps',
+  'Model serving',
+  'RPC',
+  'Blockchain nodes',
+  'Karpenter',
+  'KEDA',
+  'Istio',
+  'Kiali',
+  'Defguard',
+];
+
+const visibleCount = 5;
+
+export default function Hero() {
+  const [startIndex, setStartIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      setStartIndex((current) => (current + visibleCount) % orbitSkills.length);
+    }, 2600);
+
+    return () => window.clearInterval(interval);
+  }, []);
+
+  const visibleSkills = useMemo(
+    () =>
+      Array.from({ length: visibleCount }, (_, index) => orbitSkills[(startIndex + index) % orbitSkills.length]),
+    [startIndex]
+  );
+
+  return (
+    <section
+      id="home"
+      className="relative mx-auto grid min-h-screen w-full max-w-6xl items-center gap-12 px-4 pb-16 pt-28 sm:px-6 md:grid-cols-[1fr_0.9fr] md:px-8"
+      aria-label="Introduction"
+    >
+      <div className="relative z-10 max-w-2xl">
+        <Reveal delay={0}>
+          <p className="mb-5 font-mono text-xs font-semibold uppercase tracking-[0.22em] text-red-500">
+            DevSecOps / Cloud / Platform Engineer
+          </p>
+        </Reveal>
+
+        <Reveal delay={70}>
+          <h1 className="font-display text-[clamp(2.7rem,7vw,5.8rem)] font-black leading-[0.98] tracking-tight text-white">
+            Hi, I&apos;m Abdul Rehman
+          </h1>
+        </Reveal>
+
+        <Reveal delay={130}>
+          <h2 className="mt-3 font-display text-[clamp(1.9rem,4vw,3.2rem)] font-black leading-tight text-red-600 drop-shadow-[0_0_24px_rgba(220,38,38,0.35)]">
+            Senior DevSecOps Engineer
+          </h2>
+        </Reveal>
+
+        <Reveal delay={190}>
+          <p className="mt-6 max-w-xl text-sm leading-7 text-zinc-400 sm:text-base">
+            I engineer production-grade cloud platforms where releases are clean, security is built
+            in, and operations feel controlled. From multi-cloud infrastructure and Kubernetes to
+            CI/CD, GitOps, observability, AI workloads, and Web3 systems, I build platforms that
+            look sharp and stay reliable.
+          </p>
+        </Reveal>
+
+        <Reveal delay={250}>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link
+              href="/contact"
+              className="rounded-full bg-red-600 px-6 py-3 text-sm font-bold text-white shadow-[0_0_34px_rgba(220,38,38,0.45)] transition-transform hover:-translate-y-0.5 hover:bg-red-500"
+            >
+              Hire Me
+            </Link>
+            <a
+              href={resume.href}
+              download={resume.downloadName}
+              className="rounded-full border border-red-500/40 bg-black/30 px-6 py-3 text-sm font-bold text-zinc-200 transition-colors hover:bg-red-600 hover:text-white"
+            >
+              Download CV
+            </a>
+          </div>
+        </Reveal>
+      </div>
+
+      <Reveal delay={140} className="relative z-10">
+        <div className="hero-orbit mx-auto">
+          <div className="hero-orbit-ring" aria-hidden />
+          <div className="hero-orbit-ring hero-orbit-ring-inner" aria-hidden />
+
+          <div className="hero-orbit-spin" aria-label="Rotating technical skills">
+            {visibleSkills.map((skill, index) => {
+              const angle = (index * 360) / visibleCount - 90;
+              return (
+                <div
+                  key={`${skill}-${startIndex}-${index}`}
+                  className="hero-orbit-slot"
+                  style={{ '--orbit-angle': `${angle}deg` } as CSSProperties & Record<string, string>}
+                >
+                  <span className="hero-orbit-badge">{skill}</span>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="hero-profile-frame">
+            <Image
+              src="/profile.png"
+              alt="Abdul Rehman"
+              fill
+              className="object-cover"
+              priority
+              sizes="(max-width: 768px) 240px, 310px"
+            />
+          </div>
+        </div>
+      </Reveal>
+    </section>
+  );
+}

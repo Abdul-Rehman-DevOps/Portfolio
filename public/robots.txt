@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://abdulrehman-devops.duckdns.org/sitemap.xml

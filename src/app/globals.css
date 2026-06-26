@@ -1,0 +1,346 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Design tokens (8px spacing: use space-2 = 8px, space-4 = 16px, etc.)
+  Light: optional via html:not(.dark)
+  Dark (default class on <html>): canvas #0B0F19, elevated #0F172A
+*/
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --color-canvas: #050505;
+  --color-canvas-elevated: #0d0909;
+  --color-accent: #ef1d1d;
+  --color-accent-muted: #b91c1c;
+}
+
+@property --trace-angle {
+  syntax: '<angle>';
+  initial-value: -90deg;
+  inherits: false;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+html:not(.dark) {
+  color-scheme: light;
+}
+
+html {
+  width: 100%;
+  max-width: 100vw;
+  -webkit-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@layer base {
+  body {
+    @apply min-h-screen w-full font-sans antialiased overflow-x-hidden m-0 p-0;
+    @apply bg-[#050505] text-zinc-200;
+  }
+}
+
+::selection {
+  @apply bg-red-600/30 text-white;
+}
+
+@layer components {
+  .section-container {
+    @apply mx-auto max-w-6xl w-full min-w-0 px-4 py-14 sm:px-6 sm:py-16 md:px-8 md:py-20;
+  }
+
+  .section-rule {
+    @apply border-t border-white/10;
+  }
+
+  .section-gradient {
+    background: linear-gradient(180deg, transparent 0%, rgba(91, 143, 168, 0.03) 50%, transparent 100%);
+  }
+
+  html:not(.dark) .section-gradient {
+    background: linear-gradient(180deg, transparent 0%, rgba(59, 130, 246, 0.04) 50%, transparent 100%);
+  }
+
+  /* Cards - light glass, dark subtle panel */
+  .card-surface {
+    @apply relative overflow-hidden rounded-lg border border-white/10 bg-white/[0.035] shadow-sm backdrop-blur-md transition-all duration-200;
+    contain: paint;
+  }
+
+  .card-surface:hover {
+    @apply border-red-500/35 bg-white/[0.055];
+  }
+
+  .card-surface::before {
+    content: '';
+    @apply pointer-events-none absolute inset-0 z-10 rounded-[inherit] opacity-0 transition-opacity duration-300;
+    padding: 3px;
+    background:
+      conic-gradient(
+        from var(--trace-angle),
+        transparent 0deg 232deg,
+        rgba(69, 10, 10, 0.03) 246deg,
+        rgba(127, 29, 29, 0.14) 266deg,
+        rgba(185, 28, 28, 0.42) 286deg,
+        rgba(220, 38, 38, 0.78) 302deg,
+        rgb(239, 29, 29) 312deg,
+        rgb(248, 40, 40) 318deg,
+        rgba(220, 38, 38, 0.7) 326deg,
+        rgba(127, 29, 29, 0.2) 338deg,
+        transparent 350deg,
+        transparent 360deg
+      );
+    background-origin: border-box;
+    background-clip: border-box;
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    filter:
+      drop-shadow(0 0 5px rgba(239, 68, 68, 0.9))
+      drop-shadow(0 0 14px rgba(220, 38, 38, 0.52))
+      drop-shadow(0 0 28px rgba(127, 29, 29, 0.34));
+    transform: translateZ(0);
+    will-change: --trace-angle, opacity;
+  }
+
+  .card-surface:hover::before,
+  .card-surface:focus-within::before {
+    @apply opacity-100;
+    animation: border-trace 3.8s linear infinite;
+  }
+
+  .card-surface::after {
+    content: '';
+    @apply pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-300;
+    box-shadow: inset 0 0 0 1px rgba(239, 68, 68, 0.22), 0 0 22px rgba(220, 38, 38, 0.08);
+  }
+
+  .card-surface:hover::after,
+  .card-surface:focus-within::after {
+    @apply opacity-100;
+  }
+
+  .text-heading {
+    @apply text-white;
+  }
+
+  .text-subtle {
+    @apply text-zinc-400;
+  }
+
+  .text-body {
+    @apply text-zinc-300;
+  }
+
+  .nav-glass {
+    @apply border-b border-transparent bg-transparent backdrop-blur-none;
+  }
+
+  .prose-custom {
+    @apply text-zinc-400 leading-relaxed;
+  }
+
+  .prose-custom strong {
+    @apply text-white font-medium;
+  }
+
+  .prose-custom a {
+    @apply text-red-500 underline decoration-red-500/30 underline-offset-2 transition-colors duration-200 hover:text-red-400;
+  }
+
+  .form-input {
+    @apply w-full rounded-lg border border-white/10 bg-white/[0.04] px-4 py-3 text-white shadow-sm;
+    @apply placeholder-zinc-600 outline-none transition-all duration-200 hover:border-red-500/35 focus:border-red-500/70 focus:ring-2 focus:ring-red-500/20;
+  }
+
+  .site-loader-text {
+    @apply font-display text-3xl font-black tracking-tight text-white sm:text-5xl;
+    animation: loader-title 1.2s ease both;
+  }
+
+  .site-loader-line {
+    animation: loader-line 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    transform-origin: left center;
+  }
+
+  .btn-lift {
+    @apply transition-transform duration-200 ease-out hover:-translate-y-px;
+  }
+
+  .card-glow {
+    @apply transition-all duration-300 ease-out;
+  }
+
+  .experience-card {
+    @apply transition-all duration-300 ease-out;
+  }
+
+  .link-underline {
+    @apply relative inline-block;
+  }
+
+  .link-underline::after {
+    content: '';
+    @apply absolute left-0 w-full h-px scale-x-0 origin-left transition-transform duration-200 ease-out;
+    @apply bg-red-500 bottom-[-2px];
+  }
+
+  .link-underline:hover::after {
+    @apply scale-x-100;
+  }
+
+  .card-hover {
+    @apply transition-all duration-200 ease-out;
+  }
+
+  .card-hover:hover {
+    @apply -translate-y-px;
+  }
+
+  .hero-orbit {
+    --orbit-size: min(28rem, 86vw);
+    --orbit-photo: clamp(12.5rem, 52vw, 19.5rem);
+    --orbit-radius: calc(var(--orbit-size) * 0.4);
+    @apply relative flex aspect-square w-[var(--orbit-size)] max-w-full items-center justify-center;
+  }
+
+  .hero-orbit-ring {
+    @apply absolute inset-4 rounded-full border border-red-500/20 shadow-[0_0_80px_rgba(220,38,38,0.22)];
+  }
+
+  .hero-orbit-ring-inner {
+    @apply inset-12 border-red-500/15 shadow-none;
+  }
+
+  .hero-orbit-spin {
+    @apply absolute left-1/2 top-1/2 h-0 w-0 animate-[orbit-spin_22s_linear_infinite];
+  }
+
+  .hero-orbit-slot {
+    @apply absolute left-0 top-0;
+    transform: rotate(var(--orbit-angle)) translateX(var(--orbit-radius)) rotate(calc(-1 * var(--orbit-angle)));
+    transform-origin: center;
+  }
+
+  .hero-orbit-badge {
+    @apply flex min-h-10 min-w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center whitespace-nowrap rounded-full border border-red-500/35 bg-black/75 px-3 py-2 text-[10px] font-bold text-red-100 shadow-[0_0_26px_rgba(220,38,38,0.28)] backdrop-blur-md animate-[orbit-spin-reverse_22s_linear_infinite];
+  }
+
+  .hero-profile-frame {
+    @apply relative h-[var(--orbit-photo)] w-[var(--orbit-photo)] overflow-hidden rounded-full border-[9px] border-white bg-white shadow-[0_0_0_2px_rgba(220,38,38,0.62),0_0_70px_rgba(220,38,38,0.55)];
+  }
+}
+
+@media (max-width: 640px) {
+  .section-container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-glow-pulse,
+  .animate-float,
+  .animate-shimmer,
+  .animate-gradient-shift {
+    animation: none;
+  }
+  .link-underline::after {
+    transition: none;
+  }
+  .hero-orbit-spin,
+  .hero-orbit-badge,
+  .site-loader-line,
+  .site-loader-text {
+    animation: none;
+  }
+  .card-surface:hover::before,
+  .card-surface:focus-within::before {
+    animation: none;
+  }
+}
+
+@keyframes border-trace {
+  100% {
+    --trace-angle: 270deg;
+  }
+}
+
+@keyframes loader-title {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+    letter-spacing: 0.04em;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    letter-spacing: 0;
+  }
+}
+
+@keyframes loader-line {
+  0% {
+    transform: scaleX(0);
+    opacity: 0.35;
+  }
+  70% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0.85;
+  }
+}
+
+@keyframes orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-spin-reverse {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(-360deg);
+  }
+}
+
+main {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
