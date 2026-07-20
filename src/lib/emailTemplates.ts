@@ -27,23 +27,22 @@ export function buildOwnerNotificationEmail(payload: ContactPayload) {
   const safeEmail = escapeHtml(email);
   const safeSubject = escapeHtml(subject);
   const replyHref = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(`Re: ${subject}`)}`;
+  const gmailHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&su=${encodeURIComponent(`Re: ${subject}`)}`;
 
   const text = [
-    'NEW PORTFOLIO INQUIRY',
-    '=====================',
+    `New message from ${name}`,
     '',
-    `From: ${name} <${email}>`,
+    `From: ${name}`,
+    `Email: ${email}`,
     `Subject: ${subject}`,
     `Received: ${sentAt}`,
     `Source: ${siteUrl}/contact`,
     '',
-    'MESSAGE',
+    'Message',
     '-------',
     message,
     '',
-    '—',
-    'Reply directly to this email to respond to the sender.',
-    `Or open: ${email}`,
+    `Reply to: ${email}`,
   ].join('\n');
 
   const html = `<!DOCTYPE html>
@@ -51,75 +50,75 @@ export function buildOwnerNotificationEmail(payload: ContactPayload) {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>New inquiry from ${safeName}</title>
+  <title>New message from ${safeName}</title>
 </head>
-<body style="margin:0;padding:0;background:#0b0b0b;font-family:Arial,Helvetica,sans-serif;color:#e5e5e5;">
-  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#0b0b0b;padding:28px 12px;">
+<body style="margin:0;padding:0;background:#f4f4f5;font-family:Arial,Helvetica,sans-serif;color:#18181b;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f4f4f5;padding:32px 12px;">
     <tr>
       <td align="center">
-        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:620px;background:#121212;border:1px solid #2a2a2a;border-radius:14px;overflow:hidden;">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:620px;background:#ffffff;border:1px solid #e4e4e7;border-radius:12px;overflow:hidden;">
           <tr>
-            <td style="background:linear-gradient(135deg,#7f1d1d,#dc2626);padding:22px 28px;">
-              <p style="margin:0;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:#fecaca;font-weight:700;">Portfolio Contact</p>
-              <h1 style="margin:8px 0 0;font-size:22px;line-height:1.3;color:#ffffff;">New inquiry received</h1>
+            <td style="background:#111111;padding:22px 28px;">
+              <p style="margin:0;font-size:12px;letter-spacing:0.10em;text-transform:uppercase;color:#f87171;font-weight:700;">Inbox · abdulrehman.cz</p>
+              <h1 style="margin:8px 0 0;font-size:22px;line-height:1.35;color:#ffffff;">New message from ${safeName}</h1>
             </td>
           </tr>
+
           <tr>
             <td style="padding:26px 28px 8px;">
-              <p style="margin:0 0 18px;font-size:15px;line-height:1.6;color:#d4d4d4;">
-                Someone contacted you through <a href="${escapeHtml(siteUrl)}" style="color:#f87171;text-decoration:none;">abdulrehman.cz</a>.
+              <p style="margin:0 0 18px;font-size:15px;line-height:1.7;color:#3f3f46;">
+                You received a new inquiry through your website contact form.
               </p>
 
-              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#1a1a1a;border:1px solid #2f2f2f;border-radius:10px;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border:1px solid #e4e4e7;border-radius:10px;overflow:hidden;">
                 <tr>
-                  <td style="padding:16px 18px;border-bottom:1px solid #2f2f2f;">
-                    <p style="margin:0;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#a3a3a3;">Sender name</p>
-                    <p style="margin:6px 0 0;font-size:16px;font-weight:700;color:#ffffff;">${safeName}</p>
+                  <td width="34%" style="padding:12px 14px;background:#fafafa;border-bottom:1px solid #e4e4e7;font-size:12px;color:#71717a;font-weight:700;">Name</td>
+                  <td style="padding:12px 14px;border-bottom:1px solid #e4e4e7;font-size:14px;color:#18181b;font-weight:700;">${safeName}</td>
+                </tr>
+                <tr>
+                  <td style="padding:12px 14px;background:#fafafa;border-bottom:1px solid #e4e4e7;font-size:12px;color:#71717a;font-weight:700;">Email</td>
+                  <td style="padding:12px 14px;border-bottom:1px solid #e4e4e7;font-size:14px;">
+                    <a href="mailto:${safeEmail}" style="color:#dc2626;text-decoration:none;">${safeEmail}</a>
                   </td>
                 </tr>
                 <tr>
-                  <td style="padding:16px 18px;border-bottom:1px solid #2f2f2f;">
-                    <p style="margin:0;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#a3a3a3;">Sender email</p>
-                    <p style="margin:6px 0 0;font-size:15px;">
-                      <a href="mailto:${safeEmail}" style="color:#f87171;text-decoration:none;">${safeEmail}</a>
-                    </p>
-                  </td>
+                  <td style="padding:12px 14px;background:#fafafa;border-bottom:1px solid #e4e4e7;font-size:12px;color:#71717a;font-weight:700;">Subject</td>
+                  <td style="padding:12px 14px;border-bottom:1px solid #e4e4e7;font-size:14px;color:#18181b;">${safeSubject}</td>
                 </tr>
                 <tr>
-                  <td style="padding:16px 18px;border-bottom:1px solid #2f2f2f;">
-                    <p style="margin:0;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#a3a3a3;">Subject</p>
-                    <p style="margin:6px 0 0;font-size:15px;color:#f5f5f5;">${safeSubject}</p>
-                  </td>
-                </tr>
-                <tr>
-                  <td style="padding:16px 18px;">
-                    <p style="margin:0;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#a3a3a3;">Received</p>
-                    <p style="margin:6px 0 0;font-size:14px;color:#d4d4d4;">${escapeHtml(sentAt)}</p>
-                  </td>
+                  <td style="padding:12px 14px;background:#fafafa;font-size:12px;color:#71717a;font-weight:700;">Received</td>
+                  <td style="padding:12px 14px;font-size:14px;color:#3f3f46;">${escapeHtml(sentAt)}</td>
                 </tr>
               </table>
 
-              <p style="margin:22px 0 10px;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#a3a3a3;font-weight:700;">Message</p>
-              <div style="background:#1a1a1a;border:1px solid #2f2f2f;border-radius:10px;padding:16px 18px;font-size:15px;line-height:1.7;color:#ececec;">
+              <p style="margin:22px 0 10px;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#71717a;font-weight:700;">Message</p>
+              <div style="background:#fafafa;border:1px solid #e4e4e7;border-radius:10px;padding:16px 18px;font-size:15px;line-height:1.75;color:#27272a;">
                 ${formatMessageHtml(message)}
               </div>
 
-              <table role="presentation" cellspacing="0" cellpadding="0" style="margin:24px 0 8px;">
+              <table role="presentation" cellspacing="0" cellpadding="0" style="margin:24px 0 6px;">
                 <tr>
-                  <td style="border-radius:999px;background:#dc2626;">
-                    <a href="${replyHref}" style="display:inline-block;padding:12px 22px;font-size:14px;font-weight:700;color:#ffffff;text-decoration:none;">
+                  <td style="border-radius:8px;background:#dc2626;">
+                    <a href="${replyHref}" style="display:inline-block;padding:12px 20px;font-size:14px;font-weight:700;color:#ffffff;text-decoration:none;">
                       Reply to ${safeName}
+                    </a>
+                  </td>
+                  <td width="10"></td>
+                  <td style="border-radius:8px;background:#111111;">
+                    <a href="${gmailHref}" style="display:inline-block;padding:12px 20px;font-size:14px;font-weight:700;color:#ffffff;text-decoration:none;">
+                      Open in Gmail
                     </a>
                   </td>
                 </tr>
               </table>
             </td>
           </tr>
+
           <tr>
-            <td style="padding:18px 28px 24px;border-top:1px solid #2a2a2a;">
-              <p style="margin:0;font-size:12px;line-height:1.6;color:#8a8a8a;">
-                Tip: hit <strong style="color:#cfcfcf;">Reply</strong> in your inbox — replies go directly to
-                <span style="color:#f87171;">${safeEmail}</span>.
+            <td style="padding:16px 28px 24px;">
+              <p style="margin:0;font-size:12px;line-height:1.7;color:#71717a;">
+                Tip: press <strong style="color:#3f3f46;">Reply</strong> in your inbox — it goes directly to
+                <a href="mailto:${safeEmail}" style="color:#dc2626;text-decoration:none;">${safeEmail}</a>.
               </p>
             </td>
           </tr>
@@ -131,7 +130,7 @@ export function buildOwnerNotificationEmail(payload: ContactPayload) {
 </html>`;
 
   return {
-    subject: `New inquiry from ${name} — ${subject}`,
+    subject: `${name} messaged you — ${subject}`,
     text,
     html,
   };
@@ -231,7 +230,7 @@ export function buildSenderConfirmationEmail(payload: ContactPayload) {
 </html>`;
 
   return {
-    subject: `Thank you for your message — Abdul Rehman`,
+    subject: `I've received your message — Abdul Rehman`,
     text,
     html,
   };
