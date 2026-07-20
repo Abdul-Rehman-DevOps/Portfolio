@@ -245,7 +245,11 @@ html {
   }
 
   .hero-orbit-badge {
-    @apply flex min-h-10 min-w-10 items-center justify-center whitespace-nowrap rounded-full border border-red-500/35 bg-black/75 px-3 py-2 text-[10px] font-bold text-red-100 shadow-[0_0_26px_rgba(220,38,38,0.28)] backdrop-blur-md;
+    @apply flex items-center justify-center rounded-full border border-red-500/35 bg-black/75 text-[10px] font-bold text-red-100 shadow-[0_0_26px_rgba(220,38,38,0.28)] backdrop-blur-md;
+    width: 8.5rem;
+    height: 2.5rem;
+    padding: 0 0.55rem;
+    box-sizing: border-box;
     animation: orbit-spin-reverse 22s linear infinite;
     transform: translate(-50%, -50%);
     transform-origin: center;
@@ -253,7 +257,13 @@ html {
   }
 
   .hero-orbit-label {
-    display: inline-block;
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-align: center;
+    line-height: 1.1;
     opacity: 1;
     filter: blur(0);
     transform: translateY(0) scale(1);
@@ -284,6 +294,12 @@ html {
   .section-container {
     padding-left: 1rem;
     padding-right: 1rem;
+  }
+
+  .hero-orbit-badge {
+    width: 7.25rem;
+    height: 2.25rem;
+    font-size: 9px;
   }
 }
 
@@ -371,6 +387,28 @@ main {
   min-width: 0;
   max-width: 100%;
   overflow-x: hidden;
+}
+
+.site-shell {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+html.portfolio-ready .site-shell {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-shell,
+  html.portfolio-ready .site-shell {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 img,

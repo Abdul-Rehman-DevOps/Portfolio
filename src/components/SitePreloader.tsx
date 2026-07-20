@@ -2,6 +2,10 @@
 
 import { useEffect, useState } from 'react';
 
+function markPortfolioReady() {
+  document.documentElement.classList.add('portfolio-ready');
+}
+
 export default function SitePreloader() {
   const [visible, setVisible] = useState(true);
   const [leaving, setLeaving] = useState(false);
@@ -10,6 +14,7 @@ export default function SitePreloader() {
     const alreadyShown = window.sessionStorage.getItem('portfolio-loader-seen') === 'true';
     if (alreadyShown) {
       setVisible(false);
+      markPortfolioReady();
       return;
     }
 
@@ -19,15 +24,20 @@ export default function SitePreloader() {
 
     const leaveTimer = window.setTimeout(() => {
       setLeaving(true);
+      markPortfolioReady();
       window.sessionStorage.setItem('portfolio-loader-seen', 'true');
     }, showFor);
     const hideTimer = window.setTimeout(() => {
       setVisible(false);
     }, showFor + fadeFor);
 
+    // Safety: never keep the page content hidden forever
+    const safetyTimer = window.setTimeout(markPortfolioReady, showFor + fadeFor + 200);
+
     return () => {
       window.clearTimeout(leaveTimer);
       window.clearTimeout(hideTimer);
+      window.clearTimeout(safetyTimer);
     };
   }, []);
 

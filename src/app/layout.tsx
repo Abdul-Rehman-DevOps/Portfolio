@@ -107,7 +107,7 @@ export const metadata: Metadata = {
   },
 };
 
-const themeInitScript = `(function(){document.documentElement.classList.add('dark');})();`;
+const themeInitScript = `(function(){document.documentElement.classList.add('dark');try{if(window.sessionStorage.getItem('portfolio-loader-seen')==='true'){document.documentElement.classList.add('portfolio-ready');}}catch(e){}})();`;
 
 export default function RootLayout({
   children,
@@ -130,7 +130,7 @@ export default function RootLayout({
           <SitePreloader />
           <BlockchainBackground />
           <div
-            className="relative z-10 min-w-0 w-full"
+            className="site-shell relative z-10 min-w-0 w-full"
             style={{ maxWidth: '100vw', overflowX: 'hidden' }}
           >
             {children}
