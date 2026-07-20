@@ -220,18 +220,23 @@ html {
   }
 
   .hero-orbit {
-    --orbit-size: min(32rem, 92vw);
-    --orbit-photo: clamp(11rem, 46vw, 17rem);
-    --orbit-radius: calc(var(--orbit-photo) / 2 + 3.35rem);
-    @apply relative flex aspect-square w-[var(--orbit-size)] max-w-full items-center justify-center;
+    --orbit-size: min(30rem, 90vw);
+    --orbit-photo: clamp(10.5rem, 42vw, 15.5rem);
+    --badge-w: 4.5rem;
+    --badge-h: 1.6rem;
+    /* Sit outside the photo, just inside the outer ring — never under the picture or past the ring */
+    --orbit-radius: calc(var(--orbit-photo) / 2 + (var(--badge-w) / 2) + 0.95rem);
+    @apply relative flex aspect-square w-[var(--orbit-size)] max-w-full items-center justify-center overflow-hidden;
   }
 
   .hero-orbit-ring {
-    @apply absolute inset-4 z-0 rounded-full border border-red-500/20 shadow-[0_0_80px_rgba(220,38,38,0.22)];
+    @apply absolute z-0 rounded-full border border-red-500/25 shadow-[0_0_80px_rgba(220,38,38,0.22)];
+    inset: calc((var(--orbit-size) - (var(--orbit-radius) * 2)) / 2);
   }
 
   .hero-orbit-ring-inner {
-    @apply inset-12 border-red-500/15 shadow-none;
+    @apply border-red-500/15 shadow-none;
+    inset: calc((var(--orbit-size) - var(--orbit-photo)) / 2 - 0.85rem);
   }
 
   .hero-orbit-spin {
@@ -245,10 +250,11 @@ html {
   }
 
   .hero-orbit-badge {
-    @apply flex items-center justify-center rounded-full border border-red-500/35 bg-black/80 text-[9px] font-bold tracking-wide text-red-100 shadow-[0_0_18px_rgba(220,38,38,0.22)] backdrop-blur-md;
-    width: 5.6rem;
-    height: 1.85rem;
-    padding: 0 0.4rem;
+    @apply flex items-center justify-center overflow-hidden rounded-full border border-red-500/35 bg-black/85 text-[8px] font-bold tracking-wide text-red-100 shadow-[0_0_16px_rgba(220,38,38,0.2)] backdrop-blur-md;
+    width: var(--badge-w);
+    height: var(--badge-h);
+    max-width: var(--badge-w);
+    padding: 0 0.35rem;
     box-sizing: border-box;
     animation: orbit-spin-reverse 22s linear infinite;
     transform: translate(-50%, -50%);
@@ -258,15 +264,16 @@ html {
 
   .hero-orbit-label {
     display: block;
+    width: 100%;
     max-width: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
     text-align: center;
-    line-height: 1.1;
+    line-height: 1;
     opacity: 1;
     filter: blur(0);
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
     transition:
       opacity 0.4s ease,
       filter 0.4s ease,
@@ -276,13 +283,13 @@ html {
   .hero-orbit-label.is-hidden {
     opacity: 0;
     filter: blur(2px);
-    transform: translateY(4px) scale(0.96);
+    transform: translateY(3px);
   }
 
   .hero-orbit-label.is-visible {
     opacity: 1;
     filter: blur(0);
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 
   .hero-profile-frame {
@@ -308,14 +315,14 @@ html {
     padding-right: 1rem;
   }
 
-  .hero-orbit-badge {
-    width: 4.85rem;
-    height: 1.7rem;
-    font-size: 8px;
+  .hero-orbit {
+    --badge-w: 3.85rem;
+    --badge-h: 1.45rem;
+    --orbit-radius: calc(var(--orbit-photo) / 2 + (var(--badge-w) / 2) + 0.7rem);
   }
 
-  .hero-orbit {
-    --orbit-radius: calc(var(--orbit-photo) / 2 + 2.85rem);
+  .hero-orbit-badge {
+    font-size: 7px;
   }
 }
 
