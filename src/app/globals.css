@@ -451,3 +451,87 @@ video {
   height: auto;
   display: block;
 }
+
+.contact-success-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(5, 5, 5, 0.82);
+  backdrop-filter: blur(8px);
+  animation: contact-success-in 0.35s ease both;
+}
+
+.contact-success-burst {
+  position: absolute;
+  width: 9rem;
+  height: 9rem;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(239, 68, 68, 0.45), transparent 70%);
+  animation: contact-success-pulse 1.2s ease-out infinite;
+}
+
+.contact-success-card {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 1.25rem 1.5rem;
+}
+
+.contact-success-check {
+  width: 3.25rem;
+  height: 3.25rem;
+  margin: 0 auto 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: #dc2626;
+  color: white;
+  font-size: 1.35rem;
+  font-weight: 800;
+  box-shadow: 0 0 36px rgba(220, 38, 38, 0.55);
+  animation: contact-success-pop 0.45s cubic-bezier(0.2, 0.9, 0.2, 1.2) both;
+}
+
+@keyframes contact-success-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes contact-success-pop {
+  0% {
+    transform: scale(0.55);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes contact-success-pulse {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-success-overlay,
+  .contact-success-burst,
+  .contact-success-check {
+    animation: none;
+  }
+}
+
