@@ -12,8 +12,8 @@ const navItems = [
 
 export default function Nav() {
   return (
-    <header className="fixed left-0 right-0 top-0 z-50 px-4 py-5">
-      <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4" aria-label="Main">
+    <header className="fixed left-0 right-0 top-0 z-50 px-3 py-4 sm:px-4 sm:py-5">
+      <nav className="mx-auto flex max-w-7xl items-center justify-between gap-3 sm:gap-4" aria-label="Main">
         <Link href="/#home" className="shrink-0 font-display text-base font-bold tracking-tight text-white sm:text-lg">
           Abdul Rehman<span className="text-red-600">.</span>
         </Link>

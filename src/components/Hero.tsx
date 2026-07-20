@@ -200,7 +200,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative mx-auto grid min-h-screen w-full max-w-6xl items-center gap-12 px-4 pb-16 pt-28 sm:px-6 md:grid-cols-[1fr_0.9fr] md:px-8"
+      className="relative mx-auto grid min-h-screen w-full max-w-7xl items-center gap-10 px-4 pb-16 pt-28 sm:px-5 md:grid-cols-[1fr_0.9fr] md:gap-12 md:px-6"
       aria-label="Introduction"
     >
       <div className="relative z-10 max-w-2xl">

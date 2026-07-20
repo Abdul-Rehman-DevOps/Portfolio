@@ -129,10 +129,7 @@ export default function RootLayout({
         <ThemeProvider>
           <SitePreloader />
           <BlockchainBackground />
-          <div
-            className="site-shell relative z-10 min-w-0 w-full"
-            style={{ maxWidth: '100vw', overflowX: 'hidden' }}
-          >
+          <div className="site-shell relative z-10 min-w-0 w-full" style={{ maxWidth: '100vw' }}>
             {children}
           </div>
           <WhatsAppButton />
