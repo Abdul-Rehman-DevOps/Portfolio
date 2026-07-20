@@ -220,14 +220,14 @@ html {
   }
 
   .hero-orbit {
-    --orbit-size: min(28rem, 86vw);
-    --orbit-photo: clamp(12.5rem, 52vw, 19.5rem);
-    --orbit-radius: calc(var(--orbit-size) * 0.4);
+    --orbit-size: min(32rem, 92vw);
+    --orbit-photo: clamp(11rem, 46vw, 17rem);
+    --orbit-radius: calc(var(--orbit-photo) / 2 + 3.35rem);
     @apply relative flex aspect-square w-[var(--orbit-size)] max-w-full items-center justify-center;
   }
 
   .hero-orbit-ring {
-    @apply absolute inset-4 rounded-full border border-red-500/20 shadow-[0_0_80px_rgba(220,38,38,0.22)];
+    @apply absolute inset-4 z-0 rounded-full border border-red-500/20 shadow-[0_0_80px_rgba(220,38,38,0.22)];
   }
 
   .hero-orbit-ring-inner {
@@ -235,7 +235,7 @@ html {
   }
 
   .hero-orbit-spin {
-    @apply absolute left-1/2 top-1/2 h-0 w-0 animate-[orbit-spin_22s_linear_infinite];
+    @apply absolute left-1/2 top-1/2 z-[2] h-0 w-0 animate-[orbit-spin_22s_linear_infinite];
   }
 
   .hero-orbit-slot {
@@ -245,10 +245,10 @@ html {
   }
 
   .hero-orbit-badge {
-    @apply flex items-center justify-center rounded-full border border-red-500/35 bg-black/75 text-[10px] font-bold text-red-100 shadow-[0_0_26px_rgba(220,38,38,0.28)] backdrop-blur-md;
-    width: 8.5rem;
-    height: 2.5rem;
-    padding: 0 0.55rem;
+    @apply flex items-center justify-center rounded-full border border-red-500/35 bg-black/80 text-[9px] font-bold tracking-wide text-red-100 shadow-[0_0_18px_rgba(220,38,38,0.22)] backdrop-blur-md;
+    width: 5.6rem;
+    height: 1.85rem;
+    padding: 0 0.4rem;
     box-sizing: border-box;
     animation: orbit-spin-reverse 22s linear infinite;
     transform: translate(-50%, -50%);
@@ -286,7 +286,19 @@ html {
   }
 
   .hero-profile-frame {
-    @apply relative h-[var(--orbit-photo)] w-[var(--orbit-photo)] overflow-hidden rounded-full border-[9px] border-white bg-white shadow-[0_0_0_2px_rgba(220,38,38,0.62),0_0_70px_rgba(220,38,38,0.55)];
+    @apply relative z-[5] h-[var(--orbit-photo)] w-[var(--orbit-photo)] overflow-hidden rounded-full border-[8px] border-white bg-white shadow-[0_0_0_2px_rgba(220,38,38,0.62),0_0_70px_rgba(220,38,38,0.55)];
+  }
+
+  .hero-type-cursor {
+    display: inline-block;
+    margin-left: 0.12em;
+    color: #ef4444;
+    animation: hero-cursor-blink 0.9s steps(1, end) infinite;
+  }
+
+  .hero-type-cursor.is-done {
+    opacity: 0;
+    animation: none;
   }
 }
 
@@ -297,9 +309,13 @@ html {
   }
 
   .hero-orbit-badge {
-    width: 7.25rem;
-    height: 2.25rem;
-    font-size: 9px;
+    width: 4.85rem;
+    height: 1.7rem;
+    font-size: 8px;
+  }
+
+  .hero-orbit {
+    --orbit-radius: calc(var(--orbit-photo) / 2 + 2.85rem);
   }
 }
 
@@ -326,6 +342,11 @@ html {
 
   .hero-orbit-label {
     transition: none;
+  }
+
+  .hero-type-cursor {
+    animation: none;
+    opacity: 0;
   }
   .card-surface:hover::before,
   .card-surface:focus-within::before {
@@ -379,6 +400,17 @@ html {
   }
   100% {
     transform: translate(-50%, -50%) rotate(-360deg);
+  }
+}
+
+@keyframes hero-cursor-blink {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
   }
 }
 

@@ -103,6 +103,72 @@ const orbitSkills = [
 const visibleCount = 5;
 const FADE_MS = 420;
 const HOLD_MS = 2800;
+const HEADLINE = "Hi, I'm Abdul Rehman";
+
+function TypewriterHeadline() {
+  const [text, setText] = useState('');
+  const [started, setStarted] = useState(false);
+  const [done, setDone] = useState(false);
+
+  useEffect(() => {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) {
+      setText(HEADLINE);
+      setDone(true);
+      return;
+    }
+
+    const begin = () => setStarted(true);
+
+    if (document.documentElement.classList.contains('portfolio-ready')) {
+      begin();
+      return;
+    }
+
+    const observer = new MutationObserver(() => {
+      if (document.documentElement.classList.contains('portfolio-ready')) {
+        begin();
+        observer.disconnect();
+      }
+    });
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+
+    const fallback = window.setTimeout(begin, 1800);
+
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(fallback);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!started) return;
+
+    let index = 0;
+    const timer = window.setInterval(() => {
+      index += 1;
+      setText(HEADLINE.slice(0, index));
+      if (index >= HEADLINE.length) {
+        window.clearInterval(timer);
+        setDone(true);
+      }
+    }, 58);
+
+    return () => window.clearInterval(timer);
+  }, [started]);
+
+  return (
+    <h1
+      className="font-display text-[clamp(2.7rem,7vw,5.8rem)] font-black leading-[0.98] tracking-tight text-white"
+      aria-label={HEADLINE}
+    >
+      {text}
+      <span className={`hero-type-cursor${done ? ' is-done' : ''}`} aria-hidden>
+        |
+      </span>
+    </h1>
+  );
+}
 
 export default function Hero() {
   const [startIndex, setStartIndex] = useState(0);
@@ -144,11 +210,9 @@ export default function Hero() {
           </p>
         </Reveal>
 
-        <Reveal delay={70}>
-          <h1 className="font-display text-[clamp(2.7rem,7vw,5.8rem)] font-black leading-[0.98] tracking-tight text-white">
-            Hi, I&apos;m Abdul Rehman
-          </h1>
-        </Reveal>
+        <div className="min-h-[1.1em]">
+          <TypewriterHeadline />
+        </div>
 
         <Reveal delay={130}>
           <h2 className="mt-3 font-display text-[clamp(1.9rem,4vw,3.2rem)] font-black leading-tight text-red-600 drop-shadow-[0_0_24px_rgba(220,38,38,0.35)]">
@@ -217,7 +281,7 @@ export default function Hero() {
               fill
               className="object-cover"
               priority
-              sizes="(max-width: 768px) 240px, 310px"
+              sizes="(max-width: 768px) 220px, 280px"
             />
           </div>
         </div>
