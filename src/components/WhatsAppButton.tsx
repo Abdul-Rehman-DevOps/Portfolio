@@ -9,7 +9,7 @@ export default function WhatsAppButton() {
       href={WHATSAPP_URL}
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed bottom-5 right-4 sm:bottom-6 sm:right-6 z-50 flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full border border-red-500/40 bg-black/75 text-red-500 shadow-[0_0_30px_rgba(220,38,38,0.28)] backdrop-blur-md transition-transform duration-200 hover:scale-105 hover:bg-red-600 hover:text-white focus:outline-none focus:ring-2 focus:ring-red-500/50"
+      className="fixed bottom-5 right-4 sm:bottom-6 sm:right-6 z-50 flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full border border-green-500/40 bg-black/75 text-green-500 shadow-[0_0_30px_rgba(34,197,94,0.28)] backdrop-blur-md transition-transform duration-200 hover:scale-105 hover:bg-green-600 hover:text-white focus:outline-none focus:ring-2 focus:ring-green-500/50"
       style={{ marginBottom: 'env(safe-area-inset-bottom, 0)', marginRight: 'max(0.5rem, env(safe-area-inset-right))' }}
       aria-label="Chat on WhatsApp"
     >
