@@ -9,6 +9,7 @@ export const runtime = 'nodejs';
 
 const COOLDOWN_MS = 2 * 60 * 1000;
 const SITE_URL = process.env.SITE_URL || 'https://www.abdulrehman.cz';
+const EMAIL_REGEX = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g;
 const recentSends = new Map<string, number>();
 
 function getClientKey(req: NextRequest) {
@@ -27,6 +28,28 @@ function isValidEmail(value: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }
 
+function extractEmails(text: string) {
+  const matches = text.match(EMAIL_REGEX) || [];
+  return Array.from(new Set(matches.map((item) => item.toLowerCase())));
+}
+
+function buildDynamicSubject(name: string, subjectInput: string, message: string) {
+  const cleaned = subjectInput.trim();
+  if (cleaned) return cleaned.slice(0, 180);
+
+  const firstLine = message
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .find((line) => line.length > 0);
+
+  if (firstLine) {
+    const snippet = firstLine.length > 70 ? `${firstLine.slice(0, 67)}...` : firstLine;
+    return `Message from ${name}: ${snippet}`.slice(0, 180);
+  }
+
+  return `Message from ${name}`;
+}
+
 function formatSentAt() {
   return new Intl.DateTimeFormat('en-GB', {
     timeZone: 'Asia/Karachi',
@@ -39,22 +62,36 @@ export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
     const name = String(body?.name || '').trim();
-    const email = String(body?.email || '').trim();
-    const subject = String(body?.subject || 'Portfolio contact').trim() || 'Portfolio contact';
+    const emailField = String(body?.email || '').trim().toLowerCase();
+    const subjectInput = String(body?.subject || '').trim();
     const message = String(body?.message || '').trim();
 
     if (!name || name.length > 120) {
       return NextResponse.json({ error: 'Please enter a valid name.' }, { status: 400 });
     }
-    if (!email || !isValidEmail(email) || email.length > 180) {
-      return NextResponse.json({ error: 'Please enter a valid email.' }, { status: 400 });
-    }
     if (!message || message.length < 5 || message.length > 5000) {
       return NextResponse.json({ error: 'Please enter a message (5–5000 characters).' }, { status: 400 });
     }
-    if (subject.length > 180) {
+    if (subjectInput.length > 180) {
       return NextResponse.json({ error: 'Subject is too long.' }, { status: 400 });
     }
+
+    // Prefer form email; also pull any email written inside the message
+    const emailsInMessage = extractEmails(message);
+    const senderEmail = (
+      (emailField && isValidEmail(emailField) && emailField) ||
+      emailsInMessage.find((item) => isValidEmail(item)) ||
+      ''
+    ).toLowerCase();
+
+    if (!senderEmail || !isValidEmail(senderEmail) || senderEmail.length > 180) {
+      return NextResponse.json(
+        { error: 'Please enter a valid email so I can reply to you.' },
+        { status: 400 }
+      );
+    }
+
+    const subject = buildDynamicSubject(name, subjectInput, message);
 
     const now = Date.now();
     cleanRecentSends(now);
@@ -90,7 +127,7 @@ export async function POST(req: NextRequest) {
 
     const payload = {
       name,
-      email,
+      email: senderEmail,
       subject,
       message,
       sentAt: formatSentAt(),
@@ -100,7 +137,6 @@ export async function POST(req: NextRequest) {
     const ownerMail = buildOwnerNotificationEmail(payload);
     const confirmMail = buildSenderConfirmationEmail(payload);
     const safeFromName = name.replace(/[<>"]/g, '').slice(0, 80);
-    const senderEmail = email.toLowerCase();
 
     // 1) Inquiry to you — Reply goes to the visitor
     await transporter.sendMail({
@@ -122,7 +158,7 @@ export async function POST(req: NextRequest) {
       },
     });
 
-    // 2) Auto-reply to the sender email from the form: "I have received your email"
+    // 2) Auto-reply to extracted/form sender email
     let confirmationSent = false;
     try {
       await transporter.sendMail({

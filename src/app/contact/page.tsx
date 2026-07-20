@@ -167,7 +167,7 @@ export default function ContactPage() {
                   type="text"
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
-                  placeholder="DevOps opportunity"
+                  placeholder="What's this about?"
                   className="form-input !py-2.5"
                   disabled={blocked}
                 />

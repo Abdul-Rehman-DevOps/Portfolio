@@ -44,7 +44,7 @@ export default function Nav() {
           href="/contact"
           className="rounded-full border border-red-500/35 bg-red-600 px-4 py-2 text-xs font-semibold text-white shadow-[0_0_28px_rgba(220,38,38,0.3)] transition-transform hover:-translate-y-0.5"
         >
-          Hire me
+          Contact
         </Link>
       </nav>
     </header>

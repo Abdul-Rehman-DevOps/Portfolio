@@ -235,7 +235,7 @@ export default function Hero() {
               href="/contact"
               className="rounded-full bg-red-600 px-6 py-3 text-sm font-bold text-white shadow-[0_0_34px_rgba(220,38,38,0.45)] transition-transform hover:-translate-y-0.5 hover:bg-red-500"
             >
-              Hire Me
+              Contact
             </Link>
             <a
               href={resume.href}
