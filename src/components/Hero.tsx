@@ -101,16 +101,28 @@ const orbitSkills = [
 ];
 
 const visibleCount = 5;
+const FADE_MS = 420;
+const HOLD_MS = 2800;
 
 export default function Hero() {
   const [startIndex, setStartIndex] = useState(0);
+  const [labelsVisible, setLabelsVisible] = useState(true);
 
   useEffect(() => {
-    const interval = window.setInterval(() => {
-      setStartIndex((current) => (current + visibleCount) % orbitSkills.length);
-    }, 2600);
+    let fadeTimeout: number | undefined;
 
-    return () => window.clearInterval(interval);
+    const interval = window.setInterval(() => {
+      setLabelsVisible(false);
+      fadeTimeout = window.setTimeout(() => {
+        setStartIndex((current) => (current + visibleCount) % orbitSkills.length);
+        setLabelsVisible(true);
+      }, FADE_MS);
+    }, HOLD_MS);
+
+    return () => {
+      window.clearInterval(interval);
+      if (fadeTimeout !== undefined) window.clearTimeout(fadeTimeout);
+    };
   }, []);
 
   const visibleSkills = useMemo(
@@ -182,11 +194,17 @@ export default function Hero() {
               const angle = (index * 360) / visibleCount - 90;
               return (
                 <div
-                  key={`${skill}-${startIndex}-${index}`}
+                  key={index}
                   className="hero-orbit-slot"
                   style={{ '--orbit-angle': `${angle}deg` } as CSSProperties & Record<string, string>}
                 >
-                  <span className="hero-orbit-badge">{skill}</span>
+                  <span className="hero-orbit-badge">
+                    <span
+                      className={`hero-orbit-label${labelsVisible ? ' is-visible' : ' is-hidden'}`}
+                    >
+                      {skill}
+                    </span>
+                  </span>
                 </div>
               );
             })}

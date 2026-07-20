@@ -245,7 +245,34 @@ html {
   }
 
   .hero-orbit-badge {
-    @apply flex min-h-10 min-w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center whitespace-nowrap rounded-full border border-red-500/35 bg-black/75 px-3 py-2 text-[10px] font-bold text-red-100 shadow-[0_0_26px_rgba(220,38,38,0.28)] backdrop-blur-md animate-[orbit-spin-reverse_22s_linear_infinite];
+    @apply flex min-h-10 min-w-10 items-center justify-center whitespace-nowrap rounded-full border border-red-500/35 bg-black/75 px-3 py-2 text-[10px] font-bold text-red-100 shadow-[0_0_26px_rgba(220,38,38,0.28)] backdrop-blur-md;
+    animation: orbit-spin-reverse 22s linear infinite;
+    transform: translate(-50%, -50%);
+    transform-origin: center;
+    will-change: transform;
+  }
+
+  .hero-orbit-label {
+    display: inline-block;
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0) scale(1);
+    transition:
+      opacity 0.4s ease,
+      filter 0.4s ease,
+      transform 0.4s ease;
+  }
+
+  .hero-orbit-label.is-hidden {
+    opacity: 0;
+    filter: blur(2px);
+    transform: translateY(4px) scale(0.96);
+  }
+
+  .hero-orbit-label.is-visible {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0) scale(1);
   }
 
   .hero-profile-frame {
@@ -275,6 +302,14 @@ html {
   .site-loader-line,
   .site-loader-text {
     animation: none;
+  }
+
+  .hero-orbit-badge {
+    transform: translate(-50%, -50%);
+  }
+
+  .hero-orbit-label {
+    transition: none;
   }
   .card-surface:hover::before,
   .card-surface:focus-within::before {
