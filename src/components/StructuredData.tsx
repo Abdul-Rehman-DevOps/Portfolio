@@ -3,8 +3,8 @@ const personSchema = {
   '@type': 'Person',
   name: 'Abdul Rehman',
   jobTitle: 'Senior DevSecOps, Cloud and Platform Engineer',
-  url: 'https://abdulrehman-devops.duckdns.org',
-  image: 'https://abdulrehman-devops.duckdns.org/profile.png',
+  url: 'https://www.abdulrehman.cz',
+  image: 'https://www.abdulrehman.cz/profile.png',
   email: 'mailto:abdulrehman.devops@gmail.com',
   telephone: '+923039692131',
   sameAs: [
@@ -85,7 +85,7 @@ const websiteSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   name: 'Abdul Rehman Portfolio',
-  url: 'https://abdulrehman-devops.duckdns.org',
+  url: 'https://www.abdulrehman.cz',
   description:
     'Senior DevSecOps, cloud, and platform engineering portfolio focused on AWS, Azure, Google Cloud, DigitalOcean, Hetzner, Vultr, Kubernetes, GitOps, secure CI/CD, AI infrastructure, Web3 systems, and production reliability.',
 };
@@ -94,7 +94,7 @@ const profilePageSchema = {
   '@context': 'https://schema.org',
   '@type': 'ProfilePage',
   name: 'Abdul Rehman - Senior DevSecOps Engineer',
-  url: 'https://abdulrehman-devops.duckdns.org',
+  url: 'https://www.abdulrehman.cz',
   mainEntity: personSchema,
 };
 

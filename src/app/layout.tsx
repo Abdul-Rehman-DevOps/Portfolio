@@ -35,7 +35,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://abdulrehman-devops.duckdns.org'),
+  metadataBase: new URL('https://www.abdulrehman.cz'),
   icons: {
     icon: '/favicon.png',
     shortcut: '/favicon.png',
@@ -75,7 +75,7 @@ export const metadata: Metadata = {
   creator: 'Abdul Rehman',
   publisher: 'Abdul Rehman',
   alternates: {
-    canonical: 'https://abdulrehman-devops.duckdns.org/',
+    canonical: 'https://www.abdulrehman.cz/',
   },
   openGraph: {
     title: 'Abdul Rehman | Senior DevSecOps, Cloud & Platform Engineer',
@@ -83,7 +83,7 @@ export const metadata: Metadata = {
       'A modern DevSecOps portfolio focused on AWS, Azure, Google Cloud, DigitalOcean, Hetzner, Vultr, Kubernetes, GitOps, secure CI/CD, AI infrastructure, Web3 systems, and production reliability.',
     type: 'website',
     locale: 'en_US',
-    url: 'https://abdulrehman-devops.duckdns.org',
+    url: 'https://www.abdulrehman.cz',
     siteName: 'Abdul Rehman Portfolio',
     images: [
       {
