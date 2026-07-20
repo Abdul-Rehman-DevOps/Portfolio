@@ -18,9 +18,9 @@ function getClientKey(req: NextRequest) {
 }
 
 function cleanRecentSends(now: number) {
-  for (const [key, ts] of recentSends.entries()) {
+  Array.from(recentSends.entries()).forEach(([key, ts]) => {
     if (now - ts > COOLDOWN_MS) recentSends.delete(key);
-  }
+  });
 }
 
 function isValidEmail(value: string) {
@@ -100,8 +100,9 @@ export async function POST(req: NextRequest) {
     const ownerMail = buildOwnerNotificationEmail(payload);
     const confirmMail = buildSenderConfirmationEmail(payload);
     const safeFromName = name.replace(/[<>"]/g, '').slice(0, 80);
+    const senderEmail = email.toLowerCase();
 
-    // 1) Professional inquiry to you (Reply goes to the visitor)
+    // 1) Inquiry to you — Reply goes to the visitor
     await transporter.sendMail({
       from: {
         name: `${safeFromName} via Portfolio`,
@@ -110,25 +111,26 @@ export async function POST(req: NextRequest) {
       to,
       replyTo: {
         name: safeFromName,
-        address: email,
+        address: senderEmail,
       },
       subject: ownerMail.subject,
       text: ownerMail.text,
       html: ownerMail.html,
       headers: {
         'X-Portfolio-Form': 'abdulrehman.cz/contact',
-        'X-Sender-Email': email,
+        'X-Sender-Email': senderEmail,
       },
     });
 
-    // 2) Confirmation to the visitor
+    // 2) Auto-reply to the sender email from the form: "I have received your email"
+    let confirmationSent = false;
     try {
       await transporter.sendMail({
         from: {
           name: 'Abdul Rehman',
           address: user,
         },
-        to: email,
+        to: senderEmail,
         replyTo: {
           name: 'Abdul Rehman',
           address: to,
@@ -136,14 +138,18 @@ export async function POST(req: NextRequest) {
         subject: confirmMail.subject,
         text: confirmMail.text,
         html: confirmMail.html,
+        headers: {
+          'X-Auto-Response-Suppress': 'OOF, AutoReply',
+          'Auto-Submitted': 'auto-replied',
+        },
       });
+      confirmationSent = true;
     } catch (confirmError) {
-      // Inquiry already delivered — don't fail the whole request if auto-reply fails
       console.error('Sender confirmation email failed:', confirmError);
     }
 
     recentSends.set(clientKey, now);
-    return NextResponse.json({ ok: true });
+    return NextResponse.json({ ok: true, confirmationSent, confirmationSentTo: senderEmail });
   } catch (error) {
     console.error('Contact SMTP error:', error);
     return NextResponse.json({ error: 'Failed to send message. Please try again.' }, { status: 500 });

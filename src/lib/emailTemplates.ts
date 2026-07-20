@@ -137,29 +137,38 @@ export function buildOwnerNotificationEmail(payload: ContactPayload) {
   };
 }
 
-/** Confirmation email sent to the person who filled the form */
+/** Confirmation email sent back to the person who submitted the form */
 export function buildSenderConfirmationEmail(payload: ContactPayload) {
-  const { name, subject, message, sentAt, siteUrl } = payload;
+  const { name, email, subject, message, sentAt, siteUrl } = payload;
   const safeName = escapeHtml(name);
+  const safeEmail = escapeHtml(email);
   const safeSubject = escapeHtml(subject);
   const firstName = escapeHtml(name.split(/\s+/)[0] || name);
 
   const text = [
     `Hi ${name},`,
     '',
-    'Thank you for contacting Abdul Rehman.',
-    'Your message was received successfully. I will review it and get back to you as soon as possible.',
+    'I have received your email.',
     '',
-    'Your submission summary',
-    '-----------------------',
+    'Thank you for contacting me through my portfolio. This is a confirmation that your message was delivered successfully to Abdul Rehman.',
+    'I will review your message carefully and get back to you as soon as possible.',
+    '',
+    'Confirmation details',
+    '-------------------',
+    `Name: ${name}`,
+    `Your email: ${email}`,
     `Subject: ${subject}`,
-    `Sent: ${sentAt}`,
+    `Received: ${sentAt}`,
     '',
+    'Your message:',
     message,
     '',
-    '—',
+    'If you need to add more details, simply reply to this email.',
+    '',
+    'Best regards,',
     'Abdul Rehman',
     'Senior DevSecOps Engineer',
+    'Cloud / Kubernetes / Security / Automation',
     'https://www.abdulrehman.cz',
     'abdulrehman.devops@gmail.com',
   ].join('\n');
@@ -169,7 +178,7 @@ export function buildSenderConfirmationEmail(payload: ContactPayload) {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Message received</title>
+  <title>I have received your email</title>
 </head>
 <body style="margin:0;padding:0;background:#0b0b0b;font-family:Arial,Helvetica,sans-serif;color:#e5e5e5;">
   <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#0b0b0b;padding:28px 12px;">
@@ -177,46 +186,74 @@ export function buildSenderConfirmationEmail(payload: ContactPayload) {
       <td align="center">
         <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:620px;background:#121212;border:1px solid #2a2a2a;border-radius:14px;overflow:hidden;">
           <tr>
-            <td style="background:linear-gradient(135deg,#7f1d1d,#dc2626);padding:22px 28px;">
-              <p style="margin:0;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:#fecaca;font-weight:700;">Abdul Rehman</p>
-              <h1 style="margin:8px 0 0;font-size:22px;line-height:1.3;color:#ffffff;">Message received</h1>
+            <td style="background:linear-gradient(135deg,#7f1d1d,#dc2626);padding:24px 28px;">
+              <p style="margin:0;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:#fecaca;font-weight:700;">Abdul Rehman · Portfolio</p>
+              <h1 style="margin:10px 0 0;font-size:24px;line-height:1.3;color:#ffffff;">I have received your email</h1>
             </td>
           </tr>
           <tr>
-            <td style="padding:26px 28px;">
+            <td style="padding:28px;">
               <p style="margin:0 0 14px;font-size:15px;line-height:1.7;color:#d4d4d4;">
                 Hi <strong style="color:#ffffff;">${firstName}</strong>,
               </p>
               <p style="margin:0 0 14px;font-size:15px;line-height:1.7;color:#d4d4d4;">
-                Thank you for reaching out. Your message was delivered successfully to
-                <strong style="color:#ffffff;">Abdul Rehman</strong>. I will review it and respond as soon as possible.
+                Thank you for contacting me. This email confirms that I have
+                <strong style="color:#ffffff;">successfully received your message</strong>
+                and it is now in my inbox.
+              </p>
+              <p style="margin:0 0 18px;font-size:15px;line-height:1.7;color:#d4d4d4;">
+                I will review your note and reply to
+                <a href="mailto:${safeEmail}" style="color:#f87171;text-decoration:none;font-weight:700;">${safeEmail}</a>
+                as soon as possible.
               </p>
 
-              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#1a1a1a;border:1px solid #2f2f2f;border-radius:10px;margin:18px 0;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#1a1a1a;border:1px solid #2f2f2f;border-radius:10px;margin:0 0 18px;">
                 <tr>
-                  <td style="padding:16px 18px;border-bottom:1px solid #2f2f2f;">
-                    <p style="margin:0;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#a3a3a3;">Your subject</p>
+                  <td style="padding:14px 18px;border-bottom:1px solid #2f2f2f;">
+                    <p style="margin:0;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#a3a3a3;">Status</p>
+                    <p style="margin:6px 0 0;font-size:15px;font-weight:700;color:#4ade80;">Received successfully</p>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding:14px 18px;border-bottom:1px solid #2f2f2f;">
+                    <p style="margin:0;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#a3a3a3;">Your name</p>
+                    <p style="margin:6px 0 0;font-size:15px;color:#f5f5f5;">${safeName}</p>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding:14px 18px;border-bottom:1px solid #2f2f2f;">
+                    <p style="margin:0;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#a3a3a3;">Your email</p>
+                    <p style="margin:6px 0 0;font-size:15px;color:#f5f5f5;">${safeEmail}</p>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding:14px 18px;border-bottom:1px solid #2f2f2f;">
+                    <p style="margin:0;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#a3a3a3;">Subject</p>
                     <p style="margin:6px 0 0;font-size:15px;color:#f5f5f5;">${safeSubject}</p>
                   </td>
                 </tr>
                 <tr>
-                  <td style="padding:16px 18px;">
-                    <p style="margin:0;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#a3a3a3;">Submitted</p>
+                  <td style="padding:14px 18px;">
+                    <p style="margin:0;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#a3a3a3;">Received at</p>
                     <p style="margin:6px 0 0;font-size:14px;color:#d4d4d4;">${escapeHtml(sentAt)}</p>
                   </td>
                 </tr>
               </table>
 
-              <p style="margin:0 0 10px;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#a3a3a3;font-weight:700;">Your message</p>
+              <p style="margin:0 0 10px;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#a3a3a3;font-weight:700;">Your original message</p>
               <div style="background:#1a1a1a;border:1px solid #2f2f2f;border-radius:10px;padding:16px 18px;font-size:14px;line-height:1.7;color:#cfcfcf;">
                 ${formatMessageHtml(message)}
               </div>
+
+              <p style="margin:18px 0 0;font-size:14px;line-height:1.7;color:#a3a3a3;">
+                Need to add more details? Just reply to this email and it will come directly to me.
+              </p>
 
               <table role="presentation" cellspacing="0" cellpadding="0" style="margin:24px 0 6px;">
                 <tr>
                   <td style="border-radius:999px;background:#dc2626;">
                     <a href="${escapeHtml(siteUrl)}" style="display:inline-block;padding:12px 22px;font-size:14px;font-weight:700;color:#ffffff;text-decoration:none;">
-                      Visit portfolio
+                      Visit my portfolio
                     </a>
                   </td>
                 </tr>
@@ -224,16 +261,17 @@ export function buildSenderConfirmationEmail(payload: ContactPayload) {
             </td>
           </tr>
           <tr>
-            <td style="padding:18px 28px 24px;border-top:1px solid #2a2a2a;">
-              <p style="margin:0 0 4px;font-size:14px;font-weight:700;color:#ffffff;">Abdul Rehman</p>
-              <p style="margin:0 0 8px;font-size:13px;color:#a3a3a3;">Senior DevSecOps Engineer · Cloud / Kubernetes / Security</p>
-              <p style="margin:0;font-size:12px;line-height:1.7;color:#8a8a8a;">
-                <a href="${escapeHtml(siteUrl)}" style="color:#f87171;text-decoration:none;">www.abdulrehman.cz</a>
-                &nbsp;·&nbsp;
+            <td style="padding:20px 28px 24px;border-top:1px solid #2a2a2a;">
+              <p style="margin:0 0 2px;font-size:15px;font-weight:700;color:#ffffff;">Best regards,</p>
+              <p style="margin:0 0 4px;font-size:15px;font-weight:700;color:#ffffff;">Abdul Rehman</p>
+              <p style="margin:0 0 10px;font-size:13px;color:#a3a3a3;">Senior DevSecOps Engineer · Cloud / Kubernetes / Security</p>
+              <p style="margin:0;font-size:12px;line-height:1.8;color:#8a8a8a;">
+                <a href="${escapeHtml(siteUrl)}" style="color:#f87171;text-decoration:none;">www.abdulrehman.cz</a><br />
                 <a href="mailto:abdulrehman.devops@gmail.com" style="color:#f87171;text-decoration:none;">abdulrehman.devops@gmail.com</a>
               </p>
-              <p style="margin:12px 0 0;font-size:11px;color:#6b6b6b;">
-                This is an automated confirmation for ${safeName}. If you did not submit this form, you can ignore this email.
+              <p style="margin:14px 0 0;font-size:11px;color:#6b6b6b;">
+                This confirmation was sent to ${safeEmail} because a message was submitted on my contact form.
+                If this was not you, you can ignore this email.
               </p>
             </td>
           </tr>
@@ -245,7 +283,7 @@ export function buildSenderConfirmationEmail(payload: ContactPayload) {
 </html>`;
 
   return {
-    subject: `We received your message — Abdul Rehman`,
+    subject: `I have received your email — Abdul Rehman`,
     text,
     html,
   };
