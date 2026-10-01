@@ -36,3 +36,7 @@ Thumbs.db
 
 # TypeScript
 next-env.d.ts
+
+# Local / media leftovers
+*.mp4
+tsconfig.tsbuildinfo
