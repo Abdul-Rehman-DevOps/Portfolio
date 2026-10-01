@@ -177,18 +177,12 @@ export default function Hero() {
     >
       <div className="grid min-h-[calc(100vh-7rem)] items-center gap-10 pb-16 md:grid-cols-[1fr_0.9fr] md:gap-12">
         <div className="relative z-10 max-w-2xl">
-          <Reveal delay={0} once>
-            <p className="mb-5 font-mono text-xs font-semibold uppercase tracking-[0.22em] text-red-500">
-              DevOps / DevSecOps / Cloud Engineer
-            </p>
-          </Reveal>
-
           <div className="min-h-[1.1em]">
             <TypewriterHeadline />
           </div>
 
           <Reveal delay={130} once>
-            <h2 className="mt-3 font-display text-[clamp(1.55rem,3.4vw,2.55rem)] font-black leading-tight text-red-600 drop-shadow-[0_0_24px_rgba(220,38,38,0.35)]">
+            <h2 className="mt-3 font-display text-[clamp(1.25rem,2.7vw,2.05rem)] font-black leading-tight text-red-600 drop-shadow-[0_0_24px_rgba(220,38,38,0.35)]">
               Senior DevOps Engineer / DevSecOps / Cloud Engineer
             </h2>
           </Reveal>

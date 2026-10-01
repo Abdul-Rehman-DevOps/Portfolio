@@ -10,7 +10,7 @@ import {
   useState,
 } from 'react';
 import { profile, resume } from '@/lib/site';
-import { useShell } from './ShellProvider';
+import { notifyShellReady, useShell } from './ShellProvider';
 
 type Line = {
   id: number;
@@ -296,7 +296,6 @@ function runCommand(raw: string): CommandResult[] {
 export default function TerminalShell() {
   const { isOpen, closeShell } = useShell();
   const [rendered, setRendered] = useState(false);
-  const [expanded, setExpanded] = useState(false);
   const [value, setValue] = useState('');
   const [lines, setLines] = useState<Line[]>([]);
   const [history, setHistory] = useState<string[]>([]);
@@ -310,39 +309,43 @@ export default function TerminalShell() {
     if (container) {
       container.scrollTop = container.scrollHeight;
     }
-    endRef.current?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   }, []);
+
+  // Mount panel content as soon as open; height follows `isOpen` on the same render.
+  useLayoutEffect(() => {
+    if (isOpen) setRendered(true);
+  }, [isOpen]);
 
   useEffect(() => {
     if (isOpen) {
       setLines(buildBootLines());
       setValue('');
       setHistoryIndex(-1);
-      setRendered(true);
-      const frame = window.requestAnimationFrame(() => setExpanded(true));
       const focusTimer = window.setTimeout(() => {
-        inputRef.current?.focus();
+        inputRef.current?.focus({ preventScroll: true });
         scrollToLatest();
-      }, 220);
-      return () => {
-        window.cancelAnimationFrame(frame);
-        window.clearTimeout(focusTimer);
-      };
+      }, 120);
+      return () => window.clearTimeout(focusTimer);
     }
 
-    setExpanded(false);
     const timer = window.setTimeout(() => {
       setRendered(false);
       setLines([]);
       setValue('');
-    }, 280);
+    }, 200);
     return () => window.clearTimeout(timer);
   }, [isOpen, scrollToLatest]);
 
+  // After the Shell has real height in the document, signal ONE scroll (no retries).
   useLayoutEffect(() => {
-    if (!expanded) return;
+    if (!isOpen || !rendered) return;
+    notifyShellReady();
+  }, [isOpen, rendered]);
+
+  useLayoutEffect(() => {
+    if (!isOpen) return;
     scrollToLatest();
-  }, [lines, expanded, scrollToLatest]);
+  }, [lines, isOpen, scrollToLatest]);
 
   const submit = useCallback(
     (raw: string) => {
@@ -411,8 +414,8 @@ export default function TerminalShell() {
 
   return (
     <div
-      className={`grid w-full transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${
-        expanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+      className={`grid w-full transition-opacity duration-200 ease-out motion-reduce:transition-none ${
+        isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
       }`}
       aria-hidden={!isOpen}
       role="region"
@@ -422,8 +425,9 @@ export default function TerminalShell() {
         <div className="mx-auto w-full max-w-4xl pb-10 pt-2">
           {rendered && (
             <div
+              data-shell-panel
               className="overflow-hidden rounded-xl border border-red-500/25 bg-[#0a0707] shadow-[0_0_36px_rgba(127,29,29,0.16)]"
-              onClick={() => inputRef.current?.focus()}
+              onClick={() => inputRef.current?.focus({ preventScroll: true })}
             >
               <div className="flex items-center justify-between gap-3 border-b border-white/10 bg-black/55 px-3 py-2.5 sm:px-4">
                 <div className="flex min-w-0 items-center gap-2.5">

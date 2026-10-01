@@ -26,7 +26,7 @@ const navEntries: NavEntry[] = [
 
 export default function Nav() {
   const pathname = usePathname();
-  const { openShell, isOpen } = useShell();
+  const { openShell } = useShell();
 
   function handleShellClick() {
     if (pathname !== '/') {
@@ -34,12 +34,6 @@ export default function Nav() {
       return;
     }
     openShell();
-    window.setTimeout(() => {
-      document.getElementById('portfolio-shell')?.scrollIntoView({
-        behavior: 'smooth',
-        block: 'nearest',
-      });
-    }, isOpen ? 0 : 40);
   }
 
   return (
