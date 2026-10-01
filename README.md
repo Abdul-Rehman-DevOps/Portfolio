@@ -66,7 +66,7 @@ src/
   lib/
     site.ts              Shared site constants
 public/
-  AbdulRehmanResume.pdf
+  Abdul_Rehman_Resume.pdf
   favicon.png
   apple-icon.png
   google2f070eaf3dd2d678.html
@@ -211,7 +211,7 @@ Do not remove these files after deployment:
 - Google verification meta value in `src/app/layout.tsx`
 - `public/sitemap.xml`
 - `public/robots.txt`
-- `public/AbdulRehmanResume.pdf`
+- `public/Abdul_Rehman_Resume.pdf`
 - `public/favicon.png`
 - `public/apple-icon.png`
 
@@ -222,7 +222,7 @@ Removing the Google verification file or meta tag can cause Search Console verif
 Update profile/resume:
 
 - Replace `public/profile.png`
-- Replace `public/AbdulRehmanResume.pdf`
+- Replace `public/Abdul_Rehman_Resume.pdf`
 
 Update experience:
 

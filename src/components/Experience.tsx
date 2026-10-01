@@ -16,7 +16,7 @@ export default function Experience() {
           id="experience-heading"
           eyebrow="Timeline"
           title="Experience"
-          lead="A production-focused path from Linux systems administration to DevOps, cloud platforms, Kubernetes, AI infrastructure, Web3 workloads, and security-driven delivery."
+          lead="From enterprise Linux administration to DevOps, multi-cloud platforms, Kubernetes, DevSecOps pipelines, AI/GPU workloads, and Web3 infrastructure operations."
           className="mb-10 sm:mb-12"
         />
       </Reveal>

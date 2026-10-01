@@ -6,27 +6,31 @@ import SectionHeader from './SectionHeader';
 const signals = [
   {
     metric: 'Delivery confidence',
-    detail: 'Clean pipelines with quality gates, image scanning, dependency checks, artifact promotion, and GitOps-controlled releases.',
+    detail:
+      'Pipelines with quality gates, image scanning, dependency checks, secrets detection, and GitOps-controlled promotions across environments.',
   },
   {
     metric: 'Platform ownership',
-    detail: 'Kubernetes operations, ingress, autoscaling, resource limits, RBAC, service health, and production-grade visibility.',
+    detail:
+      'EKS/AKS operations, ingress, autoscaling, RBAC, service mesh visibility, and production-grade metrics and logs.',
   },
   {
     metric: 'Security by design',
-    detail: 'IAM, network boundaries, secrets, scanning, access control, and least-privilege defaults baked into the platform.',
+    detail:
+      'IAM, network boundaries, secrets management, shift-left scanning, and least-privilege defaults in cloud and cluster layers.',
   },
   {
-    metric: 'High-trust workloads',
-    detail: 'AI, Web3, APIs, client infrastructure, and data-heavy systems where drift, downtime, and weak recovery are expensive.',
+    metric: 'High-stakes workloads',
+    detail:
+      'AI/GPU applications, Web3 node/RPC infrastructure, and multi-cloud systems where drift, downtime, and weak recovery are expensive.',
   },
 ];
 
 const outcomes = [
-  'Faster releases without fragile manual steps',
-  'Cleaner rollback, audit, and promotion paths',
-  'Stronger security across cloud, cluster, and pipeline layers',
-  'Sharper incident visibility and calmer platform ownership',
+  'Repeatable releases with security gates before production',
+  'Declarative GitOps promotions and clearer rollback paths',
+  'Hardened IAM, network, and cluster posture',
+  'Faster incident triage through metrics, logs, and dashboards',
 ];
 
 export default function Rating() {
@@ -35,15 +39,15 @@ export default function Rating() {
       <Reveal>
         <SectionHeader
           id="proof-heading"
-          eyebrow="Proof"
-          title="What makes the work valuable."
-          lead="Strong DevOps work is not only tools. It is judgment, operating discipline, security awareness, and the ability to keep systems reliable when pressure is real."
+          eyebrow="Outcomes"
+          title="What production ownership looks like."
+          lead="Effective platform work shows up as controlled releases, enforceable security baselines, observable runtimes, and infrastructure teams can operate under pressure."
           className="mb-8 sm:mb-10"
         />
       </Reveal>
 
       <div className="grid gap-5 lg:grid-cols-[0.9fr_1.1fr]">
-        <Reveal delay={40}>
+        <Reveal delay={40} variant="scale">
           <div className="card-surface h-full p-6 sm:p-7">
             <p className="text-xs font-mono uppercase tracking-[0.18em] text-subtle">Operational outcomes</p>
             <ul className="mt-5 space-y-4">

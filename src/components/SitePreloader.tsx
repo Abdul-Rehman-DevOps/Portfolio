@@ -11,11 +11,24 @@ export default function SitePreloader() {
   const [leaving, setLeaving] = useState(false);
 
   useEffect(() => {
+    // One-time initial/reload scroll reset only (does not run on later navigation clicks).
+    try {
+      if ('scrollRestoration' in window.history) {
+        window.history.scrollRestoration = 'manual';
+      }
+    } catch {
+      // ignore
+    }
+    window.scrollTo(0, 0);
+
+    const onLoad = () => window.scrollTo(0, 0);
+    window.addEventListener('load', onLoad, { once: true });
+
     const alreadyShown = window.sessionStorage.getItem('portfolio-loader-seen') === 'true';
     if (alreadyShown) {
       setVisible(false);
       markPortfolioReady();
-      return;
+      return () => window.removeEventListener('load', onLoad);
     }
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -26,6 +39,7 @@ export default function SitePreloader() {
       setLeaving(true);
       markPortfolioReady();
       window.sessionStorage.setItem('portfolio-loader-seen', 'true');
+      window.scrollTo(0, 0);
     }, showFor);
     const hideTimer = window.setTimeout(() => {
       setVisible(false);
@@ -35,6 +49,7 @@ export default function SitePreloader() {
     const safetyTimer = window.setTimeout(markPortfolioReady, showFor + fadeFor + 200);
 
     return () => {
+      window.removeEventListener('load', onLoad);
       window.clearTimeout(leaveTimer);
       window.clearTimeout(hideTimer);
       window.clearTimeout(safetyTimer);
@@ -56,18 +71,12 @@ export default function SitePreloader() {
       <div className="absolute h-[18rem] w-[18rem] rounded-full border border-red-500/20" />
 
       <div className="relative z-10 flex flex-col items-center px-6 text-center">
-        <p className="mb-4 font-mono text-xs font-bold uppercase tracking-[0.28em] text-red-500">
-          DevSecOps Portfolio
-        </p>
         <h1 className="site-loader-text">
           Abdul Rehman<span className="text-red-600">.</span>
         </h1>
         <div className="mt-7 h-px w-56 overflow-hidden rounded-full bg-white/10">
           <div className="site-loader-line h-full w-full rounded-full bg-red-500 shadow-[0_0_28px_rgba(220,38,38,0.75)]" />
         </div>
-        <p className="mt-5 text-xs font-mono uppercase tracking-[0.18em] text-zinc-500">
-          Cloud / Kubernetes / Security / Automation
-        </p>
       </div>
     </div>
   );

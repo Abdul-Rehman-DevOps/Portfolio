@@ -7,6 +7,7 @@ import BlockchainBackground from '@/components/BlockchainBackground';
 import StructuredData from '@/components/StructuredData';
 import SitePreloader from '@/components/SitePreloader';
 import { ThemeProvider } from '@/components/ThemeProvider';
+import { ShellProvider } from '@/components/ShellProvider';
 import './globals.css';
  
 export const viewport: Viewport = {
@@ -42,34 +43,30 @@ export const metadata: Metadata = {
     apple: '/apple-icon.png',
   },
   title: {
-    default: 'Abdul Rehman | Senior DevSecOps, Cloud & Platform Engineer',
+    default: 'Abdul Rehman | Senior DevOps / DevSecOps / Cloud Engineer',
     template: '%s | Abdul Rehman',
   },
   description:
-    'Expert DevSecOps, cloud, and platform engineering portfolio by Abdul Rehman. AWS, Azure, Google Cloud, DigitalOcean, Hetzner, Vultr, Kubernetes, GitOps, secure CI/CD, AI infrastructure, Web3 systems, observability, automation, and production reliability.',
+    'Senior DevOps / DevSecOps / Cloud Engineer portfolio by Abdul Rehman. AWS, Azure, GCP, Kubernetes (EKS/AKS), Terraform, GitOps (ArgoCD/FluxCD), shift-left CI/CD security, observability, AI/GPU platforms, and Web3 infrastructure.',
   keywords: [
     'Abdul Rehman DevOps',
     'Abdul Rehman DevSecOps',
-    'best DevOps portfolio',
-    'world class DevOps portfolio',
     'senior DevOps engineer portfolio',
     'DevSecOps',
     'DevOps',
     'Platform Engineer',
     'Cloud Engineer',
-    'Cloud Architect',
     'Kubernetes',
     'AWS',
     'Azure',
     'Google Cloud',
-    'DigitalOcean',
-    'Hetzner',
-    'Vultr',
-    'cPanel',
+    'Terraform',
+    'ArgoCD',
+    'FluxCD',
+    'GitOps',
     'CI/CD',
-    'Infrastructure',
-    'Web3',
-    'MLOps',
+    'Infrastructure as Code',
+    'Web3 Infrastructure',
   ],
   authors: [{ name: 'Abdul Rehman', url: 'https://www.linkedin.com/in/abdul-rehman-a197a32b5/' }],
   creator: 'Abdul Rehman',
@@ -78,9 +75,9 @@ export const metadata: Metadata = {
     canonical: 'https://www.abdulrehman.cz/',
   },
   openGraph: {
-    title: 'Abdul Rehman | Senior DevSecOps, Cloud & Platform Engineer',
+    title: 'Abdul Rehman | Senior DevOps / DevSecOps / Cloud Engineer',
     description:
-      'A modern DevSecOps portfolio focused on AWS, Azure, Google Cloud, DigitalOcean, Hetzner, Vultr, Kubernetes, GitOps, secure CI/CD, AI infrastructure, Web3 systems, and production reliability.',
+      'Multi-cloud Kubernetes, Terraform, GitOps, shift-left CI/CD security, observability, AI/GPU platforms, and Web3 infrastructure — production platform engineering by Abdul Rehman.',
     type: 'website',
     locale: 'en_US',
     url: 'https://www.abdulrehman.cz',
@@ -90,7 +87,7 @@ export const metadata: Metadata = {
         url: '/profile.png',
         width: 1200,
         height: 1200,
-        alt: 'Abdul Rehman - DevSecOps and Cloud Engineer',
+        alt: 'Abdul Rehman - DevOps / DevSecOps / Cloud Engineer',
       },
     ],
   },
@@ -100,14 +97,14 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Abdul Rehman | Senior DevSecOps, Cloud & Platform Engineer',
+    title: 'Abdul Rehman | Senior DevOps / DevSecOps / Cloud Engineer',
     description:
-      'AWS, Azure, Google Cloud, Kubernetes, GitOps, secure CI/CD, AI infrastructure, Web3 systems, and production reliability.',
+      'AWS, Azure, GCP, Kubernetes, Terraform, GitOps, secure CI/CD, and production platform engineering.',
     images: ['/profile.png'],
   },
 };
 
-const themeInitScript = `(function(){document.documentElement.classList.add('dark');try{if(window.sessionStorage.getItem('portfolio-loader-seen')==='true'){document.documentElement.classList.add('portfolio-ready');}}catch(e){}})();`;
+const themeInitScript = `(function(){document.documentElement.classList.add('dark');try{if('scrollRestoration' in history){history.scrollRestoration='manual';}window.scrollTo(0,0);if(window.sessionStorage.getItem('portfolio-loader-seen')==='true'){document.documentElement.classList.add('portfolio-ready');}}catch(e){}})();`;
 
 export default function RootLayout({
   children,
@@ -127,13 +124,15 @@ export default function RootLayout({
           {themeInitScript}
         </Script>
         <ThemeProvider>
-          <SitePreloader />
-          <BlockchainBackground />
-          <div className="site-shell relative z-10 min-w-0 w-full" style={{ maxWidth: '100vw' }}>
-            {children}
-          </div>
-          <WhatsAppButton />
-          <CursorFollower />
+          <ShellProvider>
+            <SitePreloader />
+            <BlockchainBackground />
+            <div className="site-shell relative z-10 min-w-0 w-full" style={{ maxWidth: '100vw' }}>
+              {children}
+            </div>
+            <WhatsAppButton />
+            <CursorFollower />
+          </ShellProvider>
         </ThemeProvider>
       </body>
     </html>

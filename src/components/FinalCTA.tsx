@@ -7,19 +7,20 @@ import { resume } from '@/lib/site';
 export default function FinalCTA() {
   return (
     <section className="section-container section-rule" aria-label="Contact Abdul Rehman">
-      <Reveal>
+      <Reveal variant="scale">
         <div className="relative overflow-hidden rounded-lg border border-red-500/25 bg-black/50 p-6 shadow-[0_0_70px_rgba(127,29,29,0.2)] backdrop-blur-md sm:p-8 md:p-10">
           <div className="absolute right-0 top-0 h-48 w-48 rounded-full bg-red-600/20 blur-3xl" aria-hidden />
           <div className="relative grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
             <div>
               <p className="mb-3 text-xs font-bold uppercase tracking-[0.22em] text-red-500">
-                Let&apos;s build serious infrastructure
+                Engage for platform ownership
               </p>
               <h2 className="max-w-3xl font-display text-3xl font-black tracking-tight text-white sm:text-4xl">
-                Need DevSecOps ownership that looks good and works under pressure?
+                Need DevSecOps and cloud platform ownership that holds under production pressure?
               </h2>
               <p className="mt-4 max-w-2xl text-sm leading-relaxed text-zinc-400">
-                I am open to cloud, DevSecOps, Kubernetes, AI infrastructure, and Web3 infrastructure roles where reliability, security, and speed all matter.
+                Open to DevOps, DevSecOps, cloud, Kubernetes, AI infrastructure, and Web3 platform
+                roles where reliability, security controls, and delivery velocity all matter.
               </p>
             </div>
             <div className="flex flex-wrap gap-3 md:justify-end">

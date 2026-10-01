@@ -104,10 +104,10 @@ export default function ContactPage() {
         <div className="mx-auto w-full max-w-2xl animate-fade-in-up">
           <p className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.22em] text-red-500">Contact</p>
           <h1 className="mb-1.5 font-display text-2xl font-black tracking-tight text-heading sm:text-3xl">
-            Let&apos;s build reliable infrastructure.
+            Discuss platform, cloud, or DevSecOps work.
           </h1>
           <p className="mb-4 max-w-prose text-sm leading-relaxed text-subtle">
-            Open to DevSecOps, cloud, platform engineering, AI infrastructure, and Web3 infrastructure roles.
+            Open to DevOps, DevSecOps, multi-cloud Kubernetes, CI/CD security, AI/GPU platforms, and Web3 infrastructure roles.
           </p>
 
           <div className="card-surface relative mb-4 overflow-hidden p-4 sm:p-5">
@@ -167,7 +167,7 @@ export default function ContactPage() {
                   type="text"
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
-                  placeholder="What's this about?"
+                  placeholder="e.g. Kubernetes platform / DevSecOps engagement"
                   className="form-input !py-2.5"
                   disabled={blocked}
                 />
@@ -181,7 +181,7 @@ export default function ContactPage() {
                   rows={3}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Tell me what you are building..."
+                  placeholder="Share the environment, constraints, and what you need owned…"
                   className="form-input min-h-[72px] resize-none !py-2.5"
                   required
                   disabled={blocked}
