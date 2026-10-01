@@ -1,280 +1,182 @@
 # Abdul Rehman Portfolio
 
-Modern DevSecOps, cloud, and platform engineering portfolio for Abdul Rehman.
+Premium DevOps / DevSecOps / Cloud engineering portfolio for **Abdul Rehman**.
 
-Live site: https://abdulrehman-devops.duckdns.org/
+**Live site:** [https://www.abdulrehman.cz](https://www.abdulrehman.cz)
 
-This portfolio is built to present Abdul Rehman as a professional DevSecOps and cloud engineer with strong focus on secure CI/CD, Kubernetes, multi-cloud infrastructure, automation, production reliability, AI infrastructure, and Web3 systems.
+Built to present a senior platform engineer focused on secure CI/CD, Kubernetes, multi-cloud infrastructure, GitOps, observability, AI workloads, and Web3 systems — with an interactive terminal shell and a production-grade contact flow.
 
 ## Highlights
 
-- Modern black/red developer aesthetic with responsive layout.
-- SEO-ready metadata for Google Search and social sharing.
-- Google Search Console verification included.
-- Static sitemap and robots file included.
-- Schema.org structured data for Person, WebSite, and ProfilePage.
-- Resume download support.
-- One-time aesthetic loading animation.
-- Animated skill orbit around profile image.
-- Red neon border hover effects on cards.
-- Mobile-friendly layout for modern browsers.
-- Static export support for simple hosting.
+- Dark black / deep-red technical aesthetic with responsive layout
+- Infrastructure-inspired system initialization loader (one-time per session)
+- Interactive inline **Shell** (CLI) between Hero and About — open from Hero or Nav, restore scroll on close
+- Hero with typewriter name, role hierarchy, and animated skill orbit around the profile image
+- Resume-aligned About, Skills, Experience, and Projects sections
+- Contact page with SMTP API (`nodemailer`), owner notification + sender confirmation emails
+- SEO metadata, Open Graph / Twitter cards, sitemap, robots, and Schema.org structured data
+- Google Search Console verification support
+- Resume download (`Abdul_Rehman_Resume.pdf`)
+- `prefers-reduced-motion` handling for animations and loader timing
 
 ## Tech Stack
 
-- Next.js 14
-- React 18
-- TypeScript
-- Tailwind CSS
-- Static export with `output: 'export'`
+| Layer | Choice |
+| --- | --- |
+| Framework | Next.js 14 (App Router) |
+| UI | React 18, TypeScript, Tailwind CSS |
+| Email | Nodemailer + `/api/contact` (Node runtime) |
+| Hosting target | Node-capable host (`next start` / Vercel) — **not** static `output: 'export'` (API routes require a server) |
 
 ## Main Sections
 
-- Hero intro with full name, role, and rotating skill orbit.
-- About section focused on DevSecOps and platform engineering.
-- Operating model section showing work approach.
-- Full skills section based on resume/CV skills.
-- Rating and credibility section.
-- Experience section with resume-style work history.
-- Final call-to-action section.
-- Contact page.
+1. **Loader** — production-style init sequence (core, paths, status steps, progress), then fades into the site  
+2. **Hero** — name, role, summary CTAs (Contact, Download Resume, Shell), skill orbit + profile image  
+3. **Shell** (on demand) — expandable terminal in page flow; not a modal/overlay  
+4. **About** — professional narrative aligned with the resume  
+5. **Operating model** — how work is approached  
+6. **Skills** — domain-grouped capabilities from resume data  
+7. **Rating / credibility**  
+8. **Experience** — resume-style history  
+9. **Projects** — selected work highlights  
+10. **Final CTA** + footer  
+11. **Contact** (`/contact`) — form → `/api/contact`
 
-Project sections were intentionally removed from the public site because the portfolio is positioned around expertise, skills, experience, and professional credibility instead of listing every project.
+### Interactive Shell
+
+Open from the Hero **Shell** button or Nav **Shell**. Same shared state (`ShellProvider`).
+
+- Smooth scroll to `#portfolio-shell` on open  
+- Close via **Close Shell** or `quit` / `exit` restores the exact pre-open scroll position  
+- Commands include: `help`, `whoami`, `about`, `skills`, `experience`, `projects`, `resume`, `contact`, `neofetch`, `date`, `clear`, `quit`, plus a few easter eggs  
 
 ## Project Structure
 
 ```text
 src/
   app/
-    page.tsx             Main portfolio page
-    layout.tsx           Global metadata, fonts, schema, background, loader
-    globals.css          Global styles, animations, card effects
-    contact/             Contact route
+    page.tsx                 Home (Hero → CTA sections)
+    layout.tsx               Metadata, fonts, ShellProvider, background, loader
+    globals.css              Theme, animations, loader, orbit, card effects
+    contact/                 Contact page + layout
+    api/contact/route.ts     SMTP contact API (Node)
   components/
-    Hero.tsx             Main hero and skill orbit
-    About.tsx            About section
-    OperatingModel.tsx   Work approach section
-    Skills.tsx           Skills grouped by domain
-    Experience.tsx       Experience timeline/cards
-    FinalCTA.tsx         Closing CTA
-    StructuredData.tsx   Schema.org JSON-LD
-    SitePreloader.tsx    One-time loading animation
-    Nav.tsx              Navigation
-    Contact.tsx          Contact section/form UI
+    SitePreloader.tsx        System initialization loader
+    Nav.tsx                  Fixed nav (incl. Shell + Resume)
+    Hero.tsx                 Hero + inline Shell mount (#portfolio-shell)
+    ShellProvider.tsx        Shared open/close + scroll capture/restore
+    TerminalShell.tsx        Expandable terminal UI + commands
+    About.tsx / Skills.tsx / Experience.tsx / Projects.tsx
+    OperatingModel.tsx / Rating.tsx / FinalCTA.tsx
+    StructuredData.tsx       Schema.org JSON-LD
+    Reveal.tsx               Scroll reveal
+    WhatsAppButton.tsx / CursorFollower.tsx / BlockchainBackground.tsx
   data/
-    experience.ts        Experience content
+    experience.ts / skills.ts / projects.ts
   lib/
-    site.ts              Shared site constants
+    site.ts                  Profile, resume paths, social links
+    emailTemplates.ts        Contact email HTML
+  hooks/
+    useInView.ts
 public/
   Abdul_Rehman_Resume.pdf
-  favicon.png
-  apple-icon.png
-  google2f070eaf3dd2d678.html
   profile.png
-  robots.txt
-  sitemap.xml
+  favicon.png / apple-icon.png
+  robots.txt / sitemap.xml
+  google2f070eaf3dd2d678.html
 ```
 
 ## Getting Started
 
-Install dependencies:
-
 ```bash
 npm install
-```
-
-Run the local development server:
-
-```bash
 npm run dev
 ```
 
-Open:
+Open [http://localhost:3000](http://localhost:3000) (or the port Next prints if 3000 is busy).
 
-```text
-http://localhost:3000
-```
+### Contact API (local / production)
 
-Build the static site:
+Set SMTP-related env vars for `/api/contact` (see `src/app/api/contact/route.ts`), for example:
 
-```bash
-npm run build
-```
+- SMTP host / port / user / pass (or your provider’s equivalents)
+- Optional `SITE_URL` (defaults to `https://www.abdulrehman.cz`)
 
-The generated static site is exported to:
+Without valid mail credentials, the contact form cannot send mail.
 
-```text
-out/
-```
+## Scripts
 
-## Available Scripts
-
-```bash
-npm run dev
-```
-
-Starts the Next.js development server.
-
-```bash
-npm run build
-```
-
-Builds and exports the static portfolio.
-
-```bash
-npm run start
-```
-
-Starts the production Next.js server. For static hosting, use the exported `out/` folder instead.
-
-```bash
-npm run lint
-```
-
-Runs Next.js linting.
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Development server |
+| `npm run build` | Production build |
+| `npm run start` | Run production server (needed for API routes) |
+| `npm run lint` | Next.js ESLint |
 
 ## Deployment
 
-This portfolio is configured for static export.
+This app uses a **Node server** for the contact API. Prefer:
 
-Important config:
+- **Vercel** / similar Node hosts, or  
+- `npm run build && npm run start` behind Nginx/Caddy  
 
-- `next.config.js` uses `output: 'export'`.
-- `images.unoptimized` is enabled for static hosting compatibility.
-- `netlify.toml` builds with `npm run build`.
-- `netlify.toml` publishes the `out` directory.
+`images.unoptimized` is enabled for flexible image hosting.
 
-Deploy the `out/` folder to any static host, including:
+> Note: `netlify.toml` still references a static `out/` publish directory from an older export setup. Prefer a Node/Vercel-style deploy if you need the live contact form.
 
-- Netlify
-- Vercel static output
-- Nginx
-- Apache
-- Cloudflare Pages
-- GitHub Pages with a compatible export flow
+## SEO
 
-## SEO Checklist
+Already included:
 
-The portfolio already includes:
+- Canonical / metadata base: `https://www.abdulrehman.cz`
+- Open Graph + Twitter card metadata
+- `robots.txt` + `sitemap.xml`
+- Structured data (Person, WebSite, ProfilePage)
+- Google verification HTML + meta support
 
-- Canonical URL: `https://abdulrehman-devops.duckdns.org/`
-- Open Graph metadata
-- Twitter card metadata
-- SEO title and description
-- Google verification meta token
-- Google verification HTML file
-- `robots.txt`
-- `sitemap.xml`
-- Structured data for Person, WebSite, and ProfilePage
-
-After deployment, verify these URLs:
+After deploy, verify:
 
 ```text
-https://abdulrehman-devops.duckdns.org/
-https://abdulrehman-devops.duckdns.org/contact
-https://abdulrehman-devops.duckdns.org/sitemap.xml
-https://abdulrehman-devops.duckdns.org/robots.txt
+https://www.abdulrehman.cz/
+https://www.abdulrehman.cz/contact
+https://www.abdulrehman.cz/sitemap.xml
+https://www.abdulrehman.cz/robots.txt
 ```
 
-Then in Google Search Console:
-
-1. Inspect the homepage URL.
-2. Click "Test Live URL".
-3. Click "Request Indexing".
-4. Submit `sitemap.xml` in the Sitemaps section.
-5. Wait for Google to recrawl and update canonical/indexing details.
-
-## Search Visibility Notes
-
-Ranking for a broad name like "Abdul Rehman" takes time and authority. This site is technically ready for indexing, but Google ranking also depends on:
-
-- Consistent name and title across LinkedIn, GitHub, Medium, and other profiles.
-- Backlinks from trusted websites.
-- Regular technical articles on Medium or a blog.
-- Searchable profile pages using the same identity.
-- Strong page titles and descriptions.
-- Real engagement and mentions over time.
-
-Recommended content topics:
-
-- Who is Abdul Rehman? My Journey as a DevSecOps Engineer
-- How I Build Secure CI/CD Pipelines
-- Kubernetes Deployment Strategy for Production Apps
-- DevSecOps Roadmap for Beginners
-- AWS, Azure, and Kubernetes Lessons from Real Projects
-
-## Important Files To Keep
-
-Do not remove these files after deployment:
-
-- `public/google2f070eaf3dd2d678.html`
-- Google verification meta value in `src/app/layout.tsx`
-- `public/sitemap.xml`
-- `public/robots.txt`
-- `public/Abdul_Rehman_Resume.pdf`
-- `public/favicon.png`
-- `public/apple-icon.png`
-
-Removing the Google verification file or meta tag can cause Search Console verification problems later.
+Then request indexing and submit the sitemap in Google Search Console.
 
 ## Updating Content
 
-Update profile/resume:
-
-- Replace `public/profile.png`
-- Replace `public/Abdul_Rehman_Resume.pdf`
-
-Update experience:
-
-- Edit `src/data/experience.ts`
-
-Update skills:
-
-- Edit `src/components/Skills.tsx`
-- Edit `knowsAbout` in `src/components/StructuredData.tsx`
-
-Update SEO:
-
-- Edit `metadata` in `src/app/layout.tsx`
-- Edit schema in `src/components/StructuredData.tsx`
-- Update `public/sitemap.xml` when adding new public pages
-
-Update domain:
-
-- Replace `https://abdulrehman-devops.duckdns.org` in:
-  - `src/app/layout.tsx`
-  - `src/components/StructuredData.tsx`
-  - `public/sitemap.xml`
-  - `public/robots.txt`
+| What | Where |
+| --- | --- |
+| Profile / copy constants | `src/lib/site.ts` |
+| Experience | `src/data/experience.ts` |
+| Skills | `src/data/skills.ts` (+ hero orbit list in `Hero.tsx` if needed) |
+| Projects | `src/data/projects.ts` |
+| Resume PDF | `public/Abdul_Rehman_Resume.pdf` |
+| Profile image | `public/profile.png` |
+| SEO / domain | `src/app/layout.tsx`, `StructuredData.tsx`, `public/sitemap.xml`, `public/robots.txt` |
+| Shell commands | `src/components/TerminalShell.tsx` |
+| Loader visuals | `src/components/SitePreloader.tsx`, loader styles in `globals.css` |
+| Email copy | `src/lib/emailTemplates.ts` |
 
 ## Design Notes
 
-The design is intentionally dark, sharp, and technical:
-
-- Black/red visual identity.
-- Minimal navigation.
-- Strong typography.
-- No childish logo treatment.
-- No project overload.
-- Animated skill orbit.
-- Neon hover traces for technical-card interaction.
-- Responsive across desktop and mobile.
+- Black / near-black base, deep red accents, technical mono labels
+- Loader mimics infrastructure coming online (not a generic spinner)
+- Shell lives in document flow between Hero and About when open
+- Strong display typography for name; secondary role hierarchy under it
+- Responsive: orbit, shell, and loader simplify on smaller screens
+- Respects `prefers-reduced-motion`
 
 ## Browser Support
 
-Recommended browsers:
-
-- Chrome
-- Edge
-- Firefox
-- Safari
-
-The site uses modern CSS features for animations and masking. It also includes reduced-motion handling for users who prefer less animation.
+Chrome, Edge, Firefox, Safari (modern versions). Reduced-motion users get shorter loader timing and disabled decorative animations.
 
 ## Contact
 
-- Portfolio: https://abdulrehman-devops.duckdns.org/
-- LinkedIn: https://www.linkedin.com/in/abdul-rehman-a197a32b5/
-- GitHub: https://github.com/Abdul-Rehman-DevOps
-- Medium: https://medium.com/@abdulrehman.devops
+- Portfolio: [https://www.abdulrehman.cz](https://www.abdulrehman.cz)
+- LinkedIn: [abdul-rehman-a197a32b5](https://www.linkedin.com/in/abdul-rehman-a197a32b5/)
+- GitHub: [Abdul-Rehman-DevOps](https://github.com/Abdul-Rehman-DevOps)
+- Medium: [abdulrehman.devops](https://medium.com/@abdulrehman.devops)
 - Email: abdulrehman.devops@gmail.com
