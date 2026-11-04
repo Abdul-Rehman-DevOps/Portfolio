@@ -176,7 +176,7 @@ Chrome, Edge, Firefox, Safari (modern versions). Reduced-motion users get shorte
 ## Contact
 
 - Portfolio: [https://www.abdulrehman.cz](https://www.abdulrehman.cz)
-- LinkedIn: [abdul-rehman-a197a32b5](https://www.linkedin.com/in/abdul-rehman-a197a32b5/)
+- LinkedIn: [abdulrehman-devops](https://www.linkedin.com/in/abdulrehman-devops/)
 - GitHub: [Abdul-Rehman-DevOps](https://github.com/Abdul-Rehman-DevOps)
 - Medium: [abdulrehman.devops](https://medium.com/@abdulrehman.devops)
 - Email: abdulrehman.devops@gmail.com

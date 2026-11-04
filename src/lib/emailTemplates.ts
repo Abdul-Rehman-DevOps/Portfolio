@@ -175,7 +175,7 @@ export function buildSenderConfirmationEmail(payload: ContactPayload) {
     `Email: ${emailAddress}`,
     `Phone / WhatsApp: ${phoneDisplay}`,
     `Website: ${siteUrl}`,
-    'LinkedIn: https://www.linkedin.com/in/abdul-rehman-a197a32b5/',
+    'LinkedIn: https://www.linkedin.com/in/abdulrehman-devops/',
   ].join('\n');
 
   const html = `<!DOCTYPE html>
@@ -224,7 +224,7 @@ export function buildSenderConfirmationEmail(payload: ContactPayload) {
                       Website:
                       <a href="${escapeHtml(siteUrl)}" style="color:${palette.accentSoft};text-decoration:none;">www.abdulrehman.cz</a><br />
                       LinkedIn:
-                      <a href="https://www.linkedin.com/in/abdul-rehman-a197a32b5/" style="color:${palette.accentSoft};text-decoration:none;">View profile</a>
+                      <a href="https://www.linkedin.com/in/abdulrehman-devops/" style="color:${palette.accentSoft};text-decoration:none;">View profile</a>
                     </p>
                   </td>
                 </tr>

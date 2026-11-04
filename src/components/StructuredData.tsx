@@ -13,7 +13,7 @@ const personSchema = {
     addressCountry: 'PK',
   },
   sameAs: [
-    'https://www.linkedin.com/in/abdul-rehman-a197a32b5/',
+    'https://www.linkedin.com/in/abdulrehman-devops/',
     'https://github.com/Abdul-Rehman-DevOps',
     'https://medium.com/@abdulrehman.devops',
     'https://x.com/AbdulRehma2995',

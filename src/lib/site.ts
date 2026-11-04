@@ -12,7 +12,7 @@ export const profile = {
   phone: '+923039692131',
   phoneDisplay: '+92 303 9692131',
   website: 'https://www.abdulrehman.cz',
-  linkedin: 'https://www.linkedin.com/in/abdul-rehman-a197a32b5/',
+  linkedin: 'https://www.linkedin.com/in/abdulrehman-devops/',
   github: 'https://github.com/Abdul-Rehman-DevOps',
   summary:
     'Senior DevOps / DevSecOps / Cloud Engineer with nearly 5 years across Linux administration, DevOps, cloud engineering, and cloud security. Hands-on with AWS, Microsoft Azure, and Google Cloud (GCP), Kubernetes (EKS, AKS), Terraform, GitOps (ArgoCD, FluxCD), and CI/CD (Jenkins, GitHub Actions, GitLab CI/CD). Embeds shift-left security into delivery pipelines with SAST, DAST, dependency and container image scanning, secrets management, and least-privilege IAM. Builds secure, scalable, highly available cloud-native platforms for distributed systems, AI/ML applications, and Web3/blockchain infrastructure.',

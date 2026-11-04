@@ -68,7 +68,7 @@ export const metadata: Metadata = {
     'Infrastructure as Code',
     'Web3 Infrastructure',
   ],
-  authors: [{ name: 'Abdul Rehman', url: 'https://www.linkedin.com/in/abdul-rehman-a197a32b5/' }],
+  authors: [{ name: 'Abdul Rehman', url: 'https://www.linkedin.com/in/abdulrehman-devops/' }],
   creator: 'Abdul Rehman',
   publisher: 'Abdul Rehman',
   alternates: {

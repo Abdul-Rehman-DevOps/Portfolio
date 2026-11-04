@@ -223,7 +223,7 @@ export default function ContactPage() {
               0303-9692131
             </a>
             <a
-              href="https://www.linkedin.com/in/abdul-rehman-a197a32b5/"
+              href="https://www.linkedin.com/in/abdulrehman-devops/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-red-500 transition-colors hover:text-red-400"
