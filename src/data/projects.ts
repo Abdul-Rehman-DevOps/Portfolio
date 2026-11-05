@@ -11,35 +11,35 @@ export const portfolioProjects: PortfolioProject[] = [
     title: 'Multi-cloud Kubernetes platforms',
     context: 'Funavry Technologies',
     summary:
-      'Production EKS and AKS platforms with GitOps (ArgoCD, FluxCD), Karpenter/KEDA autoscaling, Istio/Kiali service mesh, Terraform provisioning, and hardened RBAC/network policies.',
-    stack: ['AWS EKS', 'Azure AKS', 'ArgoCD', 'FluxCD', 'Terraform', 'Istio', 'Karpenter', 'KEDA'],
+      '3–5 production clusters on EKS, AKS, and GKE with GitOps (ArgoCD, FluxCD), Terraform provisioning, and KEDA/Karpenter autoscaling on Spot that cut compute cost by ~50%.',
+    stack: ['AWS EKS', 'Azure AKS', 'Google GKE', 'ArgoCD', 'FluxCD', 'Terraform', 'Karpenter', 'KEDA', 'Istio'],
   },
   {
     title: 'Shift-left DevSecOps pipelines',
     context: 'Funavry / Forbmax',
     summary:
-      'CI/CD with automated SAST, DAST, dependency and container image scanning, secrets detection, and quality gates that block vulnerable builds before deployment across GitHub Actions, GitLab CI/CD, and Jenkins.',
-    stack: ['GitHub Actions', 'GitLab CI/CD', 'Jenkins', 'SonarQube', 'Trivy', 'OWASP', 'Semgrep'],
+      'CI/CD that fails builds on critical findings before deployment: SAST, DAST, SCA and image scanning, and secrets detection across GitHub Actions, GitLab CI/CD, and Jenkins.',
+    stack: ['GitHub Actions', 'GitLab CI/CD', 'Jenkins', 'Semgrep', 'SonarQube', 'OWASP ZAP', 'Trivy', 'Gitleaks'],
   },
   {
     title: 'AI / GPU workload infrastructure',
     context: 'IKONIC',
     summary:
-      'Containerized Python/React AI applications and GPU-enabled workloads on AWS EKS and multi-cloud container platforms, with CI/CD, image scanning, and capacity sized for compute demand.',
-    stack: ['AWS EKS', 'Docker', 'GitHub Actions', 'ECR', 'GCP', 'DigitalOcean'],
+      'Containerized Python/React AI applications and GPU-enabled inference workloads on AWS EKS, Google GKE, and DigitalOcean, with GitHub Actions promotion from dev to production.',
+    stack: ['AWS EKS', 'Google GKE', 'DigitalOcean', 'Docker', 'GitHub Actions', 'ECR', 'Artifact Registry'],
   },
   {
     title: 'Blockchain node & RPC infrastructure',
     context: 'Funavry Technologies',
     summary:
-      'Distributed and hybrid blockchain node hosting with high-availability RPC infrastructure, private networking, IAM/RBAC, secrets management, and encrypted service-to-service traffic.',
-    stack: ['Multi-cloud', 'Kubernetes', 'IAM/RBAC', 'Private networking', 'RPC'],
+      'Multi-node blockchain infrastructure with load-balanced RPC endpoints across cloud and hybrid nodes for high availability.',
+    stack: ['Multi-cloud', 'Kubernetes', 'Load balancing', 'IAM/RBAC', 'RPC'],
   },
   {
     title: 'On-premises Kubernetes platform',
     context: 'Forbmax',
     summary:
-      'On-premises Kubernetes cluster lifecycle covering scheduling, ingress (Nginx/Traefik), storage, Helm deployments, ArgoCD GitOps, and Prometheus/Grafana observability.',
-    stack: ['Kubernetes', 'Helm', 'ArgoCD', 'Nginx', 'Traefik', 'Prometheus', 'Grafana', 'Ansible'],
+      '3–4 clusters across cloud and an on-premises data center running a 30+ microservice media-streaming platform, with ArgoCD GitOps, Helm, NGINX/Traefik ingress, and Prometheus/Grafana.',
+    stack: ['Kubernetes', 'Helm', 'ArgoCD', 'Jenkins', 'NGINX', 'Traefik', 'Prometheus', 'Grafana', 'Ansible'],
   },
 ];

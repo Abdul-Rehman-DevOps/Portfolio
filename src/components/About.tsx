@@ -17,7 +17,7 @@ export default function About() {
           id="about-heading"
           eyebrow="About"
           title="Production-grade cloud platforms engineered for reliability, scale, and security."
-          lead="Nearly 5 years across Linux administration, DevOps, cloud engineering, and DevSecOps. Building the pipelines, clusters, IAM boundaries, and runbooks that keep production controlled."
+          lead="4+ years across Linux administration, DevOps, cloud engineering, and DevSecOps. Building the pipelines, clusters, IAM boundaries, and runbooks that keep production controlled."
           className="mb-8 sm:mb-10"
         />
       </Reveal>
@@ -27,7 +27,7 @@ export default function About() {
           <Reveal delay={40}>
             <p>
               I work across multi-cloud infrastructure (AWS, Azure, GCP), Kubernetes (EKS, AKS,
-              on-prem), Terraform, GitOps (ArgoCD, FluxCD), CI/CD, observability, and shift-left
+              GKE, on-prem), Terraform, GitOps (ArgoCD, FluxCD), CI/CD, observability, and shift-left
               security. The focus is the platform layer behind shipping teams: declarative
               deployments, security gates in the pipeline, least-privilege access, and operational
               visibility when incidents happen.

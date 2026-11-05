@@ -15,7 +15,7 @@ const orbitSkills = [
   'GCP',
   'DigitalOcean',
   'Hetzner',
-  'Vultr',
+  'GKE',
   'EKS',
   'AKS',
   'ECS',

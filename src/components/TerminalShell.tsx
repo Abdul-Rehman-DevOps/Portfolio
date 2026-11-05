@@ -61,7 +61,7 @@ function buildNeofetchOutput() {
     'Stack     Terraform | GitOps | CI/CD',
     'Cloud     AWS | Azure | GCP',
     'Runtime   Linux | Docker | Kubernetes',
-    'Exp       ~5 years',
+    'Exp       4+ years',
     'Status    Open to opportunities',
   ];
 
@@ -150,7 +150,7 @@ function runCommand(raw: string): CommandResult[] {
           text: [
             'Abdul Rehman',
             'Senior DevOps / DevSecOps / Cloud Engineer',
-            '~5 years in production infrastructure',
+            '4+ years in production infrastructure',
             'Focus: Cloud | Kubernetes | IaC | CI/CD | Security',
             'Domains: AI workloads | Web3 infrastructure',
           ].join('\n'),
@@ -185,10 +185,10 @@ function runCommand(raw: string): CommandResult[] {
           text: [
             'Experience',
             '──────────',
-            '~5 years production engineering',
+            '4+ years production engineering',
             '',
             'Cloud        Multi-cloud infrastructure',
-            'Platform     Kubernetes / EKS / AKS',
+            'Platform     Kubernetes / EKS / AKS / GKE',
             'Automation   Terraform / Ansible',
             'Delivery     CI/CD / GitOps',
             'Security     IAM / DevSecOps controls',
@@ -234,7 +234,7 @@ function runCommand(raw: string): CommandResult[] {
           text: [
             'Selected Projects',
             '─────────────────',
-            'Kubernetes Platform     Multi-cloud EKS / AKS / GitOps',
+            'Kubernetes Platform     Multi-cloud EKS / AKS / GKE / GitOps',
             'DevSecOps Pipelines     SAST / DAST / image scanning',
             'AI / GPU Platform       Containerized AI workloads',
             'Web3 Infrastructure     Nodes / RPC / HA hosting',
@@ -257,7 +257,7 @@ function runCommand(raw: string): CommandResult[] {
           kind: 'output',
           text: [
             'Cloud      AWS | Azure | GCP | Hetzner | DigitalOcean',
-            'Platform   Kubernetes | Docker | EKS | AKS',
+            'Platform   Kubernetes | Docker | EKS | AKS | GKE',
             'IaC        Terraform | Ansible',
             'GitOps     ArgoCD | FluxCD',
             'CI/CD      Jenkins | GitHub Actions | GitLab CI/CD',

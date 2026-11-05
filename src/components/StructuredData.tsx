@@ -36,6 +36,7 @@ const personSchema = {
     'Kubernetes',
     'Amazon EKS',
     'Azure AKS',
+    'Google GKE',
     'Terraform',
     'GitOps',
     'ArgoCD',

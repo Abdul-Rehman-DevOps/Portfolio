@@ -12,7 +12,7 @@ const signals = [
   {
     metric: 'Platform ownership',
     detail:
-      'EKS/AKS operations, ingress, autoscaling, RBAC, service mesh visibility, and production-grade metrics and logs.',
+      'EKS/AKS/GKE operations, ingress, autoscaling, RBAC, service mesh visibility, and production-grade metrics and logs.',
   },
   {
     metric: 'Security by design',

@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     template: '%s | Abdul Rehman',
   },
   description:
-    'Senior DevOps / DevSecOps / Cloud Engineer portfolio by Abdul Rehman. AWS, Azure, GCP, Kubernetes (EKS/AKS), Terraform, GitOps (ArgoCD/FluxCD), shift-left CI/CD security, observability, AI/GPU platforms, and Web3 infrastructure.',
+    'Senior DevOps / DevSecOps / Cloud Engineer portfolio by Abdul Rehman. AWS, Azure, GCP, Kubernetes (EKS/AKS/GKE), Terraform, GitOps (ArgoCD/FluxCD), shift-left CI/CD security, observability, AI/GPU platforms, and Web3 infrastructure.',
   keywords: [
     'Abdul Rehman DevOps',
     'Abdul Rehman DevSecOps',

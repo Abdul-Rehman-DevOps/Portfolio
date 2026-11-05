@@ -6,7 +6,7 @@ export const resume = {
 export const profile = {
   name: 'Abdul Rehman',
   role: 'Senior DevOps / DevSecOps / Cloud Engineer',
-  experienceYears: '~5 years',
+  experienceYears: '4+ years',
   location: 'Islamabad, Pakistan',
   email: 'abdulrehman.devops@gmail.com',
   phone: '+923039692131',
@@ -15,7 +15,7 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/abdulrehman-devops/',
   github: 'https://github.com/Abdul-Rehman-DevOps',
   summary:
-    'Senior DevOps / DevSecOps / Cloud Engineer with nearly 5 years across Linux administration, DevOps, cloud engineering, and cloud security. Hands-on with AWS, Microsoft Azure, and Google Cloud (GCP), Kubernetes (EKS, AKS), Terraform, GitOps (ArgoCD, FluxCD), and CI/CD (Jenkins, GitHub Actions, GitLab CI/CD). Embeds shift-left security into delivery pipelines with SAST, DAST, dependency and container image scanning, secrets management, and least-privilege IAM. Builds secure, scalable, highly available cloud-native platforms for distributed systems, AI/ML applications, and Web3/blockchain infrastructure.',
+    'Senior DevOps / DevSecOps / Cloud Engineer with 4+ years of progressive experience, from Linux systems administration to building, securing, and running production Kubernetes platforms on AWS, Microsoft Azure, and Google Cloud (GCP) for AI/ML (GPU) workloads, SaaS products, and Web3/blockchain infrastructure. Combines Terraform, GitOps, and shift-left security to ship fast without compromising production: cut deployment time from 15 to under 4 minutes, reduced compute cost by ~50%, and leads incident response and root-cause analysis for production systems.',
   coreTech: [
     'Kubernetes',
     'Terraform',
@@ -31,8 +31,8 @@ export const profile = {
     'Prometheus',
     'Grafana',
   ],
-  cloudPlatforms: ['AWS', 'Microsoft Azure', 'Google Cloud (GCP)', 'DigitalOcean', 'Hetzner', 'Vultr'],
-  kubernetesFocus: ['EKS', 'AKS', 'Helm', 'Karpenter', 'KEDA', 'Istio', 'Kiali', 'RBAC', 'Network Policies'],
+  cloudPlatforms: ['AWS', 'Microsoft Azure', 'Google Cloud (GCP)', 'DigitalOcean', 'Hetzner'],
+  kubernetesFocus: ['EKS', 'AKS', 'GKE', 'Helm', 'Karpenter', 'KEDA', 'Istio', 'Kiali', 'RBAC', 'Network Policies'],
   securityFocus: [
     'SAST / DAST',
     'SCA & image scanning',
