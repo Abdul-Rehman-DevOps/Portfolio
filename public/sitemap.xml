@@ -3,67 +3,7 @@
   <url>
     <loc>https://www.abdulrehman.cz/</loc>
     <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
+    <changefreq>monthly</changefreq>
     <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://www.abdulrehman.cz/work</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://www.abdulrehman.cz/experience</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://www.abdulrehman.cz/stack</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.abdulrehman.cz/about</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.abdulrehman.cz/contact</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.abdulrehman.cz/work/multi-cloud-kubernetes</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.abdulrehman.cz/work/devsecops-pipelines</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.abdulrehman.cz/work/ai-gpu-infrastructure</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.abdulrehman.cz/work/blockchain-rpc</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.abdulrehman.cz/work/streaming-platform</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
   </url>
 </urlset>

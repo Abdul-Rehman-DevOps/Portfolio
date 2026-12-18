@@ -1,38 +1,43 @@
 import { ImageResponse } from 'next/og';
 
 export const runtime = 'edge';
-export const alt = 'Abdul Rehman, Senior DevOps & DevSecOps Engineer';
+export const alt = 'Abdul Rehman, Senior DevOps, DevSecOps and Cloud Engineer';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
-/** Social preview card in the site's look: paper, ink, a status line and the month strip. */
+/** Social preview in the site's black-and-red look. */
 export default function OpenGraphImage() {
-  const bars = Array.from({ length: 50 }, (_, i) => i);
-  const color = (i: number) => (i < 10 ? '#1A202B' : i < 29 ? '#263040' : i < 39 ? '#3B4A66' : i < 49 ? '#6B93FF' : '#3DDBC4');
+  const tags = ['Kubernetes', 'Terraform', 'GitOps', 'DevSecOps', 'AWS', 'Azure', 'GCP'];
   return new ImageResponse(
     (
-      <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', background: '#06080C', padding: '64px 72px', color: '#EEF1F6', fontFamily: 'sans-serif' }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderTop: '2px solid #3DDBC4', borderBottom: '1px solid #1A202B', padding: '14px 0', fontSize: 22, color: '#AAB2C0' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            <div style={{ width: 14, height: 14, borderRadius: 7, background: '#148A4C' }} />
-            All systems operational
-          </div>
-          <div>abdulrehman.cz</div>
+      <div
+        style={{
+          width: '100%',
+          height: '100%',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'center',
+          padding: '72px 80px',
+          color: '#f4f1f0',
+          fontFamily: 'sans-serif',
+          backgroundColor: '#070707',
+          backgroundImage: 'radial-gradient(circle at 85% 15%, rgba(239,29,29,.38), rgba(7,7,7,0) 55%)',
+        }}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+          <div style={{ width: 56, height: 56, borderRadius: 28, background: '#ef1d1d', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 22, fontWeight: 800 }}>AR</div>
+          <div style={{ fontSize: 24, color: '#a59f9d', letterSpacing: 4, textTransform: 'uppercase' }}>abdulrehman.cz</div>
         </div>
-        <div style={{ display: 'flex', flexDirection: 'column', marginTop: 56 }}>
-          <div style={{ fontSize: 132, fontWeight: 700, letterSpacing: -6, lineHeight: 0.9 }}>Abdul Rehman</div>
-          <div style={{ fontSize: 44, marginTop: 28, letterSpacing: -1, display: 'flex' }}>
-            Senior DevOps <span style={{ color: '#3DDBC4', margin: '0 14px' }}>&amp;</span> DevSecOps Engineer
-          </div>
+        <div style={{ display: 'flex', marginTop: 40, fontSize: 104, fontWeight: 800, letterSpacing: -4, lineHeight: 1 }}>
+          Hi, I’m <span style={{ color: '#ef1d1d', marginLeft: 28 }}>Abdul Rehman</span>
         </div>
-        <div style={{ display: 'flex', alignItems: 'flex-end', gap: 5, height: 70, marginTop: 'auto' }}>
-          {bars.map((i) => (
-            <div key={i} style={{ flex: 1, height: '100%', borderRadius: 4, background: color(i) }} />
+        <div style={{ marginTop: 24, fontSize: 40, fontWeight: 700, color: '#ef1d1d' }}>Senior DevOps / DevSecOps / Cloud Engineer</div>
+        <div style={{ display: 'flex', gap: 12, marginTop: 44 }}>
+          {tags.map((t) => (
+            <div key={t} style={{ display: 'flex', padding: '10px 20px', borderRadius: 999, border: '1px solid rgba(255,255,255,.2)', fontSize: 22, color: '#e6e0de' }}>
+              {t}
+            </div>
           ))}
-        </div>
-        <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 14, fontSize: 20, color: '#737D8F' }}>
-          <span>AWS · Azure · GCP · DigitalOcean · Hetzner · on-prem</span>
-          <span>Islamabad, Pakistan</span>
         </div>
       </div>
     ),

@@ -1,31 +1,32 @@
 # Abdul Rehman · Portfolio
 
-Personal site of **Abdul Rehman**, Senior DevOps & DevSecOps Engineer.
+Personal site of **Abdul Rehman**, Senior DevOps / DevSecOps / Cloud Engineer.
 **Live:** [www.abdulrehman.cz](https://www.abdulrehman.cz)
 
 ## Design
 
-A "production status page" for a career: warm paper, ink type and one cobalt signal colour, with a full dark theme
-(follows the OS, toggle in the nav, remembered per visitor).
+One page in black and red (Sora, Inter, JetBrains Mono), alternating dark and light sections.
 
-- **Status hero**: name, role, profile badge and a live Islamabad clock
-- **Career strip**: one bar per month in production since Oct 2022, coloured by employer; grows by itself every month
-- **Metrics**: results taken from the resume only
-- **Release history**: each role as a versioned release with an expandable changelog
-- **Systems**: platforms run in production, each with a small schematic diagram
-- **Stack**: 11 categories, keyboard-navigable tabs (a select on phones)
-- **Shell**: press `/` or `Ctrl K` for a command palette (`help`, `whoami`, `experience`, `stack`, `contact`, `resume`, `theme`...)
-- **Contact** (`/contact`): "open a ticket" form, SMTP delivery, branded auto-reply, one message per minute
-- Generated Open Graph image, JSON-LD, sitemap, `prefers-reduced-motion` support, no layout shift from fonts
+- **Hero**: name, typed role, round portrait with two counter-rotating orbits of tool logos, network background, career numbers
+- **Logo belt**: two rows of tools sliding in opposite directions
+- **About**: story, quick facts, operating principles, six areas of work
+- **How I deliver**: six-step pipeline with a travelling signal, plus an auto-sliding industries row
+- **Experience**: cards that stack on scroll (timeline on phones), with the tech used in each role
+- **Stack**: every tool with its logo, filterable by area
+- **Terminal**: a small shell (`help`, `whoami`, `skills`, `experience`, `work`, `process`, `contact`)
+- **Work**: nine systems in a pinned horizontal slider (swipe on phones)
+- **Contact**: SMTP delivery, branded auto-reply, one message per minute
+- Smooth scrolling (Lenis), reveal and tilt animations, `prefers-reduced-motion` support
+- Old addresses (`/work`, `/experience`, ...) redirect to the matching section
 
 ## Content
 
-All content lives in `src/data/*` and `src/lib/site.ts`. Edit those files to update roles, systems, skills or metrics;
-the career strip, shell and structured data update from the same data.
+Content lives in `src/data/experience.ts`, `src/data/skills.ts`, `src/data/portfolio.ts` and `src/lib/site.ts`.
+Brand logos come from [Simple Icons](https://simpleicons.org) (CC0) in `src/data/icons.ts` and are served once as `/icons.svg`.
 
 ## Stack
 
-Next.js 14 (App Router), React 18, TypeScript, plain CSS (`src/app/globals.css`), `next/font`, Nodemailer.
+Next.js 14 (App Router), React 18, TypeScript, plain CSS (`src/app/globals.css`), `next/font`, Lenis, Nodemailer.
 Needs a Node host (Vercel), not a static export, because `/api/contact` sends mail.
 
 ## Contact form environment
