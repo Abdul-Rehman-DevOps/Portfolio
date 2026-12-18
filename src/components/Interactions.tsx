@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import Lenis from 'lenis';
 
 /**
  * Page behaviour, attached to the server-rendered markup and kept deliberately light:
@@ -269,6 +270,47 @@ export default function Interactions({ roles }: { roles: string[] }) {
     }
     const late = window.setTimeout(onResize, 700);
     off.push(() => window.clearTimeout(late));
+
+    /* ---------- controlled smooth scrolling (mouse wheel and trackpad; touch stays native) ----------
+       Each wheel step is capped and the scroll can only run a short way ahead of where it is,
+       so even a hard flick glides at a steady, readable speed instead of jumping. */
+    let lenis: Lenis | null = null;
+    if (!reduce) {
+      const STEP = 110; // largest distance one wheel event may add
+      const AHEAD = () => window.innerHeight * 0.55; // furthest the target may lead the current position
+      const l = new Lenis({
+        lerp: 0.085,
+        wheelMultiplier: 0.85,
+        smoothWheel: true,
+        syncTouch: false,
+        autoRaf: true,
+        virtualScroll: (d) => {
+          if (d.event.type.includes('touch')) return true;
+          d.deltaY = Math.max(-STEP, Math.min(STEP, d.deltaY));
+          const lead = l.targetScroll - l.animatedScroll;
+          if ((d.deltaY > 0 && lead > AHEAD()) || (d.deltaY < 0 && lead < -AHEAD())) d.deltaY = 0;
+          return true;
+        },
+      });
+      lenis = l;
+      off.push(() => l.destroy());
+      if ('ResizeObserver' in window) {
+        const ro = new ResizeObserver(() => l.resize());
+        ro.observe(document.body);
+        off.push(() => ro.disconnect());
+      }
+    }
+    listen(document, 'click', (e) => {
+      const a = (e.target as Element | null)?.closest?.('a[href^="#"]') as HTMLAnchorElement | null;
+      if (!a) return;
+      const hash = a.getAttribute('href') || '';
+      const el = hash.length > 1 ? (document.querySelector(hash) as HTMLElement | null) : null;
+      if (!el) return;
+      e.preventDefault();
+      if (lenis) lenis.scrollTo(el, { offset: hash === '#home' ? 0 : -70, duration: 1.1, easing: (x: number) => 1 - Math.pow(1 - x, 3) });
+      else el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+      history.replaceState(null, '', hash);
+    });
 
     return () => off.forEach((f) => f());
   }, [roles]);
