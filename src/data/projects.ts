@@ -1,4 +1,7 @@
+export type DiagramKind = 'multicloud' | 'pipeline' | 'gpu' | 'nodes' | 'onprem';
+
 export type PortfolioProject = {
+  diagram: DiagramKind;
   title: string;
   context: string;
   summary: string;
@@ -8,6 +11,7 @@ export type PortfolioProject = {
 /** Platform workstreams derived from resume experience — not fictional side projects. */
 export const portfolioProjects: PortfolioProject[] = [
   {
+    diagram: 'multicloud',
     title: 'Multi-cloud Kubernetes platforms',
     context: 'Funavry Technologies',
     summary:
@@ -15,6 +19,7 @@ export const portfolioProjects: PortfolioProject[] = [
     stack: ['AWS EKS', 'Azure AKS', 'Google GKE', 'ArgoCD', 'FluxCD', 'Terraform', 'Karpenter', 'KEDA', 'Istio'],
   },
   {
+    diagram: 'pipeline',
     title: 'Shift-left DevSecOps pipelines',
     context: 'Funavry / Forbmax',
     summary:
@@ -22,6 +27,7 @@ export const portfolioProjects: PortfolioProject[] = [
     stack: ['GitHub Actions', 'GitLab CI/CD', 'Jenkins', 'Semgrep', 'SonarQube', 'OWASP ZAP', 'Trivy', 'Gitleaks'],
   },
   {
+    diagram: 'gpu',
     title: 'AI / GPU workload infrastructure',
     context: 'IKONIC',
     summary:
@@ -29,6 +35,7 @@ export const portfolioProjects: PortfolioProject[] = [
     stack: ['AWS EKS', 'Google GKE', 'DigitalOcean', 'Docker', 'GitHub Actions', 'ECR', 'Artifact Registry'],
   },
   {
+    diagram: 'nodes',
     title: 'Blockchain node & RPC infrastructure',
     context: 'Funavry Technologies',
     summary:
@@ -36,6 +43,7 @@ export const portfolioProjects: PortfolioProject[] = [
     stack: ['Multi-cloud', 'Kubernetes', 'Load balancing', 'IAM/RBAC', 'RPC'],
   },
   {
+    diagram: 'onprem',
     title: 'On-premises Kubernetes platform',
     context: 'Forbmax',
     summary:

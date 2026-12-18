@@ -7,7 +7,8 @@ import {
 
 export const runtime = 'nodejs';
 
-const COOLDOWN_MS = 2 * 60 * 1000;
+/** One accepted message per minute per visitor (IP and email are both checked). */
+const COOLDOWN_MS = 60 * 1000;
 const SITE_URL = process.env.SITE_URL || 'https://www.abdulrehman.cz';
 const EMAIL_REGEX = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g;
 const recentSends = new Map<string, number>();
@@ -59,18 +60,22 @@ function formatSentAt() {
 }
 
 export async function POST(req: NextRequest) {
+  // keys reserved for the cooldown; released again if sending fails
+  let reserved: string[] = [];
   try {
     const body = await req.json();
     const name = String(body?.name || '').trim();
     const emailField = String(body?.email || '').trim().toLowerCase();
     const subjectInput = String(body?.subject || '').trim();
     const message = String(body?.message || '').trim();
+    // Honeypot: real visitors never see this field. Pretend success so bots learn nothing.
+    if (String(body?.website || '').trim()) return NextResponse.json({ ok: true });
 
     if (!name || name.length > 120) {
       return NextResponse.json({ error: 'Please enter a valid name.' }, { status: 400 });
     }
     if (!message || message.length < 5 || message.length > 5000) {
-      return NextResponse.json({ error: 'Please enter a message (5–5000 characters).' }, { status: 400 });
+      return NextResponse.json({ error: 'Please enter a message (5 to 5000 characters).' }, { status: 400 });
     }
     if (subjectInput.length > 180) {
       return NextResponse.json({ error: 'Subject is too long.' }, { status: 400 });
@@ -96,7 +101,8 @@ export async function POST(req: NextRequest) {
     const now = Date.now();
     cleanRecentSends(now);
     const clientKey = getClientKey(req);
-    const lastSent = recentSends.get(clientKey);
+    const emailKey = `email:${senderEmail}`;
+    const lastSent = Math.max(recentSends.get(clientKey) || 0, recentSends.get(emailKey) || 0);
     if (lastSent && now - lastSent < COOLDOWN_MS) {
       const waitSec = Math.ceil((COOLDOWN_MS - (now - lastSent)) / 1000);
       return NextResponse.json(
@@ -105,6 +111,10 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    // reserve the slot now so two fast clicks cannot both send
+    reserved = [clientKey, emailKey];
+    reserved.forEach((k) => recentSends.set(k, now));
+
     const host = process.env.SMTP_HOST;
     const port = Number(process.env.SMTP_PORT || 587);
     const user = process.env.SMTP_USER;
@@ -112,6 +122,7 @@ export async function POST(req: NextRequest) {
     const to = process.env.CONTACT_TO || user;
 
     if (!host || !user || !pass || !to) {
+      reserved.forEach((k) => recentSends.delete(k));
       return NextResponse.json(
         { error: 'Email is not configured on the server yet.' },
         { status: 503 }
@@ -184,9 +195,9 @@ export async function POST(req: NextRequest) {
       console.error('Sender confirmation email failed:', confirmError);
     }
 
-    recentSends.set(clientKey, now);
     return NextResponse.json({ ok: true, confirmationSent, confirmationSentTo: senderEmail });
   } catch (error) {
+    reserved.forEach((k) => recentSends.delete(k));
     console.error('Contact SMTP error:', error);
     return NextResponse.json({ error: 'Failed to send message. Please try again.' }, { status: 500 });
   }

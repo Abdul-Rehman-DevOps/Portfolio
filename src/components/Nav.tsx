@@ -2,112 +2,90 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { resume } from '@/lib/site';
-import { requestShellOpen, useShell } from './ShellProvider';
+import { useEffect, useState } from 'react';
+import { Close, Menu, Moon, Sun, Terminal } from '@/components/Icons';
 
-const navItemClass =
-  'inline-flex h-8 items-center justify-center rounded-full px-3.5 text-xs font-semibold leading-none text-zinc-300 transition-colors hover:bg-red-600 hover:text-white';
-
-type NavEntry =
-  | { kind: 'link'; label: string; href: string }
-  | { kind: 'shell'; label: 'Shell' }
-  | { kind: 'resume'; label: 'Resume' };
-
-const navEntries: NavEntry[] = [
-  { kind: 'link', label: 'Home', href: '/#home' },
-  { kind: 'link', label: 'About', href: '/#about' },
-  { kind: 'link', label: 'Skills', href: '/#skills' },
-  { kind: 'link', label: 'Experience', href: '/#experience' },
-  { kind: 'link', label: 'Projects', href: '/#projects' },
-  { kind: 'link', label: 'Contact', href: '/contact' },
-  { kind: 'shell', label: 'Shell' },
-  { kind: 'resume', label: 'Resume' },
+const LINKS = [
+  { href: '/#about', label: 'About' },
+  { href: '/#releases', label: 'Experience' },
+  { href: '/#systems', label: 'Systems' },
+  { href: '/#stack', label: 'Stack' },
+  { href: '/contact', label: 'Contact' },
 ];
 
-export default function Nav() {
-  const pathname = usePathname();
-  const { openShell } = useShell();
+export function openShell() {
+  window.dispatchEvent(new CustomEvent('shell:open'));
+}
 
-  function handleShellClick() {
-    if (pathname !== '/') {
-      requestShellOpen({ navigateHome: true });
-      return;
-    }
-    openShell();
-  }
+export function toggleTheme() {
+  const d = document.documentElement;
+  const dark = d.dataset.theme ? d.dataset.theme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const next = dark ? 'light' : 'dark';
+  d.dataset.theme = next;
+  try {
+    localStorage.setItem('theme', next);
+  } catch {}
+}
+
+export default function Nav() {
+  const [stuck, setStuck] = useState(false);
+  const [open, setOpen] = useState(false);
+  const path = usePathname();
+
+  useEffect(() => {
+    const on = () => setStuck(window.scrollY > 8);
+    on();
+    window.addEventListener('scroll', on, { passive: true });
+    return () => window.removeEventListener('scroll', on);
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (!open) return;
+    const esc = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    window.addEventListener('keydown', esc);
+    return () => window.removeEventListener('keydown', esc);
+  }, [open]);
+
+  useEffect(() => setOpen(false), [path]);
 
   return (
-    <header className="fixed left-0 right-0 top-0 z-50">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black via-black/80 to-transparent" aria-hidden />
-      <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-red-500/40 to-transparent"
-        aria-hidden
-      />
-
-      <nav
-        className="relative mx-auto flex max-w-7xl items-center justify-between gap-3 px-3 py-4 sm:gap-4 sm:px-4 sm:py-5"
-        aria-label="Main"
-      >
-        <Link
-          href="/#home"
-          className="group relative shrink-0 rounded-full border border-white/10 bg-black/55 px-3.5 py-2 shadow-[0_0_28px_rgba(220,38,38,0.12)] backdrop-blur-md transition-colors hover:border-red-500/35"
-        >
-          <span className="absolute inset-0 rounded-full bg-gradient-to-br from-red-600/15 via-transparent to-transparent opacity-80" aria-hidden />
-          <span className="relative font-display text-base font-bold tracking-tight text-white sm:text-lg">
-            Abdul Rehman<span className="text-red-600">.</span>
-          </span>
+    <header className={`nav${stuck || open ? ' is-stuck' : ''}${open ? ' is-open' : ''}`}>
+      <div className="wrap nav__in">
+        <Link href="/" className="nav__brand" aria-label="Abdul Rehman, home">
+          <span className="nav__mark" aria-hidden="true">AR</span>
+          Abdul Rehman
         </Link>
-
-        <ul className="hidden items-center rounded-full border border-red-500/20 bg-black/65 px-1.5 py-1.5 shadow-[0_0_32px_rgba(220,38,38,0.16)] backdrop-blur-md lg:flex">
-          {navEntries.map((entry) => (
-            <li key={entry.label} className="flex items-center">
-              {entry.kind === 'link' &&
-                (entry.href.startsWith('/#') ? (
-                  <a href={entry.href} className={navItemClass}>
-                    {entry.label}
-                  </a>
-                ) : (
-                  <Link href={entry.href} className={navItemClass}>
-                    {entry.label}
-                  </Link>
-                ))}
-              {entry.kind === 'shell' && (
-                <button type="button" onClick={handleShellClick} className={navItemClass}>
-                  Shell
-                </button>
-              )}
-              {entry.kind === 'resume' && (
-                <a href={resume.href} download={resume.downloadName} className={navItemClass}>
-                  Resume
-                </a>
-              )}
-            </li>
+        <nav className="nav__links" id="site-menu" aria-label="Main">
+          {LINKS.map((l) => (
+            <Link key={l.href} href={l.href} onClick={() => setOpen(false)} aria-current={path === l.href ? 'true' : undefined}>
+              {l.label}
+            </Link>
           ))}
-        </ul>
-
-        <div className="flex shrink-0 items-center gap-2">
+        </nav>
+        <div className="nav__tools">
+          <button type="button" className="shell-btn" onClick={openShell} aria-label="Open the shell">
+            <Terminal />
+            <span>Shell</span>
+            <kbd>/</kbd>
+          </button>
+          <button type="button" className="icon-btn" onClick={toggleTheme} aria-label="Switch light or dark theme">
+            <Moon className="t-light" />
+            <Sun className="t-dark" />
+          </button>
+          <Link href="/contact" className="btn btn--solid nav__cta">Get in touch</Link>
           <button
             type="button"
-            onClick={handleShellClick}
-            className="inline-flex h-9 items-center justify-center rounded-full border border-red-500/35 bg-black/55 px-3.5 text-xs font-semibold leading-none text-zinc-300 backdrop-blur-md transition-colors hover:border-red-500/55 hover:text-white lg:hidden"
+            className="icon-btn nav__menu"
+            aria-expanded={open}
+            aria-controls="site-menu"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            onClick={() => setOpen((v) => !v)}
           >
-            Shell
+            {open ? <Close /> : <Menu />}
           </button>
-          <a
-            href={resume.href}
-            download={resume.downloadName}
-            className="inline-flex h-9 items-center justify-center rounded-full border border-red-500/35 bg-black/55 px-3.5 text-xs font-semibold leading-none text-zinc-300 backdrop-blur-md transition-colors hover:border-red-500/55 hover:text-white lg:hidden"
-          >
-            Resume
-          </a>
-          <Link
-            href="/contact"
-            className="inline-flex h-9 items-center justify-center rounded-full border border-red-500/35 bg-red-600 px-4 text-xs font-semibold leading-none text-white shadow-[0_0_28px_rgba(220,38,38,0.3)] transition-transform hover:-translate-y-0.5"
-          >
-            Contact
-          </Link>
         </div>
-      </nav>
+      </div>
     </header>
   );
 }

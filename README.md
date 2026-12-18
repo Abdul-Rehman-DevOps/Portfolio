@@ -1,182 +1,49 @@
-# Abdul Rehman Portfolio   
+# Abdul Rehman · Portfolio
 
-Premium DevOps / DevSecOps / Cloud engineering portfolio for **Abdul Rehman**.
+Personal site of **Abdul Rehman**, Senior DevOps & DevSecOps Engineer.
+**Live:** [www.abdulrehman.cz](https://www.abdulrehman.cz)
 
-**Live site:** [https://www.abdulrehman.cz](https://www.abdulrehman.cz)
+## Design
 
-Built to present a senior platform engineer focused on secure CI/CD, Kubernetes, multi-cloud infrastructure, GitOps, observability, AI workloads, and Web3 systems — with an interactive terminal shell and a production-grade contact flow.
+A "production status page" for a career: warm paper, ink type and one cobalt signal colour, with a full dark theme
+(follows the OS, toggle in the nav, remembered per visitor).
 
-## Highlights
+- **Status hero**: name, role, profile badge and a live Islamabad clock
+- **Career strip**: one bar per month in production since Oct 2022, coloured by employer; grows by itself every month
+- **Metrics**: results taken from the resume only
+- **Release history**: each role as a versioned release with an expandable changelog
+- **Systems**: platforms run in production, each with a small schematic diagram
+- **Stack**: 11 categories, keyboard-navigable tabs (a select on phones)
+- **Shell**: press `/` or `Ctrl K` for a command palette (`help`, `whoami`, `experience`, `stack`, `contact`, `resume`, `theme`...)
+- **Contact** (`/contact`): "open a ticket" form, SMTP delivery, branded auto-reply, one message per minute
+- Generated Open Graph image, JSON-LD, sitemap, `prefers-reduced-motion` support, no layout shift from fonts
 
-- Dark black / deep-red technical aesthetic with responsive layout
-- Infrastructure-inspired system initialization loader (one-time per session)
-- Interactive inline **Shell** (CLI) between Hero and About — open from Hero or Nav, restore scroll on close
-- Hero with typewriter name, role hierarchy, and animated skill orbit around the profile image
-- Resume-aligned About, Skills, Experience, and Projects sections
-- Contact page with SMTP API (`nodemailer`), owner notification + sender confirmation emails
-- SEO metadata, Open Graph / Twitter cards, sitemap, robots, and Schema.org structured data
-- Google Search Console verification support
-- Resume download (`Abdul_Rehman_Resume.pdf`)
-- `prefers-reduced-motion` handling for animations and loader timing
+## Content
 
-## Tech Stack
+All content lives in `src/data/*` and `src/lib/site.ts`. Edit those files to update roles, systems, skills or metrics;
+the career strip, shell and structured data update from the same data.
 
-| Layer | Choice |
-| --- | --- |
-| Framework | Next.js 14 (App Router) |
-| UI | React 18, TypeScript, Tailwind CSS |
-| Email | Nodemailer + `/api/contact` (Node runtime) |
-| Hosting target | Node-capable host (`next start` / Vercel) — **not** static `output: 'export'` (API routes require a server) |
+## Stack
 
-## Main Sections
+Next.js 14 (App Router), React 18, TypeScript, plain CSS (`src/app/globals.css`), `next/font`, Nodemailer.
+Needs a Node host (Vercel), not a static export, because `/api/contact` sends mail.
 
-1. **Loader** — production-style init sequence (core, paths, status steps, progress), then fades into the site  
-2. **Hero** — name, role, summary CTAs (Contact, Download Resume, Shell), skill orbit + profile image  
-3. **Shell** (on demand) — expandable terminal in page flow; not a modal/overlay  
-4. **About** — professional narrative aligned with the resume  
-5. **Operating model** — how work is approached  
-6. **Skills** — domain-grouped capabilities from resume data  
-7. **Rating / credibility**  
-8. **Experience** — resume-style history  
-9. **Projects** — selected work highlights  
-10. **Final CTA** + footer  
-11. **Contact** (`/contact`) — form → `/api/contact`
+## Contact form environment
 
-### Interactive Shell
-
-Open from the Hero **Shell** button or Nav **Shell**. Same shared state (`ShellProvider`).
-
-- Smooth scroll to `#portfolio-shell` on open  
-- Close via **Close Shell** or `quit` / `exit` restores the exact pre-open scroll position  
-- Commands include: `help`, `whoami`, `about`, `skills`, `experience`, `projects`, `resume`, `contact`, `neofetch`, `date`, `clear`, `quit`, plus a few easter eggs  
-
-## Project Structure
-
-```text
-src/
-  app/
-    page.tsx                 Home (Hero → CTA sections)
-    layout.tsx               Metadata, fonts, ShellProvider, background, loader
-    globals.css              Theme, animations, loader, orbit, card effects
-    contact/                 Contact page + layout
-    api/contact/route.ts     SMTP contact API (Node)
-  components/
-    SitePreloader.tsx        System initialization loader
-    Nav.tsx                  Fixed nav (incl. Shell + Resume)
-    Hero.tsx                 Hero + inline Shell mount (#portfolio-shell)
-    ShellProvider.tsx        Shared open/close + scroll capture/restore
-    TerminalShell.tsx        Expandable terminal UI + commands
-    About.tsx / Skills.tsx / Experience.tsx / Projects.tsx
-    OperatingModel.tsx / Rating.tsx / FinalCTA.tsx
-    StructuredData.tsx       Schema.org JSON-LD
-    Reveal.tsx               Scroll reveal
-    WhatsAppButton.tsx / CursorFollower.tsx / BlockchainBackground.tsx
-  data/
-    experience.ts / skills.ts / projects.ts
-  lib/
-    site.ts                  Profile, resume paths, social links
-    emailTemplates.ts        Contact email HTML
-  hooks/
-    useInView.ts
-public/
-  Abdul_Rehman_Resume.pdf
-  profile.png
-  favicon.png / apple-icon.png
-  robots.txt / sitemap.xml
-  google2f070eaf3dd2d678.html
 ```
-
-## Getting Started
-
-```bash
-npm install
-npm run dev
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_USER=...
+SMTP_PASS=...          # Gmail app password, set in Vercel, never commit
+CONTACT_TO=...
+SITE_URL=https://www.abdulrehman.cz
 ```
-
-Open [http://localhost:3000](http://localhost:3000) (or the port Next prints if 3000 is busy).
-
-### Contact API (local / production)
-
-Set SMTP-related env vars for `/api/contact` (see `src/app/api/contact/route.ts`), for example:
-
-- SMTP host / port / user / pass (or your provider’s equivalents)
-- Optional `SITE_URL` (defaults to `https://www.abdulrehman.cz`)
-
-Without valid mail credentials, the contact form cannot send mail.
 
 ## Scripts
 
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Development server |
-| `npm run build` | Production build |
-| `npm run start` | Run production server (needed for API routes) |
-| `npm run lint` | Next.js ESLint |
-
-## Deployment
-
-This app uses a **Node server** for the contact API. Prefer:
-
-- **Vercel** / similar Node hosts, or  
-- `npm run build && npm run start` behind Nginx/Caddy  
-
-`images.unoptimized` is enabled for flexible image hosting.
-
-> Note: `netlify.toml` still references a static `out/` publish directory from an older export setup. Prefer a Node/Vercel-style deploy if you need the live contact form.
-
-## SEO
-
-Already included:
-
-- Canonical / metadata base: `https://www.abdulrehman.cz`
-- Open Graph + Twitter card metadata
-- `robots.txt` + `sitemap.xml`
-- Structured data (Person, WebSite, ProfilePage)
-- Google verification HTML + meta support
-
-After deploy, verify:
-
-```text
-https://www.abdulrehman.cz/
-https://www.abdulrehman.cz/contact
-https://www.abdulrehman.cz/sitemap.xml
-https://www.abdulrehman.cz/robots.txt
 ```
-
-Then request indexing and submit the sitemap in Google Search Console.
-
-## Updating Content
-
-| What | Where |
-| --- | --- |
-| Profile / copy constants | `src/lib/site.ts` |
-| Experience | `src/data/experience.ts` |
-| Skills | `src/data/skills.ts` (+ hero orbit list in `Hero.tsx` if needed) |
-| Projects | `src/data/projects.ts` |
-| Resume PDF | `public/Abdul_Rehman_Resume.pdf` |
-| Profile image | `public/profile.png` |
-| SEO / domain | `src/app/layout.tsx`, `StructuredData.tsx`, `public/sitemap.xml`, `public/robots.txt` |
-| Shell commands | `src/components/TerminalShell.tsx` |
-| Loader visuals | `src/components/SitePreloader.tsx`, loader styles in `globals.css` |
-| Email copy | `src/lib/emailTemplates.ts` |
-
-## Design Notes
-
-- Black / near-black base, deep red accents, technical mono labels
-- Loader mimics infrastructure coming online (not a generic spinner)
-- Shell lives in document flow between Hero and About when open
-- Strong display typography for name; secondary role hierarchy under it
-- Responsive: orbit, shell, and loader simplify on smaller screens
-- Respects `prefers-reduced-motion`
-
-## Browser Support
-
-Chrome, Edge, Firefox, Safari (modern versions). Reduced-motion users get shorter loader timing and disabled decorative animations.
-
-## Contact
-
-- Portfolio: [https://www.abdulrehman.cz](https://www.abdulrehman.cz)
-- LinkedIn: [abdulrehman-devops](https://www.linkedin.com/in/abdulrehman-devops/)
-- GitHub: [Abdul-Rehman-DevOps](https://github.com/Abdul-Rehman-DevOps)
-- Medium: [abdulrehman.devops](https://medium.com/@abdulrehman.devops)
-- Email: abdulrehman.devops@gmail.com
+npm run dev        # local dev
+npm run build      # production build
+npm run lint
+npm run typecheck
+```
