@@ -1,139 +1,97 @@
 import type { Metadata, Viewport } from 'next';
-import Script from 'next/script';
-import { Inter, JetBrains_Mono, Sora } from 'next/font/google';
-import WhatsAppButton from '@/components/WhatsAppButton';
-import CursorFollower from '@/components/CursorFollower';
-import BlockchainBackground from '@/components/BlockchainBackground';
+import { Bricolage_Grotesque, IBM_Plex_Mono, IBM_Plex_Sans } from 'next/font/google';
 import StructuredData from '@/components/StructuredData';
-import SitePreloader from '@/components/SitePreloader';
-import { ThemeProvider } from '@/components/ThemeProvider';
-import { ShellProvider } from '@/components/ShellProvider';
+import CommandPalette from '@/components/CommandPalette';
+import Reveal from '@/components/Reveal';
 import './globals.css';
- 
+
+const display = Bricolage_Grotesque({
+  subsets: ['latin'],
+  variable: '--f-display',
+  display: 'swap',
+  axes: ['opsz', 'wdth'],
+});
+const sans = IBM_Plex_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--f-sans',
+  display: 'swap',
+});
+const mono = IBM_Plex_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  variable: '--f-mono',
+  display: 'swap',
+});
+
+const SITE = 'https://www.abdulrehman.cz';
+const TITLE = 'Abdul Rehman | Senior DevOps & DevSecOps Engineer';
+const DESCRIPTION =
+  'Abdul Rehman, Senior DevOps & DevSecOps Engineer in Islamabad. Production Kubernetes on AWS, Azure and GCP, Terraform, GitOps, shift-left CI/CD security, observability, AI/GPU and Web3 infrastructure.';
+
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 5,
-  themeColor: '#050505',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#F4F2ED' },
+    { media: '(prefers-color-scheme: dark)', color: '#0F1012' },
+  ],
 };
 
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-sans',
-  display: 'swap',
-});
-
-const sora = Sora({
-  subsets: ['latin'],
-  variable: '--font-display',
-  display: 'swap',
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  variable: '--font-mono',
-  display: 'swap',
-});
-
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.abdulrehman.cz'),
-  icons: {
-    icon: '/favicon.png',
-    shortcut: '/favicon.png',
-    apple: '/apple-icon.png',
-  },
-  title: {
-    default: 'Abdul Rehman | Senior DevOps / DevSecOps / Cloud Engineer',
-    template: '%s | Abdul Rehman',
-  },
-  description:
-    'Senior DevOps / DevSecOps / Cloud Engineer portfolio by Abdul Rehman. AWS, Azure, GCP, Kubernetes (EKS/AKS/GKE), Terraform, GitOps (ArgoCD/FluxCD), shift-left CI/CD security, observability, AI/GPU platforms, and Web3 infrastructure.',
+  metadataBase: new URL(SITE),
+  title: { default: TITLE, template: '%s | Abdul Rehman' },
+  description: DESCRIPTION,
   keywords: [
+    'Abdul Rehman',
     'Abdul Rehman DevOps',
-    'Abdul Rehman DevSecOps',
-    'senior DevOps engineer portfolio',
-    'DevSecOps',
-    'DevOps',
+    'Senior DevOps Engineer',
+    'DevSecOps Engineer',
     'Platform Engineer',
-    'Cloud Engineer',
     'Kubernetes',
     'AWS',
     'Azure',
     'Google Cloud',
     'Terraform',
-    'ArgoCD',
-    'FluxCD',
     'GitOps',
-    'CI/CD',
-    'Infrastructure as Code',
-    'Web3 Infrastructure',
+    'ArgoCD',
+    'CI/CD security',
+    'Islamabad',
   ],
-  authors: [{ name: 'Abdul Rehman', url: 'https://www.linkedin.com/in/abdulrehman-devops/' }],
+  authors: [{ name: 'Abdul Rehman', url: SITE }],
   creator: 'Abdul Rehman',
-  publisher: 'Abdul Rehman',
-  alternates: {
-    canonical: 'https://www.abdulrehman.cz/',
-  },
+  alternates: { canonical: '/' },
+  icons: { icon: '/favicon.png', shortcut: '/favicon.png', apple: '/apple-icon.png' },
   openGraph: {
-    title: 'Abdul Rehman | Senior DevOps / DevSecOps / Cloud Engineer',
-    description:
-      'Multi-cloud Kubernetes, Terraform, GitOps, shift-left CI/CD security, observability, AI/GPU platforms, and Web3 infrastructure — production platform engineering by Abdul Rehman.',
-    type: 'website',
+    title: TITLE,
+    description: DESCRIPTION,
+    type: 'profile',
     locale: 'en_US',
-    url: 'https://www.abdulrehman.cz',
-    siteName: 'Abdul Rehman Portfolio',
-    images: [
-      {
-        url: '/profile.png',
-        width: 1200,
-        height: 1200,
-        alt: 'Abdul Rehman - DevOps / DevSecOps / Cloud Engineer',
-      },
-    ],
+    url: SITE,
+    siteName: 'Abdul Rehman',
   },
+  twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
   robots: { index: true, follow: true },
-  verification: {
-    google: 'uqWu-qGPRvKC-jCM7Ld40o0ho5O6ux1pvGp-eQ620uQ',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Abdul Rehman | Senior DevOps / DevSecOps / Cloud Engineer',
-    description:
-      'AWS, Azure, GCP, Kubernetes, Terraform, GitOps, secure CI/CD, and production platform engineering.',
-    images: ['/profile.png'],
-  },
+  verification: { google: 'uqWu-qGPRvKC-jCM7Ld40o0ho5O6ux1pvGp-eQ620uQ' },
 };
 
-const themeInitScript = `(function(){document.documentElement.classList.add('dark');try{if('scrollRestoration' in history){history.scrollRestoration='manual';}window.scrollTo(0,0);if(window.sessionStorage.getItem('portfolio-loader-seen')==='true'){document.documentElement.classList.add('portfolio-ready');}}catch(e){}})();`;
+// Runs before paint: the chosen theme (otherwise the OS setting) and the js flag for reveal animations.
+const boot = `(function(){var d=document.documentElement;try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')d.dataset.theme=t;}catch(e){}d.classList.add('js');})();`;
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${sora.variable} ${inter.variable} ${jetbrainsMono.variable} dark`}
-      suppressHydrationWarning
-      style={{ width: '100%' }}
-    >
-      <body style={{ width: '100%', minWidth: 0 }} className="relative">
+    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: boot }} />
+      </head>
+      <body>
+        <a className="skip" href="#main">
+          Skip to content
+        </a>
         <StructuredData />
-        <Script id="theme-init" strategy="beforeInteractive">
-          {themeInitScript}
-        </Script>
-        <ThemeProvider>
-          <ShellProvider>
-            <SitePreloader />
-            <BlockchainBackground />
-            <div className="site-shell relative z-10 min-w-0 w-full" style={{ maxWidth: '100vw' }}>
-              {children}
-            </div>
-            <WhatsAppButton />
-            <CursorFollower />
-          </ShellProvider>
-        </ThemeProvider>
+        {children}
+        <CommandPalette />
+        <Reveal />
       </body>
     </html>
   );

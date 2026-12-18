@@ -1,4 +1,10 @@
 export type ExperienceRole = {
+  /** release tag shown on the timeline */
+  version: string;
+  /** first month, YYYY-MM; drives the career strip */
+  start: string;
+  /** last month, YYYY-MM, or null while current */
+  end: string | null;
   company: string;
   title: string;
   period: string;
@@ -9,9 +15,24 @@ export type ExperienceRole = {
 
 export const experienceRoles: ExperienceRole[] = [
   {
+    version: 'v5.0',
+    start: '2026-11',
+    end: null,
+    company: 'Digital Tribe Systems',
+    title: 'Senior DevOps Engineer',
+    period: 'Nov 2026 - Present',
+    location: 'Islamabad, Pakistan',
+    description:
+      'Platform, reliability and security engineering for production systems: cloud operations, production alerting and audit readiness.',
+    highlights: [],
+  },
+  {
+    version: 'v4.0',
+    start: '2026-01',
+    end: '2026-11',
     company: 'Funavry Technologies',
     title: 'Senior DevOps / DevSecOps Engineer',
-    period: 'Jan 2026 - Present',
+    period: 'Jan 2026 - Nov 2026',
     location: 'Islamabad, Pakistan',
     description:
       'Architect and operate production multi-cloud Kubernetes platforms on AWS, Azure, and GCP for cloud-native, AI, and Web3 workloads.',
@@ -25,6 +46,9 @@ export const experienceRoles: ExperienceRole[] = [
     ],
   },
   {
+    version: 'v3.0',
+    start: '2025-03',
+    end: '2026-01',
     company: 'IKONIC',
     title: 'DevOps Engineer',
     period: 'Mar 2025 - Jan 2026',
@@ -38,6 +62,9 @@ export const experienceRoles: ExperienceRole[] = [
     ],
   },
   {
+    version: 'v2.0',
+    start: '2023-08',
+    end: '2025-03',
     company: 'Forbmax',
     title: 'DevOps / DevSecOps Engineer',
     period: 'Aug 2023 - Mar 2025',
@@ -54,6 +81,9 @@ export const experienceRoles: ExperienceRole[] = [
     ],
   },
   {
+    version: 'v1.0',
+    start: '2022-10',
+    end: '2023-08',
     company: 'Onyx Tech',
     title: 'Linux System Administrator',
     period: 'Oct 2022 - Aug 2023',

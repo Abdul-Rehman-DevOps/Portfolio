@@ -7,248 +7,202 @@ export type ContactPayload = {
   siteUrl: string;
 };
 
-function escapeHtml(value: string) {
-  return value
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
+/**
+ * Emails in the site's own look: warm paper, ink type, one cobalt accent.
+ * Table layout, inline styles and solid hex colours so Gmail and Outlook render them the same.
+ */
+const C = {
+  page: '#F4F2ED',
+  card: '#FBFAF7',
+  panel: '#EFECE5',
+  line: '#DAD6CC',
+  ink: '#111113',
+  body: '#3A3A3F',
+  mute: '#6B6A70',
+  accent: '#2D4BFF',
+  ok: '#148A4C',
+} as const;
+
+const SANS = "'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif";
+const DISPLAY = "'Bricolage Grotesque','IBM Plex Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif";
+const MONO = "'IBM Plex Mono',SFMono-Regular,Menlo,Consolas,monospace";
+
+function esc(value: string) {
+  return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+const multiline = (v: string) => esc(v).replace(/\r?\n/g, '<br />');
+const firstName = (n: string) => n.trim().split(/\s+/)[0] || 'there';
+const base = (u: string) => u.replace(/\/$/, '');
+const host = (u: string) => base(u).replace(/^https?:\/\//, '');
+
+function label(text: string, color: string = C.mute) {
+  return `<p style="margin:0 0 8px 0;font-family:${MONO};font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:${color};">${esc(text)}</p>`;
 }
 
-function formatMessageHtml(message: string) {
-  return escapeHtml(message).replace(/\n/g, '<br />');
-}
-
-const palette = {
-  canvas: '#050505',
-  panel: '#0d0909',
-  elevated: '#160b0b',
-  border: '#3f1515',
-  borderSoft: '#2a1212',
-  accent: '#dc2626',
-  accentSoft: '#f87171',
-  text: '#f4f4f5',
-  muted: '#a1a1aa',
-  body: '#d4d4d8',
-};
-
-/** Email you receive when someone submits the contact form */
-export function buildOwnerNotificationEmail(payload: ContactPayload) {
-  const { name, email, subject, message, sentAt, siteUrl } = payload;
-  const safeName = escapeHtml(name);
-  const safeEmail = escapeHtml(email);
-  const safeSubject = escapeHtml(subject);
-  const replyHref = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(`Re: ${subject}`)}`;
-  const gmailHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&su=${encodeURIComponent(`Re: ${subject}`)}`;
-
-  const text = [
-    `Portfolio inquiry — ${name}`,
-    '',
-    `From: ${name}`,
-    `Email: ${email}`,
-    `Subject: ${subject}`,
-    `Received: ${sentAt}`,
-    `Source: ${siteUrl}/contact`,
-    '',
-    'Message',
-    '-------',
-    message,
-    '',
-    `Reply to: ${email}`,
-  ].join('\n');
-
-  const html = `<!DOCTYPE html>
+function shell(opts: { preheader: string; title: string; status: string; body: string; footer: string; siteUrl: string }) {
+  const site = base(opts.siteUrl);
+  return `<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Portfolio inquiry from ${safeName}</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<title>${esc(opts.title)}</title>
+<style>
+  @media (max-width: 620px) { .px { padding-left: 22px !important; padding-right: 22px !important; } .h1 { font-size: 30px !important; } }
+</style>
 </head>
-<body style="margin:0;padding:0;background:${palette.canvas};font-family:Arial,Helvetica,sans-serif;color:${palette.text};">
-  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:${palette.canvas};padding:36px 14px;">
-    <tr>
-      <td align="center">
-        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:640px;background:${palette.panel};border:1px solid ${palette.border};border-radius:14px;overflow:hidden;">
-          <tr>
-            <td style="background:linear-gradient(135deg,#1a0a0a 0%,#0a0707 55%,#120808 100%);padding:26px 28px;border-bottom:1px solid ${palette.borderSoft};">
-              <p style="margin:0;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:${palette.accentSoft};font-weight:700;">abdulrehman.cz · contact form</p>
-              <h1 style="margin:10px 0 0;font-size:22px;line-height:1.35;color:${palette.text};font-weight:800;">New engineering inquiry from ${safeName}</h1>
-              <p style="margin:8px 0 0;font-size:13px;color:${palette.muted};">DevOps / DevSecOps / Cloud — portfolio message</p>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="padding:26px 28px 10px;">
-              <p style="margin:0 0 18px;font-size:15px;line-height:1.7;color:${palette.body};">
-                A visitor submitted a message through your portfolio contact form. Review the details below and reply directly to the sender.
-              </p>
-
-              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border:1px solid ${palette.border};border-radius:12px;overflow:hidden;background:${palette.elevated};">
-                <tr>
-                  <td width="32%" style="padding:12px 14px;border-bottom:1px solid ${palette.borderSoft};font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:${palette.muted};font-weight:700;">Name</td>
-                  <td style="padding:12px 14px;border-bottom:1px solid ${palette.borderSoft};font-size:14px;color:${palette.text};font-weight:700;">${safeName}</td>
-                </tr>
-                <tr>
-                  <td style="padding:12px 14px;border-bottom:1px solid ${palette.borderSoft};font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:${palette.muted};font-weight:700;">Email</td>
-                  <td style="padding:12px 14px;border-bottom:1px solid ${palette.borderSoft};font-size:14px;">
-                    <a href="mailto:${safeEmail}" style="color:${palette.accentSoft};text-decoration:none;">${safeEmail}</a>
-                  </td>
-                </tr>
-                <tr>
-                  <td style="padding:12px 14px;border-bottom:1px solid ${palette.borderSoft};font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:${palette.muted};font-weight:700;">Subject</td>
-                  <td style="padding:12px 14px;border-bottom:1px solid ${palette.borderSoft};font-size:14px;color:${palette.text};">${safeSubject}</td>
-                </tr>
-                <tr>
-                  <td style="padding:12px 14px;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:${palette.muted};font-weight:700;">Received</td>
-                  <td style="padding:12px 14px;font-size:14px;color:${palette.body};">${escapeHtml(sentAt)}</td>
-                </tr>
-              </table>
-
-              <p style="margin:22px 0 10px;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:${palette.muted};font-weight:700;">Message</p>
-              <div style="background:${palette.elevated};border:1px solid ${palette.border};border-radius:12px;padding:16px 18px;font-size:15px;line-height:1.75;color:${palette.body};">
-                ${formatMessageHtml(message)}
-              </div>
-
-              <table role="presentation" cellspacing="0" cellpadding="0" style="margin:24px 0 8px;">
-                <tr>
-                  <td style="border-radius:999px;background:${palette.accent};">
-                    <a href="${replyHref}" style="display:inline-block;padding:12px 22px;font-size:14px;font-weight:700;color:#ffffff;text-decoration:none;">
-                      Reply to ${safeName}
-                    </a>
-                  </td>
-                  <td width="10"></td>
-                  <td style="border-radius:999px;background:#111111;border:1px solid ${palette.border};">
-                    <a href="${gmailHref}" style="display:inline-block;padding:12px 22px;font-size:14px;font-weight:700;color:${palette.text};text-decoration:none;">
-                      Open in Gmail
-                    </a>
-                  </td>
-                </tr>
-              </table>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="padding:8px 28px 24px;">
-              <p style="margin:0;font-size:12px;line-height:1.7;color:${palette.muted};">
-                Tip: use <strong style="color:${palette.body};">Reply</strong> in your inbox — it routes to
-                <a href="mailto:${safeEmail}" style="color:${palette.accentSoft};text-decoration:none;">${safeEmail}</a>.
-              </p>
-            </td>
-          </tr>
-        </table>
-      </td>
-    </tr>
-  </table>
+<body style="margin:0;padding:0;background:${C.page};">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:${C.page};">${esc(opts.preheader)}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${C.page}" style="background:${C.page};">
+  <tr><td align="center" style="padding:28px 12px 36px;">
+    <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;">
+      <tr><td class="px" style="padding:4px 36px 18px 36px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+          <td valign="middle">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+              <td valign="middle" bgcolor="${C.ink}" style="background:${C.ink};border-radius:7px;width:30px;height:30px;text-align:center;font-family:${DISPLAY};font-size:12px;font-weight:700;color:${C.page};">AR</td>
+              <td valign="middle" style="padding-left:10px;font-family:${DISPLAY};font-size:17px;font-weight:600;letter-spacing:-0.02em;color:${C.ink};">Abdul Rehman</td>
+            </tr></table>
+          </td>
+          <td align="right" valign="middle" style="font-family:${MONO};font-size:11px;color:${C.mute};"><span style="color:${C.ok};">&#9679;</span>&nbsp; ${esc(opts.status)}</td>
+        </tr></table>
+      </td></tr>
+      <tr><td bgcolor="${C.card}" style="background:${C.card};border:1px solid ${C.line};border-top:2px solid ${C.ink};border-radius:8px;">
+        ${opts.body}
+      </td></tr>
+      <tr><td class="px" style="padding:22px 36px 0 36px;font-family:${SANS};font-size:12.5px;line-height:1.7;color:${C.mute};">
+        ${opts.footer}<br>
+        <a href="${site}" style="color:${C.mute};text-decoration:underline;">${esc(host(site))}</a> &middot; Islamabad, Pakistan
+      </td></tr>
+    </table>
+  </td></tr>
+</table>
 </body>
 </html>`;
-
-  return {
-    subject: `[Portfolio] ${name} — ${subject}`,
-    text,
-    html,
-  };
 }
 
-/** Professional auto-reply sent back to the person who submitted the form */
-export function buildSenderConfirmationEmail(payload: ContactPayload) {
-  const { name, siteUrl, subject } = payload;
-  const firstName = escapeHtml(name.split(/\s+/)[0] || name);
-  const phoneDisplay = '+92 303 9692131';
-  const phoneHref = 'tel:+923039692131';
-  const emailAddress = 'abdulrehman.devops@gmail.com';
-  const safeSubject = escapeHtml(subject);
+/** Email you receive when someone submits the contact form. Reply goes straight to the sender. */
+export function buildOwnerNotificationEmail(p: ContactPayload) {
+  const subject = `New message · ${p.subject} · ${p.name}`.slice(0, 180);
+  const body = `
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr><td class="px" style="padding:32px 36px 6px 36px;">
+      ${label('New ticket from your portfolio', C.accent)}
+      <h1 class="h1" style="margin:0;font-family:${DISPLAY};font-size:34px;line-height:1.05;font-weight:600;letter-spacing:-0.035em;color:${C.ink};">${esc(p.name)}</h1>
+      <p style="margin:10px 0 0 0;font-family:${MONO};font-size:13px;color:${C.body};"><a href="mailto:${esc(p.email)}" style="color:${C.accent};text-decoration:none;">${esc(p.email)}</a> &middot; ${esc(p.subject)}</p>
+    </td></tr>
+    <tr><td class="px" style="padding:22px 36px 8px 36px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${C.panel}" style="background:${C.panel};border:1px solid ${C.line};border-radius:6px;">
+        <tr><td style="padding:20px 22px;font-family:${SANS};font-size:15.5px;line-height:1.65;color:${C.ink};">${multiline(p.message)}</td></tr>
+      </table>
+    </td></tr>
+    <tr><td class="px" style="padding:18px 36px 32px 36px;">
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+        <td bgcolor="${C.ink}" style="background:${C.ink};border-radius:999px;">
+          <a href="mailto:${esc(p.email)}?subject=${encodeURIComponent('Re: ' + p.subject)}" style="display:inline-block;padding:12px 20px;font-family:${SANS};font-size:14px;font-weight:600;color:${C.page};text-decoration:none;">Reply to ${esc(firstName(p.name))} &rarr;</a>
+        </td>
+        <td style="padding-left:16px;font-family:${MONO};font-size:12px;color:${C.mute};">${esc(p.sentAt)} PKT</td>
+      </tr></table>
+    </td></tr>
+  </table>`;
 
+  const html = shell({
+    preheader: `${p.name} (${p.email}): ${p.message.slice(0, 90)}`,
+    title: subject,
+    status: 'new message',
+    body,
+    footer: 'Sent by the contact form on your portfolio. Hitting reply answers the sender directly.',
+    siteUrl: p.siteUrl,
+  });
   const text = [
-    `Hi ${name.split(/\s+/)[0] || name},`,
+    'New message from your portfolio',
     '',
-    'Thank you for contacting me through abdulrehman.cz. I have received your message and will review it shortly.',
+    `From:    ${p.name} <${p.email}>`,
+    `Topic:   ${p.subject}`,
+    `Sent:    ${p.sentAt} PKT`,
     '',
-    `Regarding: ${subject}`,
+    p.message,
     '',
-    'If your request is time-sensitive, reply to this email or reach me by phone/WhatsApp.',
+    'Reply to this email to answer the sender directly.',
+  ].join('\n');
+  return { subject, html, text };
+}
+
+/** Automatic confirmation sent to the person who used the contact form. */
+export function buildSenderConfirmationEmail(p: ContactPayload) {
+  const site = base(p.siteUrl);
+  const name = firstName(p.name);
+  const subject = 'Thanks, your message reached me | Abdul Rehman';
+  const steps: [string, string, string][] = [
+    ['01', 'I read it myself', 'No assistant and no filter. Your note comes straight to my inbox.'],
+    ['02', 'You get a real reply', 'Usually within one working day, Islamabad time (UTC+5).'],
+    ['03', 'We take it from there', 'A short call if it helps, then clear next steps.'],
+  ];
+  const stepsHtml = steps
+    .map(
+      ([n, t, b], i) => `
+      <tr>
+        <td valign="top" width="42" style="padding:${i ? '16px' : '0'} 0 0 0;font-family:${MONO};font-size:12px;color:${C.accent};">${n}</td>
+        <td valign="top" style="padding:${i ? '16px' : '0'} 0 0 0;">
+          <p style="margin:0;font-family:${SANS};font-size:15.5px;font-weight:600;color:${C.ink};">${esc(t)}</p>
+          <p style="margin:4px 0 0 0;font-family:${SANS};font-size:14px;line-height:1.6;color:${C.body};">${esc(b)}</p>
+        </td>
+      </tr>`,
+    )
+    .join('');
+
+  const body = `
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr><td class="px" style="padding:34px 36px 4px 36px;">
+      ${label('Message received', C.ok)}
+      <h1 class="h1" style="margin:0;font-family:${DISPLAY};font-size:36px;line-height:1.05;font-weight:600;letter-spacing:-0.035em;color:${C.ink};">Thanks, ${esc(name)}.<br><span style="color:${C.mute};">I have your message.</span></h1>
+      <p style="margin:16px 0 0 0;font-family:${SANS};font-size:16px;line-height:1.65;color:${C.body};">This is an automatic confirmation that your note reached me. You do not need to send it again. I will reply personally from this address.</p>
+    </td></tr>
+    <tr><td class="px" style="padding:24px 36px 6px 36px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${C.panel}" style="background:${C.panel};border:1px solid ${C.line};border-radius:6px;">
+        <tr><td style="padding:18px 22px;">
+          ${label('Your message · ' + p.subject)}
+          <p style="margin:0;font-family:${SANS};font-size:15px;line-height:1.65;color:${C.ink};">${multiline(p.message.length > 700 ? p.message.slice(0, 699).trimEnd() + '…' : p.message)}</p>
+        </td></tr>
+      </table>
+    </td></tr>
+    <tr><td class="px" style="padding:26px 36px 4px 36px;">
+      ${label('What happens next')}
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${stepsHtml}</table>
+    </td></tr>
+    <tr><td class="px" style="padding:28px 36px 34px 36px;">
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+        <td bgcolor="${C.ink}" style="background:${C.ink};border-radius:999px;">
+          <a href="${site}/Abdul_Rehman_Resume.pdf" style="display:inline-block;padding:12px 20px;font-family:${SANS};font-size:14px;font-weight:600;color:${C.page};text-decoration:none;">Download my resume &rarr;</a>
+        </td>
+        <td style="padding-left:16px;"><a href="${site}/#releases" style="font-family:${SANS};font-size:14px;color:${C.ink};text-decoration:underline;">See my experience</a></td>
+      </tr></table>
+    </td></tr>
+  </table>`;
+
+  const html = shell({
+    preheader: `Thanks, ${name}. Your message reached me and I will reply personally, usually within one working day.`,
+    title: subject,
+    status: 'received',
+    body,
+    footer: 'You received this because you used the contact form on my portfolio. Your address is only used to reply to you.',
+    siteUrl: p.siteUrl,
+  });
+  const text = [
+    `Thanks, ${name}. I have your message.`,
     '',
-    'Regards,',
+    'This is an automatic confirmation that your note reached me. You do not need to send it again. I will reply personally from this address, usually within one working day (Islamabad time, UTC+5).',
+    '',
+    `Your message (${p.subject}):`,
+    p.message,
+    '',
+    `Resume: ${site}/Abdul_Rehman_Resume.pdf`,
+    `Portfolio: ${site}`,
+    '',
     'Abdul Rehman',
-    'Senior DevOps / DevSecOps / Cloud Engineer',
-    '',
-    `Email: ${emailAddress}`,
-    `Phone / WhatsApp: ${phoneDisplay}`,
-    `Website: ${siteUrl}`,
-    'LinkedIn: https://www.linkedin.com/in/abdulrehman-devops/',
+    'Senior DevOps & DevSecOps Engineer',
   ].join('\n');
-
-  const html = `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Message received — Abdul Rehman</title>
-</head>
-<body style="margin:0;padding:0;background:${palette.canvas};font-family:Arial,Helvetica,sans-serif;color:${palette.text};">
-  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:${palette.canvas};padding:36px 14px;">
-    <tr>
-      <td align="center">
-        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;background:${palette.panel};border:1px solid ${palette.border};border-radius:14px;overflow:hidden;">
-          <tr>
-            <td style="background:linear-gradient(135deg,#1a0a0a 0%,#0a0707 55%,#120808 100%);padding:24px 28px;border-bottom:1px solid ${palette.borderSoft};">
-              <p style="margin:0;font-size:13px;letter-spacing:0.12em;text-transform:uppercase;color:${palette.accentSoft};font-weight:700;">Abdul Rehman</p>
-              <p style="margin:6px 0 0;font-size:14px;color:${palette.muted};">Senior DevOps / DevSecOps / Cloud Engineer</p>
-            </td>
-          </tr>
-          <tr>
-            <td style="padding:28px;">
-              <p style="margin:0 0 16px;font-size:16px;line-height:1.6;color:${palette.text};">
-                Hi <strong>${firstName}</strong>,
-              </p>
-              <p style="margin:0 0 14px;font-size:15px;line-height:1.7;color:${palette.body};">
-                Thank you for reaching out through my portfolio. Your message has been received and queued for review.
-              </p>
-              <p style="margin:0 0 14px;font-size:13px;line-height:1.6;color:${palette.muted};">
-                Subject: <span style="color:${palette.body};">${safeSubject}</span>
-              </p>
-              <p style="margin:0 0 22px;font-size:15px;line-height:1.7;color:${palette.body};">
-                I will respond as soon as possible. For urgent infrastructure or platform discussions, reply to this email or contact me directly using the details below.
-              </p>
-
-              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:${palette.elevated};border:1px solid ${palette.border};border-radius:12px;">
-                <tr>
-                  <td style="padding:16px 18px;">
-                    <p style="margin:0 0 8px;font-size:14px;font-weight:700;color:${palette.text};">Abdul Rehman</p>
-                    <p style="margin:0 0 12px;font-size:12px;letter-spacing:0.04em;color:${palette.muted};">DevOps · DevSecOps · Cloud · Kubernetes · Platform Engineering</p>
-                    <p style="margin:0;font-size:13px;line-height:1.85;color:${palette.body};">
-                      Email:
-                      <a href="mailto:${emailAddress}" style="color:${palette.accentSoft};text-decoration:none;">${emailAddress}</a><br />
-                      Phone / WhatsApp:
-                      <a href="${phoneHref}" style="color:${palette.accentSoft};text-decoration:none;">${phoneDisplay}</a><br />
-                      Website:
-                      <a href="${escapeHtml(siteUrl)}" style="color:${palette.accentSoft};text-decoration:none;">www.abdulrehman.cz</a><br />
-                      LinkedIn:
-                      <a href="https://www.linkedin.com/in/abdulrehman-devops/" style="color:${palette.accentSoft};text-decoration:none;">View profile</a>
-                    </p>
-                  </td>
-                </tr>
-              </table>
-            </td>
-          </tr>
-          <tr>
-            <td style="padding:16px 28px 22px;border-top:1px solid ${palette.borderSoft};">
-              <p style="margin:0;font-size:12px;line-height:1.6;color:${palette.muted};">
-                Regards,<br />
-                <strong style="color:${palette.body};">Abdul Rehman</strong>
-              </p>
-            </td>
-          </tr>
-        </table>
-      </td>
-    </tr>
-  </table>
-</body>
-</html>`;
-
-  return {
-    subject: `Message received — Abdul Rehman | DevOps / DevSecOps`,
-    text,
-    html,
-  };
+  return { subject, html, text };
 }

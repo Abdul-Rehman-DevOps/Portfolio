@@ -1,241 +1,198 @@
 'use client';
 
-import { FormEvent, useEffect, useMemo, useState } from 'react';
-import Link from 'next/link';
+import { useEffect, useRef, useState } from 'react';
 import Nav from '@/components/Nav';
+import Footer from '@/components/Footer';
+import Clock from '@/components/Clock';
+import { Arrow } from '@/components/Icons';
+import { profile, resume } from '@/lib/site';
 
-const EMAIL = 'abdulrehman.devops@gmail.com';
-const COOLDOWN_MS = 2 * 60 * 1000;
-const SUCCESS_MS = 3000;
-const STORAGE_KEY = 'portfolio-contact-last-sent';
+const REASONS = ['Full-time role', 'Contract work', 'Consulting', 'Something else'];
+const COOL_KEY = 'contact-cooldown-until';
+type Errors = Partial<Record<'name' | 'email' | 'message', string>>;
 
-type Status = 'idle' | 'sending' | 'success' | 'error';
-
-function getRemainingCooldown(now = Date.now()) {
-  if (typeof window === 'undefined') return 0;
-  const raw = window.localStorage.getItem(STORAGE_KEY);
-  if (!raw) return 0;
-  const last = Number(raw);
-  if (!Number.isFinite(last)) return 0;
-  return Math.max(0, COOLDOWN_MS - (now - last));
-}
+const readCool = () => {
+  try {
+    return Number(localStorage.getItem(COOL_KEY)) || 0;
+  } catch {
+    return 0;
+  }
+};
 
 export default function ContactPage() {
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [subject, setSubject] = useState('');
-  const [message, setMessage] = useState('');
-  const [status, setStatus] = useState<Status>('idle');
-  const [error, setError] = useState('');
-  const [cooldownLeft, setCooldownLeft] = useState(0);
+  const [reason, setReason] = useState(REASONS[0]);
+  const [errors, setErrors] = useState<Errors>({});
+  const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+  const [msg, setMsg] = useState('');
+  const [left, setLeft] = useState(0);
+  const formRef = useRef<HTMLFormElement>(null);
+  const noteRef = useRef<HTMLParagraphElement>(null);
 
+  // one message per minute; the countdown survives a reload
   useEffect(() => {
-    setCooldownLeft(getRemainingCooldown());
-    const timer = window.setInterval(() => {
-      setCooldownLeft(getRemainingCooldown());
-    }, 1000);
-    return () => window.clearInterval(timer);
+    const tick = () => setLeft(Math.max(0, Math.ceil((readCool() - Date.now()) / 1000)));
+    tick();
+    const id = window.setInterval(tick, 1000);
+    return () => window.clearInterval(id);
   }, []);
 
-  useEffect(() => {
-    if (status !== 'success') return;
-    const timer = window.setTimeout(() => setStatus('idle'), SUCCESS_MS);
-    return () => window.clearTimeout(timer);
-  }, [status]);
+  const startCool = (sec: number) => {
+    try {
+      localStorage.setItem(COOL_KEY, String(Date.now() + sec * 1000));
+    } catch {}
+    setLeft(sec);
+  };
 
-  const cooldownLabel = useMemo(() => {
-    if (cooldownLeft <= 0) return '';
-    const totalSec = Math.ceil(cooldownLeft / 1000);
-    const mins = Math.floor(totalSec / 60);
-    const secs = totalSec % 60;
-    if (mins > 0) return `${mins}m ${secs.toString().padStart(2, '0')}s`;
-    return `${secs}s`;
-  }, [cooldownLeft]);
-
-  const blocked = status === 'sending' || cooldownLeft > 0;
-
-  async function handleSubmit(e: FormEvent) {
+  const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (blocked) return;
-
-    const remaining = getRemainingCooldown();
-    if (remaining > 0) {
-      setCooldownLeft(remaining);
-      setError('Please wait 2 minutes before sending again.');
-      setStatus('error');
+    if (state === 'sending' || left > 0) return;
+    const fd = new FormData(e.currentTarget);
+    const name = String(fd.get('name') || '').trim();
+    const email = String(fd.get('email') || '').trim();
+    const message = String(fd.get('message') || '').trim();
+    const next: Errors = {};
+    if (!name) next.name = 'Please add your name.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) next.email = 'Please use a valid email so I can reply.';
+    if (message.length < 10) next.message = 'A little more detail helps me reply usefully (10+ characters).';
+    setErrors(next);
+    if (Object.keys(next).length) {
+      const first = Object.keys(next)[0];
+      (e.currentTarget.elements.namedItem(first) as HTMLElement | null)?.focus();
       return;
     }
 
-    setStatus('sending');
-    setError('');
-
+    setState('sending');
+    setMsg('');
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, subject, message }),
+        body: JSON.stringify({ name, email, subject: reason, message, website: String(fd.get('website') || '') }),
       });
       const data = await res.json().catch(() => ({}));
-
-      if (!res.ok) {
-        throw new Error(data?.error || 'Failed to send message.');
+      if (res.ok && data.ok) {
+        setState('sent');
+        setMsg(`Thanks, ${name.split(' ')[0]}. Your message is in. A confirmation is on its way to ${email}, and I usually reply within one working day.`);
+        formRef.current?.reset();
+        setReason(REASONS[0]);
+        startCool(60);
+      } else {
+        setState('error');
+        if (data.waitSeconds) startCool(Number(data.waitSeconds));
+        setMsg(data.error || `Something went wrong. Please email ${profile.email} directly.`);
       }
-
-      window.localStorage.setItem(STORAGE_KEY, String(Date.now()));
-      setCooldownLeft(COOLDOWN_MS);
-      setName('');
-      setEmail('');
-      setSubject('');
-      setMessage('');
-      setStatus('success');
-    } catch (err) {
-      setStatus('error');
-      setError(err instanceof Error ? err.message : 'Failed to send message.');
+    } catch {
+      setState('error');
+      setMsg(`Could not reach the server. Please email ${profile.email} directly.`);
     }
-  }
+    window.setTimeout(() => noteRef.current?.focus(), 30);
+  };
+
+  const label = state === 'sending' ? 'Sending…' : left > 0 ? `Wait 0:${String(left).padStart(2, '0')}` : 'Send message';
 
   return (
     <>
       <Nav />
-      <main
-        className="flex min-h-[100dvh] flex-col justify-center px-4 pb-20 pt-20 sm:px-5 md:px-6"
-        role="main"
-      >
-        <div className="mx-auto w-full max-w-2xl animate-fade-in-up">
-          <p className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.22em] text-red-500">Contact</p>
-          <h1 className="mb-1.5 font-display text-2xl font-black tracking-tight text-heading sm:text-3xl">
-            Discuss platform, cloud, or DevSecOps work.
-          </h1>
-          <p className="mb-4 max-w-prose text-sm leading-relaxed text-subtle">
-            Open to DevOps, DevSecOps, multi-cloud Kubernetes, CI/CD security, AI/GPU platforms, and Web3 infrastructure roles.
-          </p>
+      <main id="main">
+        <div className="wrap contact">
+          <div>
+            <p className="label">Contact</p>
+            <h1 className="contact__title" style={{ marginTop: 18 }}>
+              Open a ticket.
+            </h1>
+            <p className="contact__lede">
+              Hiring for a senior DevOps or DevSecOps role, or need help with a platform? Tell me what you are working on and I will
+              reply personally.
+            </p>
+            <nav className="channels mono" aria-label="Other ways to reach me">
+              <a href={`mailto:${profile.email}`}>
+                <span style={{ color: 'var(--mute)' }}>email</span>
+                <span>{profile.email}</span>
+                <Arrow />
+              </a>
+              <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+                <span style={{ color: 'var(--mute)' }}>linkedin</span>
+                <span>in/abdulrehman-devops</span>
+                <Arrow />
+              </a>
+              <a href={profile.whatsapp} target="_blank" rel="noopener noreferrer">
+                <span style={{ color: 'var(--mute)' }}>whatsapp</span>
+                <span>{profile.phoneDisplay}</span>
+                <Arrow />
+              </a>
+              <a href={resume.href} download={resume.downloadName}>
+                <span style={{ color: 'var(--mute)' }}>resume</span>
+                <span>{resume.downloadName}</span>
+                <Arrow />
+              </a>
+            </nav>
+          </div>
 
-          <div className="card-surface relative mb-4 overflow-hidden p-4 sm:p-5">
-            {status === 'success' && (
-              <div className="contact-success-overlay" role="status" aria-live="polite">
-                <div className="contact-success-burst" aria-hidden />
-                <div className="contact-success-card">
-                  <div className="contact-success-check" aria-hidden>
-                    ✓
-                  </div>
-                  <p className="text-lg font-bold text-white">Message sent</p>
-                  <p className="mt-1 text-sm text-zinc-300">Thanks — Abdul will get your email shortly.</p>
+          <section className="ticket" aria-labelledby="ticket-t">
+            <div className="ticket__head mono">
+              <span id="ticket-t">new ticket · abdulrehman.cz</span>
+              <span>
+                <Clock />
+              </span>
+            </div>
+            <form ref={formRef} onSubmit={submit} noValidate>
+              <div className="two">
+                <div className="field" data-bad={errors.name ? '' : undefined}>
+                  <label htmlFor="name">Your name</label>
+                  <input id="name" name="name" autoComplete="name" maxLength={120} aria-invalid={!!errors.name} aria-describedby="name-err" />
+                  <span className="err" id="name-err">{errors.name}</span>
+                </div>
+                <div className="field" data-bad={errors.email ? '' : undefined}>
+                  <label htmlFor="email">Email</label>
+                  <input id="email" name="email" type="email" autoComplete="email" maxLength={180} aria-invalid={!!errors.email} aria-describedby="email-err" />
+                  <span className="err" id="email-err">{errors.email}</span>
                 </div>
               </div>
-            )}
-
-            <h2 className="mb-3 text-base font-semibold text-heading">Send a message</h2>
-            <form onSubmit={handleSubmit} className="space-y-2.5">
-              <div className="grid gap-2.5 sm:grid-cols-2">
-                <div>
-                  <label htmlFor="name" className="mb-1 block text-xs font-medium text-subtle">
-                    Name
-                  </label>
-                  <input
-                    id="name"
-                    type="text"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder="Your name"
-                    className="form-input !py-2.5"
-                    required
-                    disabled={blocked}
-                  />
+              <fieldset className="field">
+                <legend>What is this about?</legend>
+                <div className="pills" style={{ marginTop: 8 }}>
+                  {REASONS.map((r) => (
+                    <label key={r}>
+                      <input type="radio" name="reason" value={r} checked={reason === r} onChange={() => setReason(r)} />
+                      <span>{r}</span>
+                    </label>
+                  ))}
                 </div>
-                <div>
-                  <label htmlFor="email" className="mb-1 block text-xs font-medium text-subtle">
-                    Email
-                  </label>
-                  <input
-                    id="email"
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="you@example.com"
-                    className="form-input !py-2.5"
-                    required
-                    disabled={blocked}
-                  />
-                </div>
-              </div>
-              <div>
-                <label htmlFor="subject" className="mb-1 block text-xs font-medium text-subtle">
-                  Subject
-                </label>
-                <input
-                  id="subject"
-                  type="text"
-                  value={subject}
-                  onChange={(e) => setSubject(e.target.value)}
-                  placeholder="e.g. Kubernetes platform / DevSecOps engagement"
-                  className="form-input !py-2.5"
-                  disabled={blocked}
-                />
-              </div>
-              <div>
-                <label htmlFor="message" className="mb-1 block text-xs font-medium text-subtle">
-                  Message
-                </label>
+              </fieldset>
+              <div className="field" data-bad={errors.message ? '' : undefined}>
+                <label htmlFor="message">Message</label>
                 <textarea
                   id="message"
-                  rows={3}
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Share the environment, constraints, and what you need owned…"
-                  className="form-input min-h-[72px] resize-none !py-2.5"
-                  required
-                  disabled={blocked}
+                  name="message"
+                  maxLength={5000}
+                  placeholder="The role or the system, the timeline, and anything I should know."
+                  aria-invalid={!!errors.message}
+                  aria-describedby="message-err"
                 />
+                <span className="err" id="message-err">{errors.message}</span>
               </div>
-
-              {status === 'error' && error && (
-                <p className="text-sm text-red-400" role="alert">
-                  {error}
+              <div className="hp" aria-hidden="true">
+                <label htmlFor="website">Website</label>
+                <input id="website" name="website" tabIndex={-1} autoComplete="off" />
+              </div>
+              {msg ? (
+                <p ref={noteRef} tabIndex={-1} className={`note ${state === 'sent' ? 'note--ok' : 'note--err'}`} role="status">
+                  {msg}
                 </p>
-              )}
-
-              {cooldownLeft > 0 && status !== 'success' && (
-                <p className="text-sm text-zinc-400">
-                  Please wait <span className="font-mono text-red-400">{cooldownLabel}</span> before sending
-                  again.
-                </p>
-              )}
-
-              <button
-                type="submit"
-                disabled={blocked}
-                className="w-full rounded-full bg-red-600 px-4 py-2.5 text-sm font-bold text-white shadow-[0_0_30px_rgba(220,38,38,0.35)] transition-colors duration-200 hover:bg-red-500 focus:outline-none focus:ring-2 focus:ring-red-500/40 disabled:cursor-not-allowed disabled:opacity-60"
-              >
-                {status === 'sending'
-                  ? 'Sending...'
-                  : cooldownLeft > 0
-                    ? `Wait ${cooldownLabel}`
-                    : 'Send to Abdul Rehman'}
-              </button>
+              ) : null}
+              <div className="form__foot">
+                <span className="mono" style={{ color: 'var(--mute)' }}>
+                  Replies within one working day
+                </span>
+                <button type="submit" className="btn btn--solid" disabled={state === 'sending' || left > 0}>
+                  {label} {state !== 'sending' && left === 0 ? <Arrow /> : null}
+                </button>
+              </div>
             </form>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
-            <a href={`mailto:${EMAIL}`} className="text-red-500 transition-colors hover:text-red-400">
-              {EMAIL}
-            </a>
-            <a href="tel:+923039692131" className="text-red-500 transition-colors hover:text-red-400">
-              0303-9692131
-            </a>
-            <a
-              href="https://www.linkedin.com/in/abdulrehman-devops/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-red-500 transition-colors hover:text-red-400"
-            >
-              LinkedIn
-            </a>
-            <Link href="/" className="text-subtle transition-colors hover:text-white">
-              Back home
-            </Link>
-          </div>
+          </section>
         </div>
       </main>
+      <Footer />
     </>
   );
 }
