@@ -82,7 +82,7 @@ export default function ContactForm() {
   const label = state === 'sending' ? 'Sending…' : left > 0 ? `Wait 0:${String(left).padStart(2, '0')}` : 'Send message';
 
   return (
-    <form className="form spot" ref={form} onSubmit={submit} noValidate data-rv style={{ ['--i' as string]: 1 }}>
+    <form className="form" ref={form} onSubmit={submit} noValidate data-rv style={{ ['--i' as string]: 1 }}>
       <h3>Send a message</h3>
       <div className="two">
         <div className="field" data-bad={errors.name ? '' : undefined}>

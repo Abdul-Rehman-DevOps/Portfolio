@@ -30,8 +30,6 @@ export default function Home() {
       <div className="progress" aria-hidden="true">
         <i id="prog" />
       </div>
-      <div className="cur-dot" aria-hidden="true" />
-      <div className="cur-ring" aria-hidden="true" />
 
       <header className="nav gut">
         <div className="wrap">
@@ -73,7 +71,6 @@ export default function Home() {
       <main id="main">
         {/* ---------------- hero ---------------- */}
         <section className="hero gut" id="home">
-          <canvas id="net" aria-hidden="true" />
           <div className="wrap hero__grid">
             <div>
               <h1 className="enter" style={{ ['--d' as string]: '.1s' }}>
@@ -90,7 +87,7 @@ export default function Home() {
                 Kubernetes, Terraform, GitOps, CI/CD, security scanning, monitoring and Linux, for AI, SaaS, Web3 and streaming products.
               </p>
               <div className="ctas enter" style={{ ['--d' as string]: '.36s' }}>
-                <a className="btn btn--red magnet" href="#contact">
+                <a className="btn btn--red" href="#contact">
                   Contact me <Glyph name="arrow" />
                 </a>
                 <a className="btn btn--line" href={resume.href} download={resume.downloadName}>
@@ -100,24 +97,7 @@ export default function Home() {
                   View my work
                 </a>
               </div>
-              <div className="socials enter" style={{ ['--d' as string]: '.42s' }}>
-                <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                  <Glyph name="linkedin" />
-                </a>
-                <a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                  <Glyph name="github" />
-                </a>
-                <a href={profile.medium} target="_blank" rel="noopener noreferrer" aria-label="Medium articles">
-                  <Glyph name="pen" />
-                </a>
-                <a href={profile.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
-                  <Glyph name="whatsapp" />
-                </a>
-                <a href={`mailto:${profile.email}`} aria-label={`Email ${profile.email}`}>
-                  <Glyph name="mail" />
-                </a>
-              </div>
-              <div className="stats enter" style={{ ['--d' as string]: '.48s' }}>
+              <div className="stats enter" style={{ ['--d' as string]: '.44s' }}>
                 <div>
                   <b>
                     <span data-count={yearsInProduction}>{yearsInProduction}</span>
@@ -226,7 +206,7 @@ export default function Home() {
                   </div>
                 </div>
               </div>
-              <aside className="principles spot" data-rv style={{ ['--i' as string]: 1 }}>
+              <aside className="principles" data-rv style={{ ['--i' as string]: 1 }}>
                 <h3>Operating principles</h3>
                 <ol>
                   {PRINCIPLES.map((p, n) => (
@@ -243,7 +223,7 @@ export default function Home() {
             </div>
             <div className="does">
               {DOES.map((d, n) => (
-                <article key={d.title} className="do spot tilt" data-rv style={{ ['--i' as string]: n % 3 }}>
+                <article key={d.title} className="do" data-rv style={{ ['--i' as string]: n % 3 }}>
                   <div className="ic">
                     <Glyph name={d.icon} />
                   </div>
@@ -381,7 +361,7 @@ export default function Home() {
               {skillGroups.map((g, k) => {
                 const area = AREA_ICON[g.title];
                 return (
-                  <article key={g.title} className="cat spot" data-cat={k} data-rv style={{ ['--i' as string]: k % 2 }}>
+                  <article key={g.title} className="cat" data-cat={k} data-rv style={{ ['--i' as string]: k % 2 }}>
                     <header>
                       <h3>
                         <i>
@@ -451,7 +431,7 @@ export default function Home() {
               </div>
               <div className="htrack" id="workgrid">
                 {WORK.map((w, n) => (
-                  <article key={w.title} className="proj spot tilt" data-rv style={{ ['--i' as string]: n % 3 }}>
+                  <article key={w.title} className="proj" data-rv style={{ ['--i' as string]: n % 3 }}>
                     <span className="num" aria-hidden="true">
                       {pad(n + 1)}
                     </span>
