@@ -45,10 +45,12 @@ export const profile = {
   ],
 } as const;
 
-/** Results stated on the resume. Keep these truthful: no invented numbers. */
-export const metrics = [
-  { value: '15→4', unit: 'min', label: 'Deploy time, from 15 minutes to under 4' },
-  { value: '~50', unit: '%', label: 'Compute cost cut with KEDA, Karpenter and Spot' },
-  { value: '3', unit: 'clouds', label: 'Production Kubernetes on EKS, AKS and GKE' },
-  { value: '30+', unit: 'services', label: 'Microservices on one streaming platform' },
+/**
+ * Results from the resume, always shown WITH the company they happened at.
+ * Never present one job's number as a career-wide claim.
+ */
+export const results = [
+  { value: '~50%', label: 'lower compute cost', detail: 'KEDA and Karpenter autoscaling on Spot and right-sized nodes', where: 'Funavry Technologies' },
+  { value: '15 → <4 min', label: 'deployment time', detail: 'faster, safer releases through CI/CD and GitOps delivery', where: 'Career highlight' },
+  { value: 'Root cause', label: 'not workarounds', detail: 'PostgreSQL connection exhaustion, failed scale-outs, Cloudflare challenge misconfiguration: each fixed permanently with a runbook', where: 'Funavry Technologies' },
 ] as const;
