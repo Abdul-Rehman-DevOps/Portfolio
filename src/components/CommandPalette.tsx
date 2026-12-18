@@ -3,21 +3,34 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { experienceRoles } from '@/data/experience';
-import { portfolioProjects } from '@/data/projects';
+import { caseStudies } from '@/data/caseStudies';
 import { skillGroups } from '@/data/skills';
-import { metrics, profile, resume } from '@/lib/site';
-import { toggleTheme } from '@/components/Nav';
+import { profile, resume, results } from '@/lib/site';
+import { career } from '@/lib/career';
 
-type Line = { kind: 'in' | 'out' | 'html'; text: string };
+type Line = { kind: 'in' | 'html'; text: string };
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const link = (href: string, label: string, ext = true) =>
   `<a href="${href}"${ext ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc(label)}</a>`;
 
-const HINTS = ['help', 'whoami', 'experience', 'systems', 'stack', 'contact', 'resume'];
+const HINTS = ['help', 'whoami', 'experience', 'work', 'metrics', 'contact', 'resume'];
+const PAGES: Record<string, string> = {
+  home: '/',
+  work: '/work',
+  systems: '/work',
+  experience: '/experience',
+  releases: '/experience',
+  stack: '/stack',
+  skills: '/stack',
+  about: '/about',
+  contact: '/contact',
+};
+const WELCOME = `<span class="ok">abdul@prod</span> <span class="dim">· type</span> help <span class="dim">or pick a command below · Esc to close</span>`;
 
-const WELCOME =
-  `<span class="ok">abdul@prod</span> <span class="dim">· type</span> help <span class="dim">or pick a command below · Esc to close</span>`;
+export function openShell() {
+  window.dispatchEvent(new CustomEvent('shell:open'));
+}
 
 export default function CommandPalette() {
   const [open, setOpen] = useState(false);
@@ -58,10 +71,12 @@ export default function CommandPalette() {
 
   useEffect(() => {
     if (!open) return;
-    document.body.style.overflow = 'hidden';
+    document.documentElement.classList.add('lenis-stopped');
+    window.dispatchEvent(new CustomEvent('scroll:lock', { detail: true }));
     const id = window.setTimeout(() => input.current?.focus(), 30);
     return () => {
-      document.body.style.overflow = '';
+      document.documentElement.classList.remove('lenis-stopped');
+      window.dispatchEvent(new CustomEvent('scroll:lock', { detail: false }));
       window.clearTimeout(id);
     };
   }, [open]);
@@ -70,32 +85,27 @@ export default function CommandPalette() {
     out.current?.scrollTo({ top: out.current.scrollHeight });
   }, [lines]);
 
-  const go = (hash: string) => {
-    hide();
-    router.push(`/${hash}`);
-  };
-
   const run = (raw: string) => {
     const cmd = raw.trim().toLowerCase();
+    if (!cmd) return;
     const add: Line[] = [{ kind: 'in', text: raw }];
     const say = (html: string) => add.push({ kind: 'html', text: html });
-    if (!cmd) return;
     setHist((h) => [raw, ...h].slice(0, 30));
     setHi(-1);
+    const [head, arg = ''] = cmd.split(/\s+/);
 
-    switch (cmd.split(/\s+/)[0]) {
+    switch (head) {
       case 'help':
         say(
           [
             ['whoami', 'who I am, in one paragraph'],
-            ['experience', 'release history'],
-            ['systems', 'platforms I have run'],
+            ['experience', 'every role, newest first'],
+            ['work', 'selected case studies'],
             ['stack', 'tools by category'],
-            ['metrics', 'results from the resume'],
+            ['metrics', 'career scope and selected results'],
             ['contact', 'every way to reach me'],
             ['resume', 'download the PDF'],
-            ['theme', 'switch light or dark'],
-            ['goto <section>', 'jump to about, releases, systems, stack'],
+            ['goto <page>', 'work, experience, stack, about, contact'],
             ['clear', 'clear the screen'],
             ['exit', 'close the shell'],
           ]
@@ -114,16 +124,29 @@ export default function CommandPalette() {
             .join('\n'),
         );
         break;
+      case 'work':
       case 'systems':
       case 'projects':
-        say(portfolioProjects.map((p) => `<span class="ok">●</span> ${esc(p.title)} <span class="dim">· ${esc(p.context)}</span>`).join('\n'));
+        say(caseStudies.map((c) => `<span class="ok">●</span> ${link(`/work/${c.slug}`, c.title, false)} <span class="dim">· ${esc(c.company)}</span>`).join('\n'));
         break;
       case 'stack':
       case 'skills':
-        say(skillGroups.map((g) => `<span class="p">${esc(g.title.padEnd(26))}</span><span class="dim">${esc(g.items.slice(0, 6).join(', '))}${g.items.length > 6 ? ', …' : ''}</span>`).join('\n'));
+        say(
+          skillGroups
+            .map((g) => `<span class="p">${esc(g.title.padEnd(26))}</span><span class="dim">${esc(g.items.slice(0, 6).join(', '))}${g.items.length > 6 ? ', …' : ''}</span>`)
+            .join('\n'),
+        );
         break;
       case 'metrics':
-        say(metrics.map((m) => `<span class="ok">${esc(`${m.value} ${m.unit}`.padEnd(16))}</span>${esc(m.label)}`).join('\n'));
+        say(
+          [
+            `<span class="ok">${career.years}+ years</span>       in production since Oct 2022`,
+            `<span class="ok">${career.companies} companies</span>     ${esc(career.current ? 'now at ' + career.current.company : '')}`,
+            `<span class="ok">${career.clouds} clouds</span>        ${esc(career.cloudNames)}, plus on-prem`,
+            '',
+            ...results.map((r) => `<span class="p">${esc(r.value.padEnd(14))}</span>${esc(r.label)} <span class="dim">· ${esc(r.where)}</span>`),
+          ].join('\n'),
+        );
         break;
       case 'contact':
         say(
@@ -145,27 +168,23 @@ export default function CommandPalette() {
         say(`<span class="ok">✓</span> downloading ${esc(resume.downloadName)}`);
         break;
       }
-      case 'theme':
-        toggleTheme();
-        say(`<span class="ok">✓</span> theme switched`);
-        break;
       case 'goto':
-      case 'cd': {
-        const target = cmd.split(/\s+/)[1] || '';
-        const map: Record<string, string> = { about: '#about', releases: '#releases', experience: '#releases', systems: '#systems', stack: '#stack', contact: 'contact' };
-        if (map[target]) {
+      case 'cd':
+      case 'open':
+        if (arg in PAGES) {
           setLines((l) => [...l, ...add]);
           setValue('');
-          return go(map[target]);
+          hide();
+          router.push(PAGES[arg]);
+          return;
         }
-        say(`<span class="dim">usage: goto about | releases | systems | stack | contact</span>`);
+        say(`<span class="dim">usage: goto work | experience | stack | about | contact</span>`);
         break;
-      }
       case 'sudo':
         say(`<span class="dim">nice try. least privilege applies here too.</span>`);
         break;
       case 'kubectl':
-        say(`NAME             READY   STATUS    AGE\nabdul-rehman     1/1     <span class="ok">Running</span>   ${new Date().getFullYear() - 2022}y`);
+        say(`NAME             READY   STATUS    AGE\nabdul-rehman     1/1     <span class="ok">Running</span>   ${career.years}y`);
         break;
       case 'clear':
         setLines([]);
@@ -202,7 +221,7 @@ export default function CommandPalette() {
   if (!open) return null;
 
   return (
-    <div className="cmd" onMouseDown={(e) => e.target === e.currentTarget && hide()}>
+    <div className="cmd" onMouseDown={(e) => e.target === e.currentTarget && hide()} data-lenis-prevent>
       <div className="cmd__box" role="dialog" aria-modal="true" aria-label="Portfolio shell">
         <div className="cmd__top mono">
           <i />
