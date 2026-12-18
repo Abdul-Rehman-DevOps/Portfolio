@@ -1,31 +1,28 @@
 import type { Metadata, Viewport } from 'next';
-import { IBM_Plex_Mono, Instrument_Sans, Newsreader } from 'next/font/google';
+import { Inter, JetBrains_Mono, Sora } from 'next/font/google';
 import StructuredData from '@/components/StructuredData';
-import CommandPalette from '@/components/CommandPalette';
-import Motion from '@/components/Motion';
-import Nav from '@/components/Nav';
-import Footer from '@/components/Footer';
 import './globals.css';
 
-const sans = Instrument_Sans({ subsets: ['latin'], variable: '--f-sans', display: 'swap', axes: ['wdth'] });
-const serif = Newsreader({ subsets: ['latin'], style: ['italic'], weight: ['400'], variable: '--f-serif', display: 'swap' });
-const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--f-mono', display: 'swap' });
+const sora = Sora({ subsets: ['latin'], weight: ['600', '700', '800'], variable: '--ff-sora', display: 'swap' });
+const inter = Inter({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--ff-inter', display: 'swap' });
+const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--ff-mono', display: 'swap' });
 
 const SITE = 'https://www.abdulrehman.cz';
 const TITLE = 'Abdul Rehman | Senior DevOps & DevSecOps Engineer';
 const DESCRIPTION =
-  'Abdul Rehman is a Senior DevOps & DevSecOps Engineer in Islamabad. Four years building, securing and running production platforms on AWS, Azure, Google Cloud, DigitalOcean, Hetzner and on-premises: Kubernetes, Terraform, GitOps and security built into every pipeline.';
+  'Abdul Rehman is a Senior DevOps, DevSecOps and Cloud Engineer with 4+ years in production: Kubernetes, Terraform, GitOps, CI/CD security and monitoring on AWS, Azure, Google Cloud, DigitalOcean, Hetzner and on-premises.';
 
-export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#06080c' };
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#070707' };
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
-  title: { default: TITLE, template: '%s | Abdul Rehman' },
+  title: TITLE,
   description: DESCRIPTION,
   keywords: [
     'Abdul Rehman',
     'Senior DevOps Engineer',
     'DevSecOps Engineer',
+    'Cloud Engineer',
     'Platform Engineer',
     'Kubernetes',
     'AWS',
@@ -35,8 +32,6 @@ export const metadata: Metadata = {
     'GitOps',
     'ArgoCD',
     'CI/CD security',
-    'Islamabad',
-    'Pakistan',
   ],
   authors: [{ name: 'Abdul Rehman', url: SITE }],
   creator: 'Abdul Rehman',
@@ -48,24 +43,15 @@ export const metadata: Metadata = {
   verification: { google: 'uqWu-qGPRvKC-jCM7Ld40o0ho5O6ux1pvGp-eQ620uQ' },
 };
 
-const boot = `document.documentElement.classList.add('js');`;
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${sans.variable} ${serif.variable} ${mono.variable}`} style={{ ['--f-display' as string]: 'var(--f-sans)' }}>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: boot }} />
-      </head>
+    <html lang="en" className={`${sora.variable} ${inter.variable} ${mono.variable}`}>
       <body>
         <a className="skip" href="#main">
           Skip to content
         </a>
         <StructuredData />
-        <Nav />
-        <main id="main">{children}</main>
-        <Footer />
-        <CommandPalette />
-        <Motion />
+        {children}
       </body>
     </html>
   );
