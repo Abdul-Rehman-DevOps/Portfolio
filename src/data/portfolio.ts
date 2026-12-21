@@ -80,8 +80,11 @@ export function iconRef(name: string, area?: string): { id: string; color: strin
 
 export const ROLES = ['Senior DevOps Engineer', 'DevSecOps Engineer', 'Cloud Engineer', 'Platform Engineer'];
 
-export const ORBIT = ['AWS EKS', 'Terraform', 'Azure AKS', 'ArgoCD', 'Google GKE', 'Kubernetes', 'Jenkins', 'GitHub Actions'];
-export const ORBIT_INNER = ['Docker', 'Helm', 'Prometheus', 'Grafana', 'Trivy', 'Istio'];
+/** Outer ring: named badges. The first 6 show at load, the rest rotate in one at a time. */
+export const ORBIT = ['AWS EKS', 'Terraform', 'Azure AKS', 'ArgoCD', 'Google GKE', 'Kubernetes', 'Jenkins', 'GitHub Actions', 'GitLab CI/CD', 'Helm', 'Istio', 'Prometheus', 'Grafana', 'Ansible', 'FluxCD', 'Trivy', 'SonarQube', 'Cloudflare', 'DigitalOcean', 'Hetzner', 'Docker', 'Python'];
+/** Inner ring: icon-only logos, also rotating through the pool. */
+export const ORBIT_INNER = ['Docker', 'Helm', 'Prometheus', 'Grafana', 'Trivy', 'Istio', 'Redis', 'Kafka', 'NGINX', 'Traefik', 'Portainer', 'Uptime Kuma', 'Go', 'Bash / Shell', 'Dependabot', 'OWASP ZAP', 'RHEL 7/8', 'ELK Stack'];
+export const ORBIT_SLOTS = 6;
 
 export const BELT = ['AWS', 'Google Cloud', 'DigitalOcean', 'Hetzner', 'Kubernetes', 'Docker', 'Helm', 'Istio', 'Terraform', 'Ansible', 'ArgoCD', 'FluxCD', 'Jenkins', 'GitHub Actions', 'GitLab CI/CD', 'Prometheus', 'Grafana', 'ELK Stack', 'SonarQube', 'Trivy', 'OWASP ZAP', 'Dependabot', 'Cloudflare', 'NGINX', 'Traefik', 'Redis', 'Kafka', 'RHEL 7/8', 'Python', 'Bash / Shell', 'Go', 'Portainer', 'Uptime Kuma'];
 

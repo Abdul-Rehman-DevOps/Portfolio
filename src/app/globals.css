@@ -1617,7 +1617,6 @@ section {
   background: linear-gradient(90deg, var(--red), #ff7a7a);
   transform-origin: left;
   transform: scaleX(0.11);
-  transition: transform 0.25s linear;
 }
 .htrack {
   display: flex;
@@ -2236,4 +2235,51 @@ footer nav a:hover {
   background: linear-gradient(90deg, var(--red), #ff7a7a);
   transform-origin: left;
   transition: transform 1s linear;
+}
+
+/* scroll-linked layers stay on the GPU */
+@media (min-width: 980px) {
+  .tl.stack .card {
+    will-change: transform;
+  }
+}
+.progress i,
+.hbar i {
+  will-change: transform;
+}
+
+/* orbit badges: label wrapper and the fade used when a logo changes */
+.spin b em,
+.spin2 b em {
+  font-style: normal;
+}
+.spin b,
+.spin2 b {
+  transition: opacity 0.38s ease;
+}
+.spin b.swap,
+.spin2 b.swap {
+  opacity: 0;
+}
+
+/* orbit spacing: photo, inner icons and outer badges each keep their own lane */
+.orbit {
+  --ph: calc(var(--size) * 0.46);
+}
+.spin2 span {
+  transform: rotate(var(--a)) translateY(calc(var(--size) * -0.31)) rotate(calc(var(--a) * -1)) translate(-50%, -50%);
+}
+.spin span {
+  transform: rotate(var(--a)) translateY(calc(var(--size) * -0.56)) rotate(calc(var(--a) * -1)) translate(-50%, -50%);
+}
+@media (max-width: 760px) {
+  .spin2 {
+    display: none;
+  }
+  .orbit {
+    --ph: calc(var(--size) * 0.5);
+  }
+  .spin span {
+    transform: rotate(var(--a)) translateY(calc(var(--size) * -0.46)) rotate(calc(var(--a) * -1)) translate(-50%, -50%);
+  }
 }

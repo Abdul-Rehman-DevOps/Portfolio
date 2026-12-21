@@ -3,9 +3,9 @@ import ContactForm from '@/components/ContactForm';
 import Interactions from '@/components/Interactions';
 import Terminal from '@/components/Terminal';
 import { Glyph, Icon } from '@/components/Icon';
-import { Chip, ToolIcon, Words } from '@/components/ui';
+import { Chip, Words } from '@/components/ui';
 import { experienceRoles, yearsInProduction } from '@/data/experience';
-import { AREA_ICON, BELT, DOES, DOMAINS, LOGO, ORBIT, ORBIT_INNER, PRINCIPLES, ROLES, STAGES, WORK, iconRef, totalTools } from '@/data/portfolio';
+import { AREA_ICON, BELT, DOES, DOMAINS, LOGO, ORBIT, ORBIT_INNER, ORBIT_SLOTS, PRINCIPLES, ROLES, STAGES, WORK, iconRef, totalTools } from '@/data/portfolio';
 import { skillGroups } from '@/data/skills';
 import { profile, resume } from '@/lib/site';
 
@@ -21,6 +21,9 @@ const NAV = [
 const pad = (n: number) => String(n).padStart(2, '0');
 const companies = experienceRoles.length;
 const toolsRounded = Math.floor(totalTools / 10) * 10;
+const pool = (names: string[]) => names.map((name) => ({ name, ...iconRef(name, name === 'Azure AKS' ? 'cloud' : undefined) }));
+const outerPool = pool(ORBIT);
+const innerPool = pool(ORBIT_INNER);
 
 export default function Home() {
   const beltA = BELT.slice(0, Math.ceil(BELT.length / 2));
@@ -132,21 +135,21 @@ export default function Home() {
                 <div className="glow" />
                 <div className="ring" />
                 <div className="ring in" />
-                <div className="spin2" aria-hidden="true">
-                  {ORBIT_INNER.map((t, n) => (
-                    <span key={t} style={{ ['--a' as string]: `${n * 60 + 30}deg` }}>
-                      <b title={t}>
-                        <ToolIcon name={t} />
+                <div className="spin2" aria-hidden="true" data-pool={JSON.stringify(innerPool)}>
+                  {innerPool.slice(0, ORBIT_SLOTS).map((t, n) => (
+                    <span key={n} style={{ ['--a' as string]: `${n * (360 / ORBIT_SLOTS) + 30}deg` }}>
+                      <b title={t.name}>
+                        <Icon id={t.id} style={{ color: t.color }} />
                       </b>
                     </span>
                   ))}
                 </div>
-                <div className="spin" aria-hidden="true">
-                  {ORBIT.map((t, n) => (
-                    <span key={t} style={{ ['--a' as string]: `${n * 45}deg` }}>
+                <div className="spin" aria-hidden="true" data-pool={JSON.stringify(outerPool)}>
+                  {outerPool.slice(0, ORBIT_SLOTS).map((t, n) => (
+                    <span key={n} style={{ ['--a' as string]: `${n * (360 / ORBIT_SLOTS)}deg` }}>
                       <b>
-                        <ToolIcon name={t} area={t === 'Azure AKS' ? 'cloud' : undefined} />
-                        {t}
+                        <Icon id={t.id} style={{ color: t.color }} />
+                        <em>{t.name}</em>
                       </b>
                     </span>
                   ))}
