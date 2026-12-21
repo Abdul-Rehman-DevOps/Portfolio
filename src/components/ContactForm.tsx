@@ -118,6 +118,17 @@ export default function ContactForm() {
           {note}
         </p>
       ) : null}
+      {left > 0 ? (
+        <div className="cooldown" role="timer" aria-live="off">
+          <div className="cooldown__row">
+            <span>You can send another message in</span>
+            <b>0:{String(left).padStart(2, '0')}</b>
+          </div>
+          <div className="cooldown__bar" aria-hidden="true">
+            <i style={{ transform: `scaleX(${left / 60})` }} />
+          </div>
+        </div>
+      ) : null}
       <div className="form__foot">
         <small>You get a confirmation email. One message per minute.</small>
         <button className="btn btn--red" type="submit" disabled={state === 'sending' || left > 0}>
