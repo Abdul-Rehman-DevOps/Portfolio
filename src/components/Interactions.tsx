@@ -50,6 +50,41 @@ export default function Interactions({ roles }: { roles: string[] }) {
       off.push(() => vis.disconnect());
     }
 
+    /* ---------- orbit logos: every 2.4 s one badge fades out and returns as the next tool ---------- */
+    type Tool = { name: string; id: string; color: string };
+    const rings = $$('.spin[data-pool], .spin2[data-pool]').map((el) => {
+      const pool = JSON.parse(el.dataset.pool || '[]') as Tool[];
+      const slots = Array.from(el.querySelectorAll('b')) as HTMLElement[];
+      return { el, pool, slots, shown: pool.slice(0, slots.length).map((x) => x.name), next: slots.length, slot: 0 };
+    }).filter((r) => r.pool.length > r.slots.length);
+    if (rings.length && !reduce) {
+      let turn = 0;
+      const swap = () => {
+        if (document.hidden) return;
+        const r = rings[turn++ % rings.length];
+        if (r.el.closest('.idle')) return;
+        let tool = r.pool[r.next % r.pool.length];
+        for (let k = 0; k < r.pool.length && r.shown.includes(tool.name); k++) tool = r.pool[++r.next % r.pool.length];
+        r.next++;
+        const i = r.slot++ % r.slots.length;
+        const b = r.slots[i];
+        b.classList.add('swap');
+        window.setTimeout(() => {
+          const svg = b.querySelector('svg');
+          const use = b.querySelector('use');
+          if (use) use.setAttribute('href', `/icons.svg#${tool.id}`);
+          if (svg) svg.style.color = tool.color;
+          const label = b.querySelector('em');
+          if (label) label.textContent = tool.name;
+          b.title = tool.name;
+          r.shown[i] = tool.name;
+          b.classList.remove('swap');
+        }, 380);
+      };
+      const timer = window.setInterval(swap, 2400);
+      off.push(() => window.clearInterval(timer));
+    }
+
     /* ---------- typed role ---------- */
     const typed = $('#typed');
     if (typed && !reduce) {
@@ -156,7 +191,7 @@ export default function Interactions({ roles }: { roles: string[] }) {
     const tl = $('#tl'), tline = $('#tlline');
     const total = htrack ? htrack.children.length : 0;
     const pinned = () => window.innerWidth > 1060 && !reduce;
-    let lastOn = -1, travel = 0, queued = false, wasSolid = false;
+    let lastOn = -1, travel = 0, queued = false, wasSolid = false, lenisActive = false;
     // page positions, measured once and again only when the layout changes
     let tops: number[] = [], pinTop = 0, pinH = 0, tlTop = 0, tlBottom = 0;
     const absTop = (el: Element) => el.getBoundingClientRect().top + window.scrollY;
@@ -236,9 +271,10 @@ export default function Interactions({ roles }: { roles: string[] }) {
       }
     };
     const onScroll = () => {
+      if (lenisActive) return; // Lenis drives updates in the same frame it moves the page
       if (!queued) {
         queued = true;
-        requestAnimationFrame(update);
+        update();
       }
     };
     const onResize = () => {
@@ -276,11 +312,11 @@ export default function Interactions({ roles }: { roles: string[] }) {
        so even a hard flick glides at a steady, readable speed instead of jumping. */
     let lenis: Lenis | null = null;
     if (!reduce) {
-      const STEP = 110; // largest distance one wheel event may add
-      const AHEAD = () => window.innerHeight * 0.55; // furthest the target may lead the current position
+      const STEP = 100; // largest distance one wheel event may add
+      const AHEAD = () => window.innerHeight * 0.85; // furthest the target may lead the current position
       const l = new Lenis({
-        lerp: 0.085,
-        wheelMultiplier: 0.85,
+        lerp: 0.075,
+        wheelMultiplier: 0.8,
         smoothWheel: true,
         syncTouch: false,
         autoRaf: true,
@@ -288,11 +324,18 @@ export default function Interactions({ roles }: { roles: string[] }) {
           if (d.event.type.includes('touch')) return true;
           d.deltaY = Math.max(-STEP, Math.min(STEP, d.deltaY));
           const lead = l.targetScroll - l.animatedScroll;
-          if ((d.deltaY > 0 && lead > AHEAD()) || (d.deltaY < 0 && lead < -AHEAD())) d.deltaY = 0;
+          // the further the scroll already runs ahead, the less each new wheel step adds (no hard stop)
+          const ahead = d.deltaY > 0 ? lead : -lead;
+          if (ahead > 0) d.deltaY *= Math.max(0, 1 - ahead / AHEAD());
           return true;
         },
       });
       lenis = l;
+      lenisActive = true;
+      l.on('scroll', () => {
+        queued = false;
+        update();
+      });
       off.push(() => l.destroy());
       if ('ResizeObserver' in window) {
         const ro = new ResizeObserver(() => l.resize());
