@@ -10,7 +10,7 @@ const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '500'], variab
 const SITE = 'https://www.abdulrehman.cz';
 const TITLE = 'Abdul Rehman | Senior DevOps & DevSecOps Engineer';
 const DESCRIPTION =
-  'Abdul Rehman is a Senior DevOps, DevSecOps and Cloud Engineer with 4+ years in production: Kubernetes, Terraform, GitOps, CI/CD security and monitoring on AWS, Azure, Google Cloud, DigitalOcean, Hetzner and on-premises.';
+  'Abdul Rehman is a Senior DevOps, DevSecOps and Cloud Engineer with 5.5+ years in production: Kubernetes, Terraform, GitOps, CI/CD security and monitoring on AWS, Azure, Google Cloud, DigitalOcean, Hetzner and on-premises.';
 
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#070707' };
 

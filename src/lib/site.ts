@@ -6,7 +6,7 @@ export const resume = {
 export const profile = {
   name: 'Abdul Rehman',
   role: 'Senior DevOps & DevSecOps Engineer',
-  experienceYears: '4+ years',
+  experienceYears: '5.5+ years',
   location: 'Islamabad, Pakistan',
   email: 'abdulrehman.devops@gmail.com',
   phone: '+923039692131',
@@ -17,7 +17,7 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/abdulrehman-devops/',
   github: 'https://github.com/Abdul-Rehman-DevOps',
   summary:
-    'Senior DevOps & DevSecOps Engineer with 4+ years of progressive experience, from Linux systems administration to building, securing, and running production Kubernetes platforms on AWS, Microsoft Azure, and Google Cloud (GCP) for AI/ML (GPU) workloads, SaaS products, and Web3/blockchain infrastructure. Combines Terraform, GitOps, and shift-left security to ship fast without compromising production: cut deployment time from 15 to under 4 minutes, reduced compute cost by ~50%, and leads incident response and root-cause analysis for production systems.',
+    'Senior DevOps & DevSecOps Engineer with 5.5+ years of progressive experience, from Linux systems administration to building, securing, and running production Kubernetes platforms on AWS, Microsoft Azure, and Google Cloud (GCP) for AI/ML (GPU) workloads, SaaS products, and Web3/blockchain infrastructure. Combines Terraform, GitOps, and shift-left security to ship fast without compromising production: cut deployment time from 15 to under 4 minutes, reduced compute cost by ~50%, and leads incident response and root-cause analysis for production systems.',
   coreTech: [
     'Kubernetes',
     'Terraform',

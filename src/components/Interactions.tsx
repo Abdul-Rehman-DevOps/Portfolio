@@ -123,7 +123,7 @@ export default function Interactions({ roles }: { roles: string[] }) {
             const el = e.target as HTMLElement, to = Number(el.dataset.count), t0 = performance.now();
             const step = (now: number) => {
               const p = Math.min(1, (now - t0) / 1200);
-              el.textContent = String(Math.round(to * (1 - Math.pow(1 - p, 3))));
+              el.textContent = (to * (1 - Math.pow(1 - p, 3))).toFixed(Number.isInteger(to) ? 0 : 1);
               if (p < 1) requestAnimationFrame(step);
             };
             requestAnimationFrame(step);
