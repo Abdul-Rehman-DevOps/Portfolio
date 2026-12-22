@@ -112,7 +112,7 @@ export const DOMAINS = [
   { icon: 'stream', title: 'Media streaming', text: 'A microservice streaming platform across cloud and a data center.', where: 'Forbmax' },
   { icon: 'cloud', title: 'SaaS and cloud-native', text: 'Multi-cloud Kubernetes platforms delivered through GitOps.', where: 'Funavry · IKONIC' },
   { icon: 'server', title: 'Enterprise IT', text: 'RHEL servers, storage and core network services.', where: 'Onyx Tech' },
-  { icon: 'shield', title: 'Reliability and security', text: 'Cloud operations, production alerting and audit readiness.', where: 'Digital Tribe Systems' },
+  { icon: 'shield', title: 'Reliability and security', text: 'Cluster and edge hardening, production alerting and root-cause fixes.', where: 'Funavry Technologies' },
 ];
 
 export const WORK = [

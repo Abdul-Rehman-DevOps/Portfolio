@@ -14,22 +14,11 @@ export type ExperienceRole = {
 
 export const experienceRoles: ExperienceRole[] = [
   {
-    title: 'Senior DevOps Engineer',
-    company: 'Digital Tribe Systems',
-    start: '2026-11',
-    end: null,
-    period: 'Nov 2026 – Present',
-    location: 'Islamabad',
-    summary: 'Platform, reliability and security engineering for production systems: cloud operations, production alerting and audit readiness.',
-    points: [],
-    tech: [],
-  },
-  {
     title: 'Senior DevOps / DevSecOps Engineer',
     company: 'Funavry Technologies',
     start: '2026-01',
-    end: '2026-11',
-    period: 'Jan 2026 – Nov 2026',
+    end: null,
+    period: 'Jan 2026 – Present',
     location: 'Islamabad',
     summary: 'Architected and operated production multi-cloud Kubernetes platforms on AWS, Azure and GCP for cloud-native, AI and Web3 workloads.',
     points: [
