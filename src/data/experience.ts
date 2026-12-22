@@ -34,9 +34,9 @@ export const experienceRoles: ExperienceRole[] = [
   {
     title: 'DevOps Engineer',
     company: 'IKONIC',
-    start: '2025-03',
+    start: '2024-02',
     end: '2026-01',
-    period: 'Mar 2025 – Jan 2026',
+    period: 'Feb 2024 – Jan 2026',
     location: 'Islamabad',
     summary: 'Ran production infrastructure across AWS, GCP and DigitalOcean for web and AI/GPU workloads.',
     points: [
@@ -49,9 +49,9 @@ export const experienceRoles: ExperienceRole[] = [
   {
     title: 'DevOps / DevSecOps Engineer',
     company: 'Forbmax',
-    start: '2023-08',
-    end: '2025-03',
-    period: 'Aug 2023 – Mar 2025',
+    start: '2022-08',
+    end: '2024-02',
+    period: 'Aug 2022 – Feb 2024',
     location: 'Islamabad',
     summary: 'Ran Kubernetes across cloud and an on-premises data center for a microservice media-streaming platform.',
     points: [
@@ -67,9 +67,9 @@ export const experienceRoles: ExperienceRole[] = [
   {
     title: 'Linux System Administrator',
     company: 'Onyx Tech',
-    start: '2022-10',
-    end: '2023-08',
-    period: 'Oct 2022 – Aug 2023',
+    start: '2021-06',
+    end: '2022-08',
+    period: 'Jun 2021 – Aug 2022',
     location: 'Lahore',
     summary: 'Administered enterprise Linux (RHEL 7/8) servers, storage and core network services.',
     points: [
@@ -81,9 +81,9 @@ export const experienceRoles: ExperienceRole[] = [
   },
 ];
 
-/** Whole years since the first role started (4 in Dec 2026). */
+/** Years since the first role started, in half-year steps (5.5 in Dec 2026). */
 export const yearsInProduction = (() => {
   const [y, m] = experienceRoles[experienceRoles.length - 1].start.split('-').map(Number);
   const now = new Date();
-  return Math.floor(((now.getFullYear() - y) * 12 + (now.getMonth() + 1 - m)) / 12);
+  return Math.floor(((now.getFullYear() - y) * 12 + (now.getMonth() + 1 - m)) / 6) / 2;
 })();
